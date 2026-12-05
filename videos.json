@@ -6,7 +6,25 @@
     "mw": 14,
     "published": "2026-12-05T20:05:50+00:00",
     "channel": "NBC Sports",
-    "league": "Premier League"
+    "league": "Premier League",
+    "ctx": {
+      "a": {
+        "pos": 15,
+        "pts": 13,
+        "p": 13,
+        "form": "LWLWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 4,
+        "pts": 23,
+        "p": 13,
+        "form": "WWLLD",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "La Liga",
@@ -15,7 +33,25 @@
     "id": "Zk1XifbJGKA",
     "title": "Villarreal vs. Real Sociedad | LALIGA Highlights | ESPN FC",
     "published": "2026-12-05T19:44:53+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 10,
+        "pts": 18,
+        "p": 14,
+        "form": "WLWLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 6,
+        "pts": 22,
+        "p": 15,
+        "form": "LWLLL",
+        "zone": "Europe",
+        "zc": "eu"
+      }
+    }
   },
   {
     "league": "FA Cup",
@@ -33,7 +69,25 @@
     "id": "gn-AqOxvVSE",
     "title": "Frosinone vs. Inter: Extended Highlights | Serie A | CBS Sports Golazo",
     "published": "2026-12-05T19:20:50+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 6,
+        "pts": 23,
+        "p": 13,
+        "form": "WWLLW",
+        "zone": "Europe",
+        "zc": "eu"
+      },
+      "b": {
+        "pos": 3,
+        "pts": 32,
+        "p": 13,
+        "form": "WLWDW",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
   },
   {
     "id": "PCasKTagIQc",
@@ -42,7 +96,25 @@
     "mw": 14,
     "published": "2026-12-05T19:16:32+00:00",
     "channel": "NBC Sports",
-    "league": "Premier League"
+    "league": "Premier League",
+    "ctx": {
+      "a": {
+        "pos": 19,
+        "pts": 8,
+        "p": 13,
+        "form": "LDLLL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 14,
+        "pts": 15,
+        "p": 13,
+        "form": "WLWLW",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "id": "QSEulich_Qs",
@@ -51,7 +123,25 @@
     "mw": 14,
     "published": "2026-12-05T17:47:22+00:00",
     "channel": "NBC Sports",
-    "league": "Premier League"
+    "league": "Premier League",
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 18,
+        "p": 13,
+        "form": "DDDDW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 20,
+        "pts": 7,
+        "p": 13,
+        "form": "LLLLL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -60,7 +150,25 @@
     "id": "LpAkkNPd_rM",
     "title": "Charlton Athletic vs. Birmingham City: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-05T17:46:03+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 9,
+        "p": 8,
+        "form": "LWLWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 10,
+        "pts": 13,
+        "p": 8,
+        "form": "WWLWL",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -78,7 +186,25 @@
     "mw": 14,
     "published": "2026-12-05T17:41:42+00:00",
     "channel": "NBC Sports",
-    "league": "Premier League"
+    "league": "Premier League",
+    "ctx": {
+      "a": {
+        "pos": 5,
+        "pts": 22,
+        "p": 13,
+        "form": "WWWWD",
+        "zone": "Europe",
+        "zc": "eu"
+      },
+      "b": {
+        "pos": 11,
+        "pts": 18,
+        "p": 13,
+        "form": "DLWWD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "id": "oSRgmT-S3zM",
@@ -87,7 +213,25 @@
     "mw": 14,
     "published": "2026-12-05T17:40:57+00:00",
     "channel": "NBC Sports",
-    "league": "Premier League"
+    "league": "Premier League",
+    "ctx": {
+      "a": {
+        "pos": 8,
+        "pts": 20,
+        "p": 13,
+        "form": "LWWWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 17,
+        "pts": 12,
+        "p": 13,
+        "form": "DLLDL",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -96,7 +240,25 @@
     "id": "rxfMGwkZkcU",
     "title": "Norwich City vs. Wrexham: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-05T17:21:02+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 3,
+        "pts": 17,
+        "p": 9,
+        "form": "WWWDD",
+        "zone": "Play-offs",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 13,
+        "pts": 11,
+        "p": 7,
+        "form": "WDWDW",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "Serie A",
@@ -105,7 +267,25 @@
     "id": "OIcFO3PyZYA",
     "title": "Monza vs. Como: Extended Highlights | Serie A | CBS Sports Golazo",
     "published": "2026-12-05T16:24:54+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 14,
+        "pts": 10,
+        "p": 13,
+        "form": "LLLWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 5,
+        "pts": 29,
+        "p": 13,
+        "form": "WWLWW",
+        "zone": "Europe",
+        "zc": "eu"
+      }
+    }
   },
   {
     "league": "La Liga",
@@ -114,7 +294,25 @@
     "id": "oqK6QhX7IfQ",
     "title": "Racing Santander vs. Deportivo | LALIGA Highlights | ESPN FC",
     "published": "2026-12-05T15:16:03+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 8,
+        "pts": 20,
+        "p": 14,
+        "form": "WLWWW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 13,
+        "pts": 15,
+        "p": 14,
+        "form": "LWDLL",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -123,7 +321,25 @@
     "id": "53KuYyp8Z-w",
     "title": "Middlesbrough vs. Derby County: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-05T15:05:16+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 7,
+        "pts": 13,
+        "p": 7,
+        "form": "LDWWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 20,
+        "pts": 6,
+        "p": 9,
+        "form": "LWLLD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "La Liga",
@@ -132,7 +348,25 @@
     "id": "0LvHfK5PV3U",
     "title": "LATE GAME DRAMA 👀 Alaves vs. Espanyol | LALIGA Highlights | ESPN FC",
     "published": "2026-12-04T22:27:05+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 9,
+        "pts": 19,
+        "p": 14,
+        "form": "DLDWW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 11,
+        "pts": 16,
+        "p": 14,
+        "form": "LWDWD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "FA Cup",
