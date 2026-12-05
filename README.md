@@ -9,6 +9,7 @@ Live page: https://chwats.github.io/highlights-hub/
 | Tab | Source channel | Grouped by |
 |---|---|---|
 | Premier League | NBC Sports | Matchweek |
+| FA Cup | ESPN FC | Day |
 | La Liga | ESPN FC | Day |
 | Serie A | CBS Sports Golazo | Day |
 | EFL Championship | CBS Sports Golazo | Day |
@@ -28,8 +29,8 @@ Live page: https://chwats.github.io/highlights-hub/
 - GitHub Actions runs `update.py` every 2 hours (see `.github/workflows/update.yml`).
 - The script reads each channel's public YouTube feed and keeps full-match highlights only.
   - NBC Sports titles must contain "PREMIER LEAGUE HIGHLIGHTS". The matchweek number comes from the video description.
-  - ESPN FC titles must look like "Team vs. Team | LALIGA Highlights | ESPN FC". Only those are used, so its talk shows and
-    other competitions are ignored.
+  - ESPN FC titles must look like "Team vs. Team | LALIGA Highlights | ESPN FC" (La Liga) or "FA Cup 2nd Round: Team vs. Team |
+    Full Highlights | ESPN FC" (FA Cup). Only those are used, so its talk shows and other competitions are ignored.
   - CBS Sports Golazo titles must look like "Team vs. Team: Extended Highlights | Competition | CBS Sports Golazo".
     The competition name in the middle becomes the tab. Short names such as UCL are mapped to full names.
 - Every video it has seen is saved in `videos.json`, so older videos stay on the page.
@@ -65,6 +66,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Added an FA Cup tab from the ESPN FC channel.
 - 2026-12-05: Added a La Liga tab from the ESPN FC channel. Added badge colours for La Liga clubs.
 - 2026-12-05: Removed the three-letter codes from the club badges. They are now plain two-tone shields.
 - 2026-12-05: Added club badges in front of team names: original shields in club colours
