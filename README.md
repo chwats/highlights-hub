@@ -1,4 +1,4 @@
-# Highlights Hub
+# Football Highlights Hub
 
 A spoiler-free list of full-match football highlights, with one tab for each competition.
 
@@ -66,6 +66,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Page title is now "Football Highlights Hub". The intro line is shortened to name the three channels used (NBC Sports,
+  CBS Sports Golazo and ESPN FC).
 - 2026-12-05: Removed the row of YouTube channel links at the bottom of the page.
 - 2026-12-05: Champions League highlights from CBS Sports Golazo (titles like "Team vs. Team: Extended Highlights | UCL League Phase MD 5 |
   CBS Sports Golazo") now go to one UEFA Champions League tab, whatever the stage. Same for Europa and Conference League.
