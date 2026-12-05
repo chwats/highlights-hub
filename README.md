@@ -17,6 +17,9 @@ Live page: https://chwats.github.io/highlights-hub/
   are posted. No Champions League tab has appeared yet because no matches were in the feed.
 - Each tab has its own link, for example `https://chwats.github.io/highlights-hub/#serie-a`.
 - Not covered yet: Bundesliga, La Liga and Ligue 1. No source channel with score-free titles has been set up for them.
+- Every team name has a small shield badge in front of it. These are original icons in each club's colours with its
+  three-letter code, not the official crests, which are trademarked. Clubs not in the list in `update.py` (the `CLUBS`
+  table) get a badge with a colour made from the club name.
 - Scores are never shown. Videos whose titles contain a score, and clips or talk shows, are skipped.
 
 ## How it works
@@ -59,6 +62,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Added club badges in front of team names: original shields in club colours with a three-letter code
+  (not official crests). Unknown clubs get an automatic colour. Add or fix a club in the `CLUBS` table in `update.py`.
 - 2026-12-05: Added tabs for each competition and the CBS Sports Golazo channel (Serie A, EFL Championship and
   UEFA competitions). Page now rendered in the browser from the saved list. README updated.
 - 2026-12-05: Added this README.
