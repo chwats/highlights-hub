@@ -35,6 +35,7 @@ GOLAZO = re.compile(
 
 # Competition names, with the short names YouTube titles tend to use.
 ALIASES = {
+    "laliga": "La Liga", "la liga": "La Liga",
     "ucl": "UEFA Champions League", "champions league": "UEFA Champions League",
     "uefa champions league": "UEFA Champions League",
     "uel": "UEFA Europa League", "europa league": "UEFA Europa League", "uefa europa league": "UEFA Europa League",
@@ -72,14 +73,30 @@ def parse_golazo(entry, title, desc):
     return {"league": canon(m.group("league")), "match": nice_match(m.group("a"), m.group("b")), "mw": None}
 
 
+def parse_espn(entry, title, desc):
+    """ESPN FC La Liga titles look like 'Team vs. Team | LALIGA Highlights | ESPN FC'.
+    A short lead-in before an emoji ('LATE GAME DRAMA \U0001F440 Team vs. Team') is dropped."""
+    parts = [p.strip() for p in title.split("|")]
+    if len(parts) != 3 or not parts[2].lower().startswith("espn fc"):
+        return None
+    if not re.match(r"^(LALIGA|La Liga)\s+Highlights$", parts[1], re.I):
+        return None
+    head = re.split(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*", parts[0])[-1].strip()
+    t = re.match(r"^(.+?)\s+vs\.?\s+(.+)$", head)
+    if not t or len(t.group(1).split()) > 3 or len(t.group(2).split()) > 3:
+        return None
+    return {"league": "La Liga", "match": nice_match(t.group(1), t.group(2)), "mw": None}
+
+
 # Add more channels here. The id is the channel ID that starts with UC.
 CHANNELS = [
     {"name": "NBC Sports", "id": "UCqZQlzSHbVJrwrn5XvzrzcA", "parser": parse_nbc},
     {"name": "CBS Sports Golazo", "id": "UCET00YnetHT7tOpu12v8jxg", "parser": parse_golazo},
+    {"name": "ESPN FC", "id": "UC6c1z7bA__85CIWZ_jpCK-Q", "parser": parse_espn},
 ]
 
 LEAGUE_ORDER = ["Premier League", "UEFA Champions League", "UEFA Europa League",
-                "UEFA Conference League", "Serie A", "EFL Championship"]
+                "UEFA Conference League", "La Liga", "Serie A", "EFL Championship"]
 
 
 def fetch(channel_id):
@@ -294,7 +311,32 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     ["LAZ","#87d8f7","#ffffff",["lazio"]],
     ["ATA","#1e1e1e","#1c5cae",["atalanta"]],
     ["BOL","#a21c26","#1a2f5c",["bologna"]],
-    ["TOR","#8a1538","#ffffff",["torino"]]
+    ["TOR","#8a1538","#ffffff",["torino"]],
+    ["FCB","#a50044","#004d98",["barcelona","fc barcelona","barca"]],
+    ["RMA","#ffffff","#febe10",["real madrid"]],
+    ["ATM","#cb3524","#272e61",["atletico madrid","atletico de madrid","atlético madrid","atlético de madrid"]],
+    ["SEV","#ffffff","#d71920",["sevilla"]],
+    ["VAL","#ffffff","#f18a00",["valencia"]],
+    ["VIL","#fbe10f","#005187",["villarreal"]],
+    ["RSO","#0067b1","#ffffff",["real sociedad"]],
+    ["ATH","#d71920","#ffffff",["athletic club","athletic bilbao"]],
+    ["BET","#0bb363","#ffffff",["real betis","betis"]],
+    ["CEL","#8ac3ee","#ffffff",["celta vigo","celta"]],
+    ["GET","#005999","#ffffff",["getafe"]],
+    ["OSA","#d91a21","#0a346f",["osasuna"]],
+    ["ALA","#005ba4","#ffffff",["alaves","alavés","deportivo alaves","deportivo alavés"]],
+    ["ESP","#007fc8","#ffffff",["espanyol"]],
+    ["GIR","#ef3340","#ffffff",["girona"]],
+    ["MLL","#e20613","#111111",["mallorca"]],
+    ["RAY","#ffffff","#e53027",["rayo vallecano","rayo"]],
+    ["LPA","#ffdd00","#0b4ea2",["las palmas"]],
+    ["LEV","#004a98","#b4053f",["levante"]],
+    ["ELC","#ffffff","#00833e",["elche"]],
+    ["OVI","#1c4da1","#ffffff",["real oviedo","oviedo"]],
+    ["RAC","#00a651","#ffffff",["racing santander","racing"]],
+    ["DEP","#1d5ba4","#ffffff",["deportivo","deportivo la coruna","deportivo la coruña"]],
+    ["LEG","#1d56a5","#ffffff",["leganes","leganés"]],
+    ["VLL","#ffffff","#5e2b83",["real valladolid","valladolid"]]
   ];
   var CLUB = {};
   CLUBS.forEach(function(c){ c[3].forEach(function(n){ CLUB[n] = c; }); });
