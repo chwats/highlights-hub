@@ -205,7 +205,7 @@ def main():
 TEMPLATE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Highlights Hub</title>
+<title>Football Highlights Hub</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f3f5ee;--surface:#fff;--surface-2:#e6ebdd;--fg:#15251a;--muted:#55665a;--line:#c9d2bf;--turf:#1f5c37;--turf-ink:#fff;--flag:#e0a800;
@@ -244,8 +244,8 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
 @media (max-width:520px){.row{grid-template-columns:1fr}.watch{text-align:center}}
 </style></head><body><div class="wrap">
-<header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Highlights Hub</h1>
-<p class="lede">Full-match highlights from NBC Sports and CBS Sports Golazo, with one tab for each competition. No scores shown anywhere. Tap Watch to open a match on YouTube.</p></header>
+<header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
+<p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments.</p>
