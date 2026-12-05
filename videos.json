@@ -177,7 +177,25 @@
     "id": "c5fnQzLOlqY",
     "title": "Wolves vs. Southampton: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-05T17:46:00+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 1,
+        "pts": 19,
+        "p": 9,
+        "form": "WDWWD",
+        "zone": "Promotion",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 5,
+        "pts": 15,
+        "p": 8,
+        "form": "DLWDW",
+        "zone": "Play-offs",
+        "zc": "po"
+      }
+    }
   },
   {
     "id": "kVCFatRseBQ",
