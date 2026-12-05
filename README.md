@@ -50,7 +50,8 @@ five results as small dots. It covers the Premier League, La Liga, Serie A, EFL 
   (repository **Settings > Secrets and variables > Actions > New repository secret**). Never put the key in a file, because the
   repository is public. Without the key the page works as before and simply leaves the table line off.
 - The workflow passes the secret to `update.py`, which adds a `ctx` entry to each video in `videos.json`.
-- There is no table line on the FA Cup tab, or for a club the data cannot match by name.
+- There is no table line on the FA Cup tab, or for a club the data cannot match by name. If a club is missing, add its short
+  name to `NAME_FIX` in `update.py` (for example `"wolves"` maps to `"wolverhampton wanderers"`).
 
 ## Everyday use
 
@@ -80,6 +81,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Table lines now work for Wolves (name fix). Table data confirmed working for the Premier League, La Liga, Serie A
+  and EFL Championship tabs.
 - 2026-12-05: Added table position, points, zone and recent form under each team name, calculated as of before kickoff so it does not
   reveal results. Needs the `FOOTBALL_DATA_KEY` secret (see above).
 - 2026-12-05: Added a favicon (browser tab icon): a white shield with a play button on a green tile. It is an inline SVG in the
