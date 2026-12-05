@@ -66,6 +66,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Removed the row of YouTube channel links at the bottom of the page.
 - 2026-12-05: Champions League highlights from CBS Sports Golazo (titles like "Team vs. Team: Extended Highlights | UCL League Phase MD 5 |
   CBS Sports Golazo") now go to one UEFA Champions League tab, whatever the stage. Same for Europa and Conference League.
   Added badge colours for more Champions League clubs.
