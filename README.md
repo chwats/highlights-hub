@@ -16,7 +16,7 @@ Live page: https://chwats.github.io/highlights-hub/
 | UEFA Champions League, Europa League, Conference League, Carabao Cup and others | CBS Sports Golazo | Day |
 
 - Tabs for competitions without any videos yet are not shown. A new tab appears by itself the first time its highlights
-  are posted. No Champions League tab has appeared yet because no matches were in the feed.
+  are posted. The Champions League tab will appear with the next Champions League highlights from Golazo.
 - Each tab has its own link, for example `https://chwats.github.io/highlights-hub/#serie-a`.
 - Not covered yet: Bundesliga and Ligue 1. No source channel with score-free titles has been set up for them.
 - Every team name has a small shield badge in front of it. These are original icons in each club's colours, with no
@@ -32,7 +32,7 @@ Live page: https://chwats.github.io/highlights-hub/
   - ESPN FC titles must look like "Team vs. Team | LALIGA Highlights | ESPN FC" (La Liga) or "FA Cup 2nd Round: Team vs. Team |
     Full Highlights | ESPN FC" (FA Cup). Only those are used, so its talk shows and other competitions are ignored.
   - CBS Sports Golazo titles must look like "Team vs. Team: Extended Highlights | Competition | CBS Sports Golazo".
-    The competition name in the middle becomes the tab. Short names such as UCL are mapped to full names.
+    The competition name in the middle becomes the tab. Names with a stage on the end, such as "UCL League Phase MD 5", and short names such as UCL are mapped to the full competition name (UEFA Champions League).
 - Every video it has seen is saved in `videos.json`, so older videos stay on the page.
 - It rebuilds `index.html`, which GitHub Pages serves. Each Watch button opens the video on YouTube.
 - A YouTube feed only holds a channel's latest 15 or so videos. Running every 2 hours keeps up with that.
@@ -66,6 +66,9 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Champions League highlights from CBS Sports Golazo (titles like "Team vs. Team: Extended Highlights | UCL League Phase MD 5 |
+  CBS Sports Golazo") now go to one UEFA Champions League tab, whatever the stage. Same for Europa and Conference League.
+  Added badge colours for more Champions League clubs.
 - 2026-12-05: Added an FA Cup tab from the ESPN FC channel.
 - 2026-12-05: Added a La Liga tab from the ESPN FC channel. Added badge colours for La Liga clubs.
 - 2026-12-05: Removed the three-letter codes from the club badges. They are now plain two-tone shields.
