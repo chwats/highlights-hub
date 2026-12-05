@@ -5,7 +5,17 @@
     "match": "Nottingham Forest v Brighton",
     "mw": 14,
     "published": "2026-12-05T20:05:50+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "league": "Premier League"
+  },
+  {
+    "league": "Serie A",
+    "match": "Frosinone v Inter",
+    "mw": null,
+    "id": "gn-AqOxvVSE",
+    "title": "Frosinone vs. Inter: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-05T19:20:50+00:00",
+    "channel": "CBS Sports Golazo"
   },
   {
     "id": "PCasKTagIQc",
@@ -13,7 +23,8 @@
     "match": "Manchester United v Coventry City",
     "mw": 14,
     "published": "2026-12-05T19:16:32+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "league": "Premier League"
   },
   {
     "id": "QSEulich_Qs",
@@ -21,7 +32,26 @@
     "match": "Aston Villa v Crystal Palace",
     "mw": 14,
     "published": "2026-12-05T17:47:22+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "league": "Premier League"
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Charlton Athletic v Birmingham City",
+    "mw": null,
+    "id": "LpAkkNPd_rM",
+    "title": "Charlton Athletic vs. Birmingham City: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-05T17:46:03+00:00",
+    "channel": "CBS Sports Golazo"
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Wolves v Southampton",
+    "mw": null,
+    "id": "c5fnQzLOlqY",
+    "title": "Wolves vs. Southampton: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-05T17:46:00+00:00",
+    "channel": "CBS Sports Golazo"
   },
   {
     "id": "kVCFatRseBQ",
@@ -29,7 +59,8 @@
     "match": "Bournemouth v Hull City",
     "mw": 14,
     "published": "2026-12-05T17:41:42+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "league": "Premier League"
   },
   {
     "id": "oSRgmT-S3zM",
@@ -37,6 +68,34 @@
     "match": "Leeds United v Ipswich Town",
     "mw": 14,
     "published": "2026-12-05T17:40:57+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "league": "Premier League"
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Norwich City v Wrexham",
+    "mw": null,
+    "id": "rxfMGwkZkcU",
+    "title": "Norwich City vs. Wrexham: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-05T17:21:02+00:00",
+    "channel": "CBS Sports Golazo"
+  },
+  {
+    "league": "Serie A",
+    "match": "Monza v Como",
+    "mw": null,
+    "id": "OIcFO3PyZYA",
+    "title": "Monza vs. Como: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-05T16:24:54+00:00",
+    "channel": "CBS Sports Golazo"
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Middlesbrough v Derby County",
+    "mw": null,
+    "id": "53KuYyp8Z-w",
+    "title": "Middlesbrough vs. Derby County: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-05T15:05:16+00:00",
+    "channel": "CBS Sports Golazo"
   }
 ]
