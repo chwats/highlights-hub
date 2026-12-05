@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch the feed and rebuild the page
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
         run: python update.py
       - name: Save changes
         run: |
