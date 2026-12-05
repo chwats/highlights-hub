@@ -223,7 +223,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .tabs button{font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
 .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tabs button span{opacity:.65;font-variant-numeric:tabular-nums;margin-left:4px}
-.tabs button:focus-visible,.watch:focus-visible,.chan:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.tabs button:focus-visible,.watch:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .list{display:flex;flex-direction:column;gap:32px}
 .week{display:flex;flex-direction:column;gap:12px}
 .week-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:6px}
@@ -240,9 +240,6 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .meta{color:var(--muted);font-size:.86rem}
 .watch{font:inherit;font-weight:600;text-decoration:none;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:6px;white-space:nowrap}
 .watch:hover{background:var(--turf);color:var(--turf-ink)}
-.chans{display:flex;gap:8px;flex-wrap:wrap}
-.chan{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:6px;font-weight:500}
-.chan:hover{border-color:var(--turf)}
 .later,.foot{color:var(--muted);font-size:.85rem}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
 @media (max-width:520px){.row{grid-template-columns:1fr}.watch{text-align:center}}
@@ -251,12 +248,6 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <p class="lede">Full-match highlights from NBC Sports and CBS Sports Golazo, with one tab for each competition. No scores shown anywhere. Tap Watch to open a match on YouTube.</p></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
-<section><div class="chans">
-<a class="chan" href="https://www.youtube.com/@premierleague/videos" target="_blank" rel="noopener">Premier League</a>
-<a class="chan" href="https://www.youtube.com/@SkySportsPremierLeague/videos" target="_blank" rel="noopener">Sky Sports Premier League</a>
-<a class="chan" href="https://www.youtube.com/@NBCSports/videos" target="_blank" rel="noopener">NBC Sports</a>
-<a class="chan" href="https://www.youtube.com/@cbssportsgolazo/videos" target="_blank" rel="noopener">CBS Sports Golazo</a>
-</div></section>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments.</p>
 <p id="latest"></p><p>The page checks for new videos every couple of hours. Times are shown in your local time zone.</p></div>
 </div>
