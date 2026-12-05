@@ -10,12 +10,15 @@ Usage:
   python3 update.py                                       fetch the live feeds
   python3 update.py --from-file F.txt --channel "NBC Sports"   read a saved copy of one feed
 """
+import difflib
 import json
+import os
 import re
 import sys
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -148,6 +151,145 @@ def parse(text, channel):
     return kept, skipped
 
 
+# League context: table position, points and form as they stood before kickoff.
+# Scores are used only to build the table here. They are never written to the page.
+FD_CODES = {"Premier League": "PL", "La Liga": "PD", "Serie A": "SA",
+            "EFL Championship": "ELC", "UEFA Champions League": "CL"}
+FILLER = {"fc", "afc", "cf", "ac", "as", "sc", "the", "club", "de", "calcio", "clube"}
+
+
+def when(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def norm(name):
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    s = s.replace("&", " and ")
+    words = [w for w in re.sub(r"[^a-z0-9 ]", " ", s).split() if w not in FILLER]
+    if words and words[0] == "man":
+        words[0] = "manchester"
+    return " ".join(words)
+
+
+def team_keys(t):
+    keys = {norm(t.get("name")), norm(t.get("shortName"))}
+    if t.get("tla"):
+        keys.add(t["tla"].lower())
+    keys.discard("")
+    return keys
+
+
+def find_team(name, teams):
+    """teams maps id -> set of name keys. Returns the id of the team that `name` refers to, or None."""
+    n = norm(name)
+    hit = [i for i, ks in teams.items() if n in ks]
+    if len(hit) == 1:
+        return hit[0]
+    words = set(n.split())
+    hit = [i for i, ks in teams.items() if any(words <= set(k.split()) for k in ks if " " in k or len(k) > 3)]
+    if len(hit) == 1:
+        return hit[0]
+    best = None
+    for i, ks in teams.items():
+        for k in ks:
+            r = difflib.SequenceMatcher(None, n, k).ratio()
+            if r >= 0.85 and (best is None or r > best[0]):
+                best = (r, i)
+    return best[1] if best else None
+
+
+def standings(matches, before, league_stage_only):
+    rows = {}
+    for m in sorted(matches, key=lambda m: m["utcDate"]):
+        if when(m["utcDate"]) >= before:
+            continue
+        if league_stage_only and m.get("stage") != "LEAGUE_STAGE":
+            continue
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        if ft.get("home") is None or ft.get("away") is None:
+            continue
+        for tid, gf, ga in ((m["homeTeam"]["id"], ft["home"], ft["away"]),
+                            (m["awayTeam"]["id"], ft["away"], ft["home"])):
+            r = rows.setdefault(tid, {"p": 0, "pts": 0, "gf": 0, "ga": 0, "form": ""})
+            res = "W" if gf > ga else "D" if gf == ga else "L"
+            r["p"] += 1
+            r["gf"] += gf
+            r["ga"] += ga
+            r["pts"] += {"W": 3, "D": 1, "L": 0}[res]
+            r["form"] = (r["form"] + res)[-5:]
+    order = sorted(rows, key=lambda t: (-rows[t]["pts"], -(rows[t]["gf"] - rows[t]["ga"]), -rows[t]["gf"], t))
+    for pos, tid in enumerate(order, 1):
+        rows[tid]["pos"] = pos
+    return rows
+
+
+def zone(code, pos):
+    if code in ("PL", "PD", "SA"):
+        return ("Top 4", "cl") if pos <= 4 else ("Europe", "eu") if pos <= 6 else \
+            ("Relegation zone", "rel") if pos >= 18 else None
+    if code == "ELC":
+        return ("Promotion", "cl") if pos <= 2 else ("Play-offs", "po") if pos <= 6 else \
+            ("Relegation zone", "rel") if pos >= 22 else None
+    if code == "CL":
+        return ("Top 8", "cl") if pos <= 8 else ("Play-off places", "po") if pos <= 24 else ("Out of the places", "rel")
+    return None
+
+
+def add_context(videos, key):
+    """Give each video the table position, points, zone and form of both clubs from before kickoff."""
+    todo = {}
+    for v in videos.values():
+        code = FD_CODES.get(v.get("league"))
+        if code and "ctx" not in v and v.get("match", "").count(" v ") == 1:
+            todo.setdefault(code, []).append(v)
+    for code, vids in todo.items():
+        try:
+            req = urllib.request.Request(
+                "https://api.football-data.org/v4/competitions/%s/matches?status=FINISHED" % code,
+                headers={"X-Auth-Token": key})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                matches = json.loads(r.read().decode("utf-8"))["matches"]
+        except Exception as ex:  # no table line this run, try again next run
+            print("Could not read table data for %s: %s" % (code, type(ex).__name__), file=sys.stderr)
+            continue
+        teams = {}
+        for m in matches:
+            for side in ("homeTeam", "awayTeam"):
+                if m[side].get("id") is not None:
+                    teams[m[side]["id"]] = team_keys(m[side])
+        done = 0
+        for v in vids:
+            a, b = v["match"].split(" v ")
+            ia, ib = find_team(a, teams), find_team(b, teams)
+            if ia is None or ib is None or ia == ib:
+                continue
+            pub = when(v["published"])
+            found = [m for m in matches
+                     if {m["homeTeam"]["id"], m["awayTeam"]["id"]} == {ia, ib}
+                     and pub - timedelta(hours=6) <= when(m["utcDate"]) <= pub]
+            if found:
+                if code == "CL" and found[0].get("stage") != "LEAGUE_STAGE":
+                    continue  # knockout rounds have no table
+                kickoff = when(found[0]["utcDate"])
+            elif code == "CL":
+                continue
+            else:
+                kickoff = pub - timedelta(hours=3)  # match not in the data yet, so assume about 3 hours before
+            table = standings(matches, kickoff, code == "CL")
+            ctx = {}
+            for tag, tid in (("a", ia), ("b", ib)):
+                r = table.get(tid)
+                if not r:
+                    break
+                z = zone(code, r["pos"])
+                ctx[tag] = {"pos": r["pos"], "pts": r["pts"], "p": r["p"], "form": r["form"],
+                            "zone": z[0] if z else "", "zc": z[1] if z else ""}
+            else:
+                v["ctx"] = ctx
+                done += 1
+        print("%s: table context added to %d of %d video(s)" % (code, done, len(vids)))
+
+
 def load():
     if DATA.exists():
         videos = {}
@@ -196,6 +338,11 @@ def main():
         # Show skipped titles that mention highlights, with digits masked so no score reaches the log.
         for t in [t for t in skipped if "highlights" in t.lower()][:20]:
             print("  skipped: " + re.sub(r"\d", "#", t))
+    key = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
+    if key:
+        add_context(videos, key)
+    else:
+        print("FOOTBALL_DATA_KEY is not set, so table positions are skipped.")
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT.write_text(render(ordered), encoding="utf-8")
@@ -236,6 +383,14 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .team{display:inline-flex;align-items:center;gap:8px}
 .vs{opacity:.7;font-weight:600}
 .badge{width:26px;height:28px;flex:none}
+.tx{display:flex;flex-direction:column;gap:3px}
+.ctx{font-family:var(--font-body);font-size:.74rem;font-weight:500;text-transform:none;letter-spacing:0;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;opacity:.95}
+.form{display:inline-flex;gap:3px}
+.form i{width:8px;height:8px;border-radius:50%;background:#cfd8d0}
+.form .fW{background:#7dd3a0}.form .fL{background:#ff7b72}
+.zone{padding:0 7px;border-radius:999px;background:rgba(0,0,0,.28);font-size:.68rem;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.zone::before{content:"";width:7px;height:7px;border-radius:50%;background:#cfd8d0}
+.z-cl::before{background:#7dd3a0}.z-eu::before{background:#7fb2ff}.z-po::before{background:#ffd166}.z-rel::before{background:#ff7b72}
 .row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:14px 16px}
 .t{min-width:0}.title{font-weight:600;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:.86rem}
@@ -249,7 +404,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
-<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments.</p>
+<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result.</p>
 <p id="latest"></p><p>The page checks for new videos every couple of hours. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -386,17 +541,35 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     s.appendChild(svg("path", { d: shield, fill: "none", stroke: "rgba(255,255,255,.85)", "stroke-width": "1" }));
     return s;
   }
-  function teamEl(name){ var s = el("span", "team"); s.appendChild(badge(name)); s.appendChild(el("span", "", name)); return s; }
-  function matchTitle(m){
+  function ord(n){ var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function ctxEl(c){
+    var d = el("div", "ctx");
+    d.appendChild(el("span", "", ord(c.pos) + " · " + c.pts + " pts"));
+    if (c.form) {
+      var f = el("span", "form");
+      f.setAttribute("aria-label", "Form before this match, oldest first: " + c.form.split("").join(" "));
+      c.form.split("").forEach(function(r){ f.appendChild(el("i", "f" + r)); });
+      d.appendChild(f);
+    }
+    if (c.zone) d.appendChild(el("span", "zone z-" + c.zc, c.zone));
+    return d;
+  }
+  function teamEl(name, c){
+    var s = el("span", "team"); s.appendChild(badge(name));
+    var tx = el("span", "tx"); tx.appendChild(el("span", "", name));
+    if (c) tx.appendChild(ctxEl(c));
+    s.appendChild(tx); return s;
+  }
+  function matchTitle(m, ctx){
     var h = el("h3", ""), parts = m.split(" v ");
     if (parts.length !== 2) { h.textContent = m; return h; }
-    h.appendChild(teamEl(parts[0])); h.appendChild(el("span", "vs", "v")); h.appendChild(teamEl(parts[1]));
+    h.appendChild(teamEl(parts[0], ctx && ctx.a)); h.appendChild(el("span", "vs", "v")); h.appendChild(teamEl(parts[1], ctx && ctx.b));
     return h;
   }
 
   function card(v){
     var c = el("article", "match");
-    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match)); c.appendChild(head);
+    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx)); c.appendChild(head);
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
