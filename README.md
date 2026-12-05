@@ -1,27 +1,45 @@
 # Highlights Hub
 
-A spoiler-free list of Premier League full-match highlights from NBC Sports, grouped by matchweek.
+A spoiler-free list of full-match football highlights, with one tab for each competition.
 
 Live page: https://chwats.github.io/highlights-hub/
+
+## What is on the page
+
+| Tab | Source channel | Grouped by |
+|---|---|---|
+| Premier League | NBC Sports | Matchweek |
+| Serie A | CBS Sports Golazo | Day |
+| EFL Championship | CBS Sports Golazo | Day |
+| UEFA Champions League, Europa League, Conference League, Carabao Cup and others | CBS Sports Golazo | Day |
+
+- Tabs for competitions without any videos yet are not shown. A new tab appears by itself the first time its highlights
+  are posted. No Champions League tab has appeared yet because no matches were in the feed.
+- Each tab has its own link, for example `https://chwats.github.io/highlights-hub/#serie-a`.
+- Not covered yet: Bundesliga, La Liga and Ligue 1. No source channel with score-free titles has been set up for them.
+- Scores are never shown. Videos whose titles contain a score, and clips or talk shows, are skipped.
 
 ## How it works
 
 - GitHub Actions runs `update.py` every 2 hours (see `.github/workflows/update.yml`).
-- The script reads the public NBC Sports YouTube feed and keeps only videos whose titles contain
-  "PREMIER LEAGUE HIGHLIGHTS" and show no score.
-- It reads the matchweek number from each video's description and saves every video it has seen
-  in `videos.json`, so older matchweeks stay on the page.
+- The script reads each channel's public YouTube feed and keeps full-match highlights only.
+  - NBC Sports titles must contain "PREMIER LEAGUE HIGHLIGHTS". The matchweek number comes from the video description.
+  - CBS Sports Golazo titles must look like "Team vs. Team: Extended Highlights | Competition | CBS Sports Golazo".
+    The competition name in the middle becomes the tab. Short names such as UCL are mapped to full names.
+- Every video it has seen is saved in `videos.json`, so older videos stay on the page.
 - It rebuilds `index.html`, which GitHub Pages serves. Each Watch button opens the video on YouTube.
+- A YouTube feed only holds a channel's latest 15 or so videos. Running every 2 hours keeps up with that.
 - If a fetch fails, the page keeps its last version and the next run tries again.
 
 ## Everyday use
 
 Nothing to do. To update right away, open the Actions tab, choose **Update highlights**, then **Run workflow**.
 
-## Adding another channel
+## Adding a channel or competition
 
-Add it to `CHANNELS` near the top of `update.py` with a name and the channel ID that starts with `UC`.
-The feed for a channel is `https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID`.
+Add the channel to `CHANNELS` near the top of `update.py` with a name, its channel ID (starts with `UC`) and a parser function
+that recognises its highlight titles. The feed for a channel is
+`https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID`. To place a new tab in a set position, add its name to `LEAGUE_ORDER`.
 
 ## Running it on your own computer
 
@@ -30,7 +48,7 @@ python3 update.py
 ```
 
 Then open `index.html`. To rebuild from a saved copy of a feed, use
-`python3 update.py --from-file feed.txt`.
+`python3 update.py --from-file feed.txt --channel "NBC Sports"`.
 
 ## Things to know
 
@@ -38,3 +56,10 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
   If updates stop, re-enable the workflow in the Actions tab.
 - YouTube sometimes refuses requests from GitHub's servers. A failed fetch is harmless.
 - Videos open on YouTube, whose own page may show scores in related videos or comments.
+
+## Change log
+
+- 2026-12-05: Added tabs for each competition and the CBS Sports Golazo channel (Serie A, EFL Championship and
+  UEFA competitions). Page now rendered in the browser from the saved list. README updated.
+- 2026-12-05: Added this README.
+- 2026-12-05: First version, Premier League highlights from NBC Sports grouped by matchweek, updated every 2 hours.
