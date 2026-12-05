@@ -66,6 +66,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Added a favicon (browser tab icon): a white shield with a play button on a green tile. It is an inline SVG in the
+  page template in `update.py`, so there is no separate image file.
 - 2026-12-05: Page title is now "Football Highlights Hub". The intro line is shortened to name the three channels used (NBC Sports,
   CBS Sports Golazo and ESPN FC).
 - 2026-12-05: Removed the row of YouTube channel links at the bottom of the page.
