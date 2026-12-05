@@ -1,28 +1,26 @@
 #!/usr/bin/env python3
-"""Rebuild index.html from the NBC Sports YouTube feed.
+"""Rebuild index.html from YouTube channel feeds.
 
-Keeps only full-match Premier League highlights whose titles show no score,
-remembers every video it has seen in videos.json, and groups the page by matchweek.
+Reads the NBC Sports feed (Premier League) and the CBS Sports Golazo feed (Serie A, EFL
+Championship, UEFA competitions and more). Keeps only full-match highlights whose titles
+show no score, remembers everything it has seen in videos.json, and writes a page with
+one tab per competition.
 
 Usage:
-  python3 update.py                    fetch the live feed
-  python3 update.py --from-file F.txt  read a saved/pasted copy of the feed instead
+  python3 update.py                                       fetch the live feeds
+  python3 update.py --from-file F.txt --channel "NBC Sports"   read a saved copy of one feed
 """
 import json
 import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
-from html import escape
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "videos.json"
 OUT = ROOT / "index.html"
-
-# Add more channels here. The id is the channel ID that starts with UC.
-CHANNELS = [{"name": "NBC Sports", "id": "UCqZQlzSHbVJrwrn5XvzrzcA"}]
 
 NS = {
     "a": "http://www.w3.org/2005/Atom",
@@ -31,6 +29,57 @@ NS = {
 }
 SCORE = re.compile(r"\d+\s*[-–]\s*\d+")
 MATCHWEEK = re.compile(r"Matchweek\s+(\d+)", re.I)
+GOLAZO = re.compile(
+    r"^(?P<a>.+?)\s+vs\.?\s+(?P<b>.+?):\s*(?:Extended\s+)?Highlights\s*\|\s*(?P<league>[^|]+?)\s*\|\s*CBS Sports Golazo\s*$",
+    re.I)
+
+# Competition names, with the short names YouTube titles tend to use.
+ALIASES = {
+    "ucl": "UEFA Champions League", "champions league": "UEFA Champions League",
+    "uefa champions league": "UEFA Champions League",
+    "uel": "UEFA Europa League", "europa league": "UEFA Europa League", "uefa europa league": "UEFA Europa League",
+    "uecl": "UEFA Conference League", "conference league": "UEFA Conference League",
+    "uefa conference league": "UEFA Conference League",
+}
+
+
+def canon(name):
+    name = name.strip()
+    return ALIASES.get(name.lower(), name)
+
+
+def nice_match(a, b):
+    return "%s v %s" % (a.strip(), b.strip())
+
+
+def parse_nbc(entry, title, desc):
+    """NBC Sports titles look like 'Team v. Team | PREMIER LEAGUE HIGHLIGHTS | 12/5/2026'."""
+    if "premier league highlights" not in title.lower() or "|" not in title:
+        return None
+    mw = MATCHWEEK.search(desc)
+    return {
+        "league": "Premier League",
+        "match": title.split("|")[0].strip().replace(" v. ", " v ").replace(" vs. ", " v "),
+        "mw": int(mw.group(1)) if mw else None,
+    }
+
+
+def parse_golazo(entry, title, desc):
+    """Golazo titles look like 'Team vs. Team: Extended Highlights | Serie A | CBS Sports Golazo'."""
+    m = GOLAZO.match(title)
+    if not m:
+        return None
+    return {"league": canon(m.group("league")), "match": nice_match(m.group("a"), m.group("b")), "mw": None}
+
+
+# Add more channels here. The id is the channel ID that starts with UC.
+CHANNELS = [
+    {"name": "NBC Sports", "id": "UCqZQlzSHbVJrwrn5XvzrzcA", "parser": parse_nbc},
+    {"name": "CBS Sports Golazo", "id": "UCET00YnetHT7tOpu12v8jxg", "parser": parse_golazo},
+]
+
+LEAGUE_ORDER = ["Premier League", "UEFA Champions League", "UEFA Europa League",
+                "UEFA Conference League", "Serie A", "EFL Championship"]
 
 
 def fetch(channel_id):
@@ -40,101 +89,77 @@ def fetch(channel_id):
         return r.read().decode("utf-8")
 
 
-def parse(text, channel_name):
-    """Return spoiler-free full-match highlight videos found in feed text."""
+def parse(text, channel):
+    """Return (kept videos, skipped titles) for one channel's feed text."""
     if "<feed" not in text:
         raise ValueError("no <feed> element found")
     root = ET.fromstring(text[text.index("<feed"):])
-    found = []
+    kept, skipped = [], []
     for e in root.findall("a:entry", NS):
         title = (e.findtext("a:title", "", NS) or "").strip()
-        low = title.lower()
-        if "premier league highlights" not in low or "|" not in title:
-            continue  # not a full-match highlights video
-        if SCORE.search(title):
-            continue  # title shows a score
         desc = e.findtext("m:group/m:description", "", NS) or ""
-        mw = MATCHWEEK.search(desc)
-        found.append({
+        info = channel["parser"](e, title, desc)
+        if info is None or SCORE.search(title):
+            skipped.append(title)  # not a full-match highlight, or the title shows a score
+            continue
+        info.update({
             "id": e.findtext("yt:videoId", "", NS),
             "title": title,
-            "match": title.split("|")[0].strip().replace(" v. ", " v ").replace(" vs. ", " v "),
-            "mw": int(mw.group(1)) if mw else None,
             "published": e.findtext("a:published", "", NS),
-            "channel": channel_name,
+            "channel": channel["name"],
         })
-    return found
+        kept.append(info)
+    return kept, skipped
 
 
 def load():
     if DATA.exists():
-        return {v["id"]: v for v in json.loads(DATA.read_text(encoding="utf-8"))}
+        videos = {}
+        for v in json.loads(DATA.read_text(encoding="utf-8")):
+            v.setdefault("league", "Premier League")  # older entries were all Premier League
+            videos[v["id"]] = v
+        return videos
     return {}
 
 
-def iso(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
-
-
-def utc_text(s, fmt):
-    return iso(s).astimezone(timezone.utc).strftime(fmt)
-
-
 def render(videos):
-    weeks = {}
-    for v in videos:
-        weeks.setdefault(v["mw"], []).append(v)
-    order = sorted((w for w in weeks if w is not None), reverse=True)
-    if None in weeks:
-        order.append(None)
-    parts = []
-    for w in order:
-        vids = sorted(weeks[w], key=lambda v: v["published"], reverse=True)
-        earliest = vids[-1]["published"]
-        label = "Matchweek %d" % w if w is not None else "Other highlights"
-        sub = ""
-        if w is not None:
-            sub = ('Starts <time data-fmt="day" datetime="%s">%s</time> &middot; %d %s'
-                   % (earliest, utc_text(earliest, "%a, %b %d"), len(vids),
-                      "match" if len(vids) == 1 else "matches"))
-        cards = []
-        for v in vids:
-            cards.append(
-                '<article class="match"><div class="match-head"><h3>%s</h3></div>'
-                '<div class="row"><div class="t"><div class="title">%s</div>'
-                '<div class="meta">%s &middot; <time data-fmt="full" datetime="%s">%s UTC</time></div></div>'
-                '<a class="watch" href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener" '
-                'aria-label="Watch on YouTube: %s">Watch</a></div></article>'
-                % (escape(v["match"]), escape(v["title"]), escape(v["channel"]), v["published"],
-                   utc_text(v["published"], "%a, %b %d, %H:%M"), escape(v["id"]), escape(v["match"])))
-        parts.append('<section class="week"><div class="week-head"><h2>%s</h2><span>%s</span></div>%s</section>'
-                     % (label, sub, "".join(cards)))
-    newest = max((v["published"] for v in videos), default=None)
-    latest = ('Latest video posted <time data-fmt="full" datetime="%s">%s UTC</time>.'
-              % (newest, utc_text(newest, "%a, %b %d, %H:%M"))) if newest else "No videos yet."
-    body = "".join(parts) or '<p class="later">No highlights found yet.</p>'
-    return TEMPLATE.replace("{{BODY}}", body).replace("{{LATEST}}", latest)
+    data = json.dumps(videos, ensure_ascii=True, separators=(",", ":")).replace("</", "<\\/")
+    return TEMPLATE.replace("{{DATA}}", data).replace("{{ORDER}}", json.dumps(LEAGUE_ORDER))
 
 
 def main():
     args = sys.argv[1:]
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     videos = load()
     new = 0
     sources = []
     if "--from-file" in args:
         path = Path(args[args.index("--from-file") + 1])
-        sources.append((CHANNELS[0]["name"], lambda: path.read_text(encoding="utf-8")))
+        name = args[args.index("--channel") + 1] if "--channel" in args else CHANNELS[0]["name"]
+        ch = next(c for c in CHANNELS if c["name"] == name)
+        sources.append((ch, lambda: path.read_text(encoding="utf-8")))
     else:
         for c in CHANNELS:
-            sources.append((c["name"], lambda cid=c["id"]: fetch(cid)))
-    for name, getter in sources:
+            sources.append((c, lambda cid=c["id"]: fetch(cid)))
+    for ch, getter in sources:
         try:
-            for v in parse(getter(), name):
-                if v["id"] and v["id"] not in videos:
-                    videos[v["id"]] = v
-                    new += 1
+            kept, skipped = parse(getter(), ch)
         except Exception as ex:  # keep the page as it was if a fetch fails
-            print("Could not read %s: %s" % (name, ex), file=sys.stderr)
+            print("Could not read %s: %s" % (ch["name"], ex), file=sys.stderr)
+            continue
+        added = 0
+        for v in kept:
+            if v["id"] and v["id"] not in videos:
+                videos[v["id"]] = v
+                added += 1
+        new += added
+        print("%s: %d kept (%d new), %d skipped" % (ch["name"], len(kept), added, len(skipped)))
+        # Show skipped titles that mention highlights, with digits masked so no score reaches the log.
+        for t in [t for t in skipped if "highlights" in t.lower()][:20]:
+            print("  skipped: " + re.sub(r"\d", "#", t))
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT.write_text(render(ordered), encoding="utf-8")
@@ -158,6 +183,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;text-transform:uppercas
 h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .lede{color:var(--muted);max-width:60ch;margin:12px 0 0}
 .kicker{font-family:var(--font-display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--turf);margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs button span{opacity:.65;font-variant-numeric:tabular-nums;margin-left:4px}
+.tabs button:focus-visible,.watch:focus-visible,.chan:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .list{display:flex;flex-direction:column;gap:32px}
 .week{display:flex;flex-direction:column;gap:12px}
 .week-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:6px}
@@ -171,7 +201,6 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .meta{color:var(--muted);font-size:.86rem}
 .watch{font:inherit;font-weight:600;text-decoration:none;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:6px;white-space:nowrap}
 .watch:hover{background:var(--turf);color:var(--turf-ink)}
-.watch:focus-visible,.chan:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .chans{display:flex;gap:8px;flex-wrap:wrap}
 .chan{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:6px;font-weight:500}
 .chan:hover{border-color:var(--turf)}
@@ -179,23 +208,101 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
 @media (max-width:520px){.row{grid-template-columns:1fr}.watch{text-align:center}}
 </style></head><body><div class="wrap">
-<header><div class="kicker">Premier League 2026-27</div><h1>Highlights Hub</h1>
-<p class="lede">Full-match highlights from NBC Sports, grouped by matchweek with the newest week first. No scores shown anywhere. Tap Watch to open a match on YouTube.</p></header>
-<main class="list">{{BODY}}</main>
+<header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Highlights Hub</h1>
+<p class="lede">Full-match highlights from NBC Sports and CBS Sports Golazo, with one tab for each competition. No scores shown anywhere. Tap Watch to open a match on YouTube.</p></header>
+<div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
+<main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <section><div class="chans">
 <a class="chan" href="https://www.youtube.com/@premierleague/videos" target="_blank" rel="noopener">Premier League</a>
 <a class="chan" href="https://www.youtube.com/@SkySportsPremierLeague/videos" target="_blank" rel="noopener">Sky Sports Premier League</a>
-<a class="chan" href="https://www.youtube.com/@NBCSports/videos" target="_blank" rel="noopener">NBC Sports (all videos)</a>
+<a class="chan" href="https://www.youtube.com/@NBCSports/videos" target="_blank" rel="noopener">NBC Sports</a>
+<a class="chan" href="https://www.youtube.com/@cbssportsgolazo/videos" target="_blank" rel="noopener">CBS Sports Golazo</a>
 </div></section>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments.</p>
-<p>{{LATEST}} The page checks for new videos every couple of hours. Times are shown in your local time zone.</p></div>
+<p id="latest"></p><p>The page checks for new videos every couple of hours. Times are shown in your local time zone.</p></div>
 </div>
+<script type="application/json" id="data">{{DATA}}</script>
 <script>
 (function(){
-  var f={full:{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"},day:{weekday:"short",month:"short",day:"numeric"}};
-  document.querySelectorAll("time[data-fmt]").forEach(function(t){
-    try{t.textContent=new Date(t.getAttribute("datetime")).toLocaleString(undefined,f[t.dataset.fmt]);}catch(e){}
+  var VIDEOS = JSON.parse(document.getElementById("data").textContent);
+  var ORDER = {{ORDER}};
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function fmt(iso, o){ try { return new Date(iso).toLocaleString(undefined, o); } catch (e) { return iso; } }
+  var FULL = {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"};
+  var DAY = {weekday:"long",month:"short",day:"numeric"};
+  function dayKey(iso){ var d = new Date(iso); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  var byLeague = {};
+  VIDEOS.forEach(function(v){ (byLeague[v.league] = byLeague[v.league] || []).push(v); });
+  var leagues = Object.keys(byLeague).sort(function(a, b){
+    var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+    if (ia < 0) ia = 999; if (ib < 0) ib = 999;
+    return ia - ib || a.localeCompare(b);
   });
+  var active = leagues[0];
+
+  function fromHash(){
+    var h = location.hash.replace("#", "");
+    var m = leagues.filter(function(l){ return slug(l) === h; })[0];
+    if (m) active = m;
+  }
+
+  function card(v){
+    var c = el("article", "match");
+    var head = el("div", "match-head"); head.appendChild(el("h3", "", v.match)); c.appendChild(head);
+    var row = el("div", "row"); var t = el("div", "t");
+    t.appendChild(el("div", "title", v.title));
+    t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
+    row.appendChild(t);
+    var a = el("a", "watch", "Watch");
+    a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Watch on YouTube: " + v.match);
+    row.appendChild(a); c.appendChild(row); return c;
+  }
+
+  function group(title, sub, vids){
+    var sec = el("section", "week"); var h = el("div", "week-head");
+    h.appendChild(el("h2", "", title)); h.appendChild(el("span", "", sub)); sec.appendChild(h);
+    vids.forEach(function(v){ sec.appendChild(card(v)); });
+    return sec;
+  }
+  function count(n){ return n + (n === 1 ? " match" : " matches"); }
+  function newest(a){ return a.slice().sort(function(x, y){ return new Date(y.published) - new Date(x.published); }); }
+
+  function render(){
+    var tabs = $("tabs"); tabs.innerHTML = "";
+    leagues.forEach(function(l){
+      var b = el("button", "", l); b.type = "button"; b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", l === active ? "true" : "false");
+      b.appendChild(el("span", "", String(byLeague[l].length)));
+      b.addEventListener("click", function(){ active = l; location.hash = slug(l); render(); });
+      tabs.appendChild(b);
+    });
+    var list = $("list"); list.innerHTML = "";
+    var vids = newest(byLeague[active] || []);
+    if (!vids.length) { list.appendChild(el("p", "later", "No highlights yet.")); return; }
+    if (active === "Premier League") {
+      var weeks = {};
+      vids.forEach(function(v){ var k = v.mw == null ? "x" : v.mw; (weeks[k] = weeks[k] || []).push(v); });
+      Object.keys(weeks).sort(function(a, b){ return a === "x" ? 1 : b === "x" ? -1 : b - a; }).forEach(function(k){
+        var g = weeks[k];
+        if (k === "x") { list.appendChild(group("Other highlights", count(g.length), g)); return; }
+        var first = g[g.length - 1].published;
+        list.appendChild(group("Matchweek " + k, "Starts " + fmt(first, DAY) + " \\u00b7 " + count(g.length) + " so far", g));
+      });
+    } else {
+      var days = {}, keys = [];
+      vids.forEach(function(v){ var k = dayKey(v.published); if (!days[k]) { days[k] = []; keys.push(k); } days[k].push(v); });
+      keys.forEach(function(k){ var g = days[k]; list.appendChild(group(fmt(g[0].published, DAY), count(g.length), g)); });
+    }
+    $("latest").textContent = "Latest " + active + " video posted " + fmt(vids[0].published, FULL) + ".";
+  }
+
+  if (!leagues.length) { $("list").appendChild(el("p", "later", "No highlights found yet.")); return; }
+  fromHash(); window.addEventListener("hashchange", function(){ fromHash(); render(); });
+  render();
 })();
 </script></body></html>
 """
