@@ -84,7 +84,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     if (m) active = m;
   }
 
-  // Club badges: a plain shield in each club's colours with its code. Unknown clubs get a colour from their name.
+  // Club badges: a plain shield in each club's colours. Unknown clubs get a colour from their name.
   var CLUBS = [
     ["ARS","#d3202a","#ffffff",["arsenal"]],
     ["AVL","#7a1f3d","#95bfe5",["aston villa"]],
@@ -153,9 +153,6 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     g.appendChild(svg("rect", { x: 0, y: 0, width: 24, height: 8.5, fill: c.b }));
     s.appendChild(g);
     s.appendChild(svg("path", { d: shield, fill: "none", stroke: "rgba(255,255,255,.85)", "stroke-width": "1" }));
-    var light = c.a.charAt(0) === "#" ? lum(c.a) > 0.6 : false;
-    var t = svg("text", { x: 12, y: 19, "text-anchor": "middle", "font-size": 7, textLength: 15, lengthAdjust: "spacingAndGlyphs", "font-weight": 700, "font-family": "Barlow Condensed, Arial Narrow, sans-serif", fill: light ? "#111111" : "#ffffff" });
-    t.textContent = c.code; s.appendChild(t);
     return s;
   }
   function teamEl(name){ var s = el("span", "team"); s.appendChild(badge(name)); s.appendChild(el("span", "", name)); return s; }
