@@ -38,6 +38,20 @@ Live page: https://chwats.github.io/highlights-hub/
 - A YouTube feed only holds a channel's latest 15 or so videos. Running every 2 hours keeps up with that.
 - If a fetch fails, the page keeps its last version and the next run tries again.
 
+## Table position and form
+
+Under each team name the page can show its league position, points, a zone label (for example Top 4 or Relegation zone) and its last
+five results as small dots. It covers the Premier League, La Liga, Serie A, EFL Championship and Champions League tabs.
+
+- Everything is worked out as it stood **before kickoff**, so it never hints at the result. Scores are used only to build the table
+  and are never shown. Ties on points are split by goal difference, then goals scored, so a few positions may differ slightly
+  from the official table.
+- The data comes from football-data.org. It needs a free API key stored as a GitHub secret named `FOOTBALL_DATA_KEY`
+  (repository **Settings > Secrets and variables > Actions > New repository secret**). Never put the key in a file, because the
+  repository is public. Without the key the page works as before and simply leaves the table line off.
+- The workflow passes the secret to `update.py`, which adds a `ctx` entry to each video in `videos.json`.
+- There is no table line on the FA Cup tab, or for a club the data cannot match by name.
+
 ## Everyday use
 
 Nothing to do. To update right away, open the Actions tab, choose **Update highlights**, then **Run workflow**.
@@ -66,6 +80,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: Added table position, points, zone and recent form under each team name, calculated as of before kickoff so it does not
+  reveal results. Needs the `FOOTBALL_DATA_KEY` secret (see above).
 - 2026-12-05: Added a favicon (browser tab icon): a white shield with a play button on a green tile. It is an inline SVG in the
   page template in `update.py`, so there is no separate image file.
 - 2026-12-05: Page title is now "Football Highlights Hub". The intro line is shortened to name the three channels used (NBC Sports,
