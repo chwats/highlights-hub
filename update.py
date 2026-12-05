@@ -74,18 +74,25 @@ def parse_golazo(entry, title, desc):
 
 
 def parse_espn(entry, title, desc):
-    """ESPN FC La Liga titles look like 'Team vs. Team | LALIGA Highlights | ESPN FC'.
+    """ESPN FC titles look like 'Team vs. Team | LALIGA Highlights | ESPN FC' (La Liga) or
+    'FA Cup 2nd Round: Team vs. Team | Full Highlights | ESPN FC' (FA Cup).
     A short lead-in before an emoji ('LATE GAME DRAMA \U0001F440 Team vs. Team') is dropped."""
     parts = [p.strip() for p in title.split("|")]
     if len(parts) != 3 or not parts[2].lower().startswith("espn fc"):
         return None
-    if not re.match(r"^(LALIGA|La Liga)\s+Highlights$", parts[1], re.I):
+    m = re.match(r"^(LALIGA|La Liga|FA Cup|Full)\s+Highlights$", parts[1], re.I)
+    if not m:
+        return None
+    league = "FA Cup" if m.group(1).lower() in ("fa cup", "full") else "La Liga"
+    if league == "FA Cup" and "fa cup" not in (parts[0] + " " + parts[1]).lower():
         return None
     head = re.split(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*", parts[0])[-1].strip()
+    if league == "FA Cup" and ":" in head:
+        head = head.split(":", 1)[1].strip()  # drop 'FA Cup 2nd Round:' style lead-ins
     t = re.match(r"^(.+?)\s+vs\.?\s+(.+)$", head)
-    if not t or len(t.group(1).split()) > 3 or len(t.group(2).split()) > 3:
+    if not t or len(t.group(1).split()) > 4 or len(t.group(2).split()) > 4:
         return None
-    return {"league": "La Liga", "match": nice_match(t.group(1), t.group(2)), "mw": None}
+    return {"league": league, "match": nice_match(t.group(1), t.group(2)), "mw": None}
 
 
 # Add more channels here. The id is the channel ID that starts with UC.
@@ -95,7 +102,7 @@ CHANNELS = [
     {"name": "ESPN FC", "id": "UC6c1z7bA__85CIWZ_jpCK-Q", "parser": parse_espn},
 ]
 
-LEAGUE_ORDER = ["Premier League", "UEFA Champions League", "UEFA Europa League",
+LEAGUE_ORDER = ["Premier League", "FA Cup", "UEFA Champions League", "UEFA Europa League",
                 "UEFA Conference League", "La Liga", "Serie A", "EFL Championship"]
 
 
@@ -336,7 +343,9 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     ["RAC","#00a651","#ffffff",["racing santander","racing"]],
     ["DEP","#1d5ba4","#ffffff",["deportivo","deportivo la coruna","deportivo la coruña"]],
     ["LEG","#1d56a5","#ffffff",["leganes","leganés"]],
-    ["VLL","#ffffff","#5e2b83",["real valladolid","valladolid"]]
+    ["VLL","#ffffff","#5e2b83",["real valladolid","valladolid"]],
+    ["LEI","#003090","#ffffff",["leicester","leicester city"]],
+    ["BRA","#7b1e3b","#f5a800",["bradford","bradford city"]]
   ];
   var CLUB = {};
   CLUBS.forEach(function(c){ c[3].forEach(function(n){ CLUB[n] = c; }); });
