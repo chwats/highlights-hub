@@ -45,8 +45,20 @@ ALIASES = {
 
 
 def canon(name):
+    """Map a competition name from a title to its tab name, e.g. 'UCL League Phase MD 5' -> 'UEFA Champions League'."""
     name = name.strip()
-    return ALIASES.get(name.lower(), name)
+    low = name.lower()
+    if low in ALIASES:
+        return ALIASES[low]
+    for prefix, full in (("ucl", "UEFA Champions League"), ("champions league", "UEFA Champions League"),
+                         ("uefa champions league", "UEFA Champions League"),
+                         ("uecl", "UEFA Conference League"), ("conference league", "UEFA Conference League"),
+                         ("uefa conference league", "UEFA Conference League"),
+                         ("uel", "UEFA Europa League"), ("europa league", "UEFA Europa League"),
+                         ("uefa europa league", "UEFA Europa League")):
+        if low.startswith(prefix + " "):
+            return full  # stage names such as 'League Phase MD 5' or 'Knockout Playoffs' are dropped
+    return name
 
 
 def nice_match(a, b):
@@ -292,8 +304,8 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     ["IPS","#3a64a3","#ffffff",["ipswich","ipswich town"]],
     ["LEE","#ffffff","#1d428a",["leeds","leeds united"]],
     ["LIV","#c8102e","#ffffff",["liverpool"]],
-    ["MCI","#6cabdd","#1c2c5b",["manchester city","man city"]],
-    ["MUN","#da291c","#fbe122",["manchester united","man united","man utd"]],
+    ["MCI","#6cabdd","#1c2c5b",["manchester city","man city","man. city"]],
+    ["MUN","#da291c","#fbe122",["manchester united","man united","man utd","man. united"]],
     ["NEW","#241f20","#ffffff",["newcastle","newcastle united"]],
     ["NFO","#dd0000","#ffffff",["nottingham forest","forest"]],
     ["SUN","#eb172b","#ffffff",["sunderland"]],
@@ -345,7 +357,15 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     ["LEG","#1d56a5","#ffffff",["leganes","leganés"]],
     ["VLL","#ffffff","#5e2b83",["real valladolid","valladolid"]],
     ["LEI","#003090","#ffffff",["leicester","leicester city"]],
-    ["BRA","#7b1e3b","#f5a800",["bradford","bradford city"]]
+    ["BRA","#7b1e3b","#f5a800",["bradford","bradford city"]],
+    ["SCP","#00803c","#ffffff",["sporting cp","sporting","sporting lisbon"]],
+    ["BAY","#dc052d","#ffffff",["bayern munich","bayern","fc bayern"]],
+    ["PSG","#004170","#da291c",["psg","paris saint-germain","paris saint germain","paris sg"]],
+    ["BVB","#fde100","#111111",["borussia dortmund","dortmund"]],
+    ["B04","#e32221","#111111",["bayer leverkusen","leverkusen"]],
+    ["BEN","#e83030","#ffffff",["benfica"]],
+    ["POR","#003e7e","#ffffff",["porto","fc porto"]],
+    ["AJA","#d2122e","#ffffff",["ajax"]]
   ];
   var CLUB = {};
   CLUBS.forEach(function(c){ c[3].forEach(function(n){ CLUB[n] = c; }); });
