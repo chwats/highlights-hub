@@ -9,6 +9,15 @@
     "league": "Premier League"
   },
   {
+    "league": "La Liga",
+    "match": "Villarreal v Real Sociedad",
+    "mw": null,
+    "id": "Zk1XifbJGKA",
+    "title": "Villarreal vs. Real Sociedad | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-05T19:44:53+00:00",
+    "channel": "ESPN FC"
+  },
+  {
     "league": "Serie A",
     "match": "Frosinone v Inter",
     "mw": null,
@@ -90,6 +99,15 @@
     "channel": "CBS Sports Golazo"
   },
   {
+    "league": "La Liga",
+    "match": "Racing Santander v Deportivo",
+    "mw": null,
+    "id": "oqK6QhX7IfQ",
+    "title": "Racing Santander vs. Deportivo | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-05T15:16:03+00:00",
+    "channel": "ESPN FC"
+  },
+  {
     "league": "EFL Championship",
     "match": "Middlesbrough v Derby County",
     "mw": null,
@@ -97,5 +115,14 @@
     "title": "Middlesbrough vs. Derby County: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-05T15:05:16+00:00",
     "channel": "CBS Sports Golazo"
+  },
+  {
+    "league": "La Liga",
+    "match": "Alaves v Espanyol",
+    "mw": null,
+    "id": "0LvHfK5PV3U",
+    "title": "LATE GAME DRAMA 👀 Alaves vs. Espanyol | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-04T22:27:05+00:00",
+    "channel": "ESPN FC"
   }
 ]
