@@ -27,7 +27,10 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .week-head span{color:var(--muted);font-size:.9rem}
 .match{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .match-head{background:var(--turf);color:var(--turf-ink);padding:12px 16px}
-.match-head h3{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.05;overflow-wrap:anywhere}
+.match-head h3{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.05;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.team{display:inline-flex;align-items:center;gap:8px}
+.vs{opacity:.7;font-weight:600}
+.badge{width:26px;height:28px;flex:none}
 .row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:14px 16px}
 .t{min-width:0}.title{font-weight:600;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:.86rem}
@@ -81,9 +84,91 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     if (m) active = m;
   }
 
+  // Club badges: a plain shield in each club's colours with its code. Unknown clubs get a colour from their name.
+  var CLUBS = [
+    ["ARS","#d3202a","#ffffff",["arsenal"]],
+    ["AVL","#7a1f3d","#95bfe5",["aston villa"]],
+    ["BOU","#c8102e","#111111",["bournemouth","afc bournemouth"]],
+    ["BRE","#e03a3e","#ffffff",["brentford"]],
+    ["BHA","#0057b8","#ffffff",["brighton","brighton & hove albion","brighton and hove albion"]],
+    ["CHE","#034694","#ffffff",["chelsea"]],
+    ["COV","#6cb4ee","#0b1f4b",["coventry","coventry city"]],
+    ["CRY","#1b458f","#c4122e",["crystal palace"]],
+    ["EVE","#003399","#ffffff",["everton"]],
+    ["FUL","#ffffff","#111111",["fulham"]],
+    ["HUL","#f5a12d","#111111",["hull","hull city"]],
+    ["IPS","#3a64a3","#ffffff",["ipswich","ipswich town"]],
+    ["LEE","#ffffff","#1d428a",["leeds","leeds united"]],
+    ["LIV","#c8102e","#ffffff",["liverpool"]],
+    ["MCI","#6cabdd","#1c2c5b",["manchester city","man city"]],
+    ["MUN","#da291c","#fbe122",["manchester united","man united","man utd"]],
+    ["NEW","#241f20","#ffffff",["newcastle","newcastle united"]],
+    ["NFO","#dd0000","#ffffff",["nottingham forest","forest"]],
+    ["SUN","#eb172b","#ffffff",["sunderland"]],
+    ["TOT","#132257","#ffffff",["tottenham","tottenham hotspur","spurs"]],
+    ["WOL","#fdb913","#111111",["wolves","wolverhampton","wolverhampton wanderers"]],
+    ["SOU","#d71920","#ffffff",["southampton"]],
+    ["NOR","#fff200","#00a650",["norwich","norwich city"]],
+    ["WRE","#d71920","#ffffff",["wrexham"]],
+    ["MID","#e21a22","#ffffff",["middlesbrough"]],
+    ["DER","#ffffff","#111111",["derby","derby county"]],
+    ["CHA","#d4021d","#ffffff",["charlton","charlton athletic"]],
+    ["BIR","#1d4fa0","#ffffff",["birmingham","birmingham city"]],
+    ["INT","#0068a8","#111111",["inter","internazionale","inter milan"]],
+    ["FRO","#ffd400","#005ca9",["frosinone"]],
+    ["MON","#d71920","#ffffff",["monza"]],
+    ["COM","#00338d","#ffffff",["como"]],
+    ["ROM","#8e1f2f","#f0bc42",["roma","as roma"]],
+    ["JUV","#111111","#ffffff",["juventus"]],
+    ["FIO","#5b2d8b","#ffffff",["fiorentina"]],
+    ["MIL","#fb090b","#111111",["milan","ac milan"]],
+    ["NAP","#12a0d7","#ffffff",["napoli"]],
+    ["LAZ","#87d8f7","#ffffff",["lazio"]],
+    ["ATA","#1e1e1e","#1c5cae",["atalanta"]],
+    ["BOL","#a21c26","#1a2f5c",["bologna"]],
+    ["TOR","#8a1538","#ffffff",["torino"]]
+  ];
+  var CLUB = {};
+  CLUBS.forEach(function(c){ c[3].forEach(function(n){ CLUB[n] = c; }); });
+  var SVGNS = "http://www.w3.org/2000/svg", badgeId = 0;
+  function lum(hex){
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+  function clubInfo(name){
+    var k = name.toLowerCase().trim();
+    if (CLUB[k]) return { code: CLUB[k][0], a: CLUB[k][1], b: CLUB[k][2] };
+    var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 360;
+    var word = k.replace(/^(afc|fc|as|ac|real|sc|cf) /, "").replace(/[^a-z]/g, " ").trim().split(" ")[0] || k;
+    return { code: word.slice(0, 3).toUpperCase(), a: "hsl(" + h + ",50%,38%)", b: "#ffffff" };
+  }
+  function svg(tag, attrs){ var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function badge(name){
+    var c = clubInfo(name), id = "sh" + (badgeId++);
+    var shield = "M12 1 L22 4 V12 C22 18.5 17.5 22.5 12 25 C6.5 22.5 2 18.5 2 12 V4 Z";
+    var s = svg("svg", { "class": "badge", viewBox: "0 0 24 26", "aria-hidden": "true", focusable: "false" });
+    var clip = svg("clipPath", { id: id }); clip.appendChild(svg("path", { d: shield })); s.appendChild(clip);
+    var g = svg("g", { "clip-path": "url(#" + id + ")" });
+    g.appendChild(svg("rect", { x: 0, y: 0, width: 24, height: 26, fill: c.a }));
+    g.appendChild(svg("rect", { x: 0, y: 0, width: 24, height: 8.5, fill: c.b }));
+    s.appendChild(g);
+    s.appendChild(svg("path", { d: shield, fill: "none", stroke: "rgba(255,255,255,.85)", "stroke-width": "1" }));
+    var light = c.a.charAt(0) === "#" ? lum(c.a) > 0.6 : false;
+    var t = svg("text", { x: 12, y: 19, "text-anchor": "middle", "font-size": 7, textLength: 15, lengthAdjust: "spacingAndGlyphs", "font-weight": 700, "font-family": "Barlow Condensed, Arial Narrow, sans-serif", fill: light ? "#111111" : "#ffffff" });
+    t.textContent = c.code; s.appendChild(t);
+    return s;
+  }
+  function teamEl(name){ var s = el("span", "team"); s.appendChild(badge(name)); s.appendChild(el("span", "", name)); return s; }
+  function matchTitle(m){
+    var h = el("h3", ""), parts = m.split(" v ");
+    if (parts.length !== 2) { h.textContent = m; return h; }
+    h.appendChild(teamEl(parts[0])); h.appendChild(el("span", "vs", "v")); h.appendChild(teamEl(parts[1]));
+    return h;
+  }
+
   function card(v){
     var c = el("article", "match");
-    var head = el("div", "match-head"); head.appendChild(el("h3", "", v.match)); c.appendChild(head);
+    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match)); c.appendChild(head);
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \u00b7 " + fmt(v.published, FULL)));
