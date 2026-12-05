@@ -156,6 +156,7 @@ def parse(text, channel):
 FD_CODES = {"Premier League": "PL", "La Liga": "PD", "Serie A": "SA",
             "EFL Championship": "ELC", "UEFA Champions League": "CL"}
 FILLER = {"fc", "afc", "cf", "ac", "as", "sc", "the", "club", "de", "calcio", "clube"}
+NAME_FIX = {"wolves": "wolverhampton wanderers", "spurs": "tottenham hotspur", "inter": "internazionale milano"}
 
 
 def when(s):
@@ -168,7 +169,8 @@ def norm(name):
     words = [w for w in re.sub(r"[^a-z0-9 ]", " ", s).split() if w not in FILLER]
     if words and words[0] == "man":
         words[0] = "manchester"
-    return " ".join(words)
+    out = " ".join(words)
+    return NAME_FIX.get(out, out)
 
 
 def team_keys(t):
