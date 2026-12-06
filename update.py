@@ -407,7 +407,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result.</p>
-<p id="latest"></p><p>The page checks for new videos every couple of hours. Times are shown in your local time zone.</p></div>
+<p id="latest"></p><p>The page checks for new videos about every half hour. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
