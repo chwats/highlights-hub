@@ -2,7 +2,7 @@ name: Update highlights
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours, at 17 minutes past
+    - cron: "7,37 * * * *"   # every 30 minutes, at 7 and 37 minutes past
   workflow_dispatch:           # lets you run it by hand from the Actions tab
 
 permissions:
