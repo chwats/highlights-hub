@@ -26,7 +26,7 @@ Live page: https://chwats.github.io/highlights-hub/
 
 ## How it works
 
-- GitHub Actions runs `update.py` every 2 hours (see `.github/workflows/update.yml`).
+- GitHub Actions runs `update.py` about every 30 minutes (see `.github/workflows/update.yml`).
 - The script reads each channel's public YouTube feed and keeps full-match highlights only.
   - NBC Sports titles must contain "PREMIER LEAGUE HIGHLIGHTS". The matchweek number comes from the video description.
   - ESPN FC titles must look like "Team vs. Team | LALIGA Highlights | ESPN FC" (La Liga) or "FA Cup 2nd Round: Team vs. Team |
@@ -35,7 +35,7 @@ Live page: https://chwats.github.io/highlights-hub/
     The competition name in the middle becomes the tab. Names with a stage on the end, such as "UCL League Phase MD 5", and short names such as UCL are mapped to the full competition name (UEFA Champions League).
 - Every video it has seen is saved in `videos.json`, so older videos stay on the page.
 - It rebuilds `index.html`, which GitHub Pages serves. Each Watch button opens the video on YouTube.
-- A YouTube feed only holds a channel's latest 15 or so videos. Running every 2 hours keeps up with that.
+- A YouTube feed only holds a channel's latest 15 or so videos. Running about every 30 minutes keeps up with that.
 - If a fetch fails, the page keeps its last version and the next run tries again.
 
 ## Table position and form
@@ -81,6 +81,9 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
+  about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
+  runs, so if the page looks behind, run **Update highlights** by hand from the Actions tab.
 - 2026-12-05: Table lines now work for Wolves (name fix). Table data confirmed working for the Premier League, La Liga, Serie A
   and EFL Championship tabs.
 - 2026-12-05: Added table position, points, zone and recent form under each team name, calculated as of before kickoff so it does not
@@ -101,4 +104,4 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 - 2026-12-05: Added tabs for each competition and the CBS Sports Golazo channel (Serie A, EFL Championship and
   UEFA competitions). Page now rendered in the browser from the saved list. README updated.
 - 2026-12-05: Added this README.
-- 2026-12-05: First version, Premier League highlights from NBC Sports grouped by matchweek, updated every 2 hours.
+- 2026-12-05: First version, Premier League highlights from NBC Sports grouped by matchweek, updated about every 30 minutes.
