@@ -382,9 +382,9 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .match{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .match-head{background:var(--turf);color:var(--turf-ink);padding:12px 16px}
 .match-head h3{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.05;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.team{display:inline-flex;align-items:center;gap:8px}
+.team{display:inline-flex;align-items:flex-start;gap:8px}
 .vs{opacity:.7;font-weight:600}
-.badge{width:26px;height:28px;flex:none}
+.badge{width:.86em;height:.92em;margin-top:.04em;flex:none}
 .tx{display:flex;flex-direction:column;gap:3px}
 .ctx{font-family:var(--font-body);font-size:.74rem;font-weight:500;text-transform:none;letter-spacing:0;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;opacity:.95}
 .form{display:inline-flex;gap:3px}
