@@ -53,6 +53,12 @@ five results as small dots. It covers the Premier League, La Liga, Serie A, EFL 
 - There is no table line on the FA Cup tab, or for a club the data cannot match by name. If a club is missing, add its short
   name to `NAME_FIX` in `update.py` (for example `"wolves"` maps to `"wolverhampton wanderers"`).
 
+## The page refreshes itself
+
+While the page is open it re-reads `videos.json` every 30 minutes, and again when you switch back to its tab after more than
+10 minutes away. If there is anything new it redraws the list in place, keeping your tab and scroll position. You do not need to reload.
+It can only show what is already in `videos.json`, so the 30-minute check on GitHub (above) still has to run first.
+
 ## Everyday use
 
 Nothing to do. To update right away, open the Actions tab, choose **Update highlights**, then **Run workflow**.
@@ -81,6 +87,8 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 
 ## Change log
 
+- 2026-12-07: The page now refreshes its own list while it is open (every 30 minutes, and when you return to the tab), so a manual
+  reload is no longer needed to see new matches.
 - 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
   about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
   runs, so if the page looks behind, run **Update highlights** by hand from the Actions tab.
