@@ -59,6 +59,10 @@ While the page is open it re-reads `videos.json` every 30 minutes, and again whe
 10 minutes away. If there is anything new it redraws the list in place, keeping your tab and scroll position. You do not need to reload.
 It can only show what is already in `videos.json`, so the 30-minute check on GitHub (above) still has to run first.
 
+## Watched checkboxes
+
+Each match has a **Watched** checkbox beside the Watch button. Ticking it fades the card and remembers the choice in your browser (local storage, key `hh-watched`), so it is still there when you come back or when the page refreshes itself. Ticks are per browser and per device, and clearing site data removes them. Entries for videos that have left the feed are dropped automatically.
+
 ## Everyday use
 
 Nothing to do. To update right away, open the Actions tab, choose **Update highlights**, then **Run workflow**.
@@ -88,6 +92,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 ## Change log
 
 - 2026-12-07: The page now refreshes its own list while it is open (every 30 minutes, and when you return to the tab), so a manual
+- 2026-12-07: Added a Watched checkbox on every match; ticks are saved in the browser and watched matches are faded.
   reload is no longer needed to see new matches.
 - 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
   about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
