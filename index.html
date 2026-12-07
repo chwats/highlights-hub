@@ -45,9 +45,15 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .meta{color:var(--muted);font-size:.86rem}
 .watch{font:inherit;font-weight:600;text-decoration:none;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:6px;white-space:nowrap}
 .watch:hover{background:var(--turf);color:var(--turf-ink)}
+.act{display:flex;align-items:center;gap:14px}
+.seen-box{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seen-box input{width:20px;height:20px;margin:0;accent-color:var(--turf);cursor:pointer}
+.seen-box input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.match.seen{opacity:.55}
+.match.seen:hover,.match.seen:focus-within{opacity:1}
 .later,.foot{color:var(--muted);font-size:.85rem}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
-@media (max-width:520px){.row{grid-template-columns:1fr}.watch{text-align:center}}
+@media (max-width:520px){.row{grid-template-columns:1fr}.act{justify-content:space-between}.watch{text-align:center}}
 </style></head><body><div class="wrap">
 <header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p></header>
@@ -220,6 +226,19 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     return h;
   }
 
+  var seenMem = {};
+  function seenLoad(){
+    try { var o = JSON.parse(localStorage.getItem("hh-watched") || "{}"); if (o && typeof o === "object") seenMem = o; } catch (e) {}
+  }
+  function seenSave(){ try { localStorage.setItem("hh-watched", JSON.stringify(seenMem)); } catch (e) {} }
+  function seenPrune(){
+    var live = {}; VIDEOS.forEach(function(v){ live[v.id] = 1; });
+    var changed = false;
+    Object.keys(seenMem).forEach(function(k){ if (!live[k]) { delete seenMem[k]; changed = true; } });
+    if (changed) seenSave();
+  }
+  seenLoad(); seenPrune();
+
   function card(v){
     var c = el("article", "match");
     var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx)); c.appendChild(head);
@@ -230,7 +249,17 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     var a = el("a", "watch", "Watch");
     a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
     a.setAttribute("aria-label", "Watch on YouTube: " + v.match);
-    row.appendChild(a); c.appendChild(row); return c;
+    var act = el("div", "act");
+    var lab = el("label", "seen-box");
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!seenMem[v.id];
+    cb.setAttribute("aria-label", "Mark as watched: " + v.match);
+    lab.appendChild(cb); lab.appendChild(document.createTextNode("Watched"));
+    if (cb.checked) c.classList.add("seen");
+    cb.addEventListener("change", function(){
+      if (cb.checked) { seenMem[v.id] = 1; c.classList.add("seen"); } else { delete seenMem[v.id]; c.classList.remove("seen"); }
+      seenSave();
+    });
+    act.appendChild(lab); act.appendChild(a); row.appendChild(act); c.appendChild(row); return c;
   }
 
   function group(title, sub, vids){
