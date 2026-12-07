@@ -407,7 +407,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result.</p>
-<p id="latest"></p><p>The page checks for new videos about every half hour. Times are shown in your local time zone.</p></div>
+<p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
@@ -422,14 +422,18 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   var DAY = {weekday:"long",month:"short",day:"numeric"};
   function dayKey(iso){ var d = new Date(iso); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 
-  var byLeague = {};
-  VIDEOS.forEach(function(v){ (byLeague[v.league] = byLeague[v.league] || []).push(v); });
-  var leagues = Object.keys(byLeague).sort(function(a, b){
-    var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
-    if (ia < 0) ia = 999; if (ib < 0) ib = 999;
-    return ia - ib || a.localeCompare(b);
-  });
-  var active = leagues[0];
+  var byLeague = {}, leagues = [], active;
+  function groupVideos(){
+    byLeague = {};
+    VIDEOS.forEach(function(v){ (byLeague[v.league] = byLeague[v.league] || []).push(v); });
+    leagues = Object.keys(byLeague).sort(function(a, b){
+      var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+      if (ia < 0) ia = 999; if (ib < 0) ib = 999;
+      return ia - ib || a.localeCompare(b);
+    });
+    if (!active || !byLeague[active]) active = leagues[0];
+  }
+  groupVideos();
 
   function fromHash(){
     var h = location.hash.replace("#", "");
@@ -623,6 +627,26 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   if (!leagues.length) { $("list").appendChild(el("p", "later", "No highlights found yet.")); return; }
   fromHash(); window.addEventListener("hashchange", function(){ fromHash(); render(); });
   render();
+
+  // Pick up new videos without a manual reload: re-read videos.json every 30 minutes, and when the tab is shown again.
+  var lastJson = JSON.stringify(VIDEOS), lastCheck = Date.now();
+  function refresh(){
+    lastCheck = Date.now();
+    fetch("videos.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(list){
+        if (!list || !list.length) return;
+        var j = JSON.stringify(list);
+        if (j === lastJson) return;
+        lastJson = j; VIDEOS = list; groupVideos();
+        var y = window.scrollY; render(); window.scrollTo(0, y);
+      })
+      .catch(function(){});
+  }
+  setInterval(refresh, 30 * 60 * 1000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && Date.now() - lastCheck > 10 * 60 * 1000) refresh();
+  });
 })();
 </script></body></html>
 """
