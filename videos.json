@@ -1,5 +1,32 @@
 [
   {
+    "league": "EFL Championship",
+    "match": "West Brom v Cardiff City",
+    "mw": null,
+    "id": "PKmfR7fubxY",
+    "title": "West Brom vs. Cardiff City: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-09T00:03:59+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 2,
+        "pts": 21,
+        "p": 9,
+        "form": "WDWWW",
+        "zone": "Promotion",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 17,
+        "pts": 10,
+        "p": 8,
+        "form": "WLLLW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
     "league": "UEFA Champions League",
     "match": "Villarreal v Sabah",
     "mw": null,
