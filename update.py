@@ -36,6 +36,13 @@ GOLAZO = re.compile(
     r"^(?P<a>.+?)\s+vs\.?\s+(?P<b>.+?):\s*(?:Extended\s+)?Highlights\s*\|\s*(?P<league>[^|]+?)\s*\|\s*CBS Sports Golazo\s*$",
     re.I)
 
+# Newer Golazo Champions League titles: 'Team vs. Team | <headline> | UCL League Phase'. The headline is
+# ignored because it can give the result away, and the card shows a neutral title instead.
+GOLAZO_HEADLINE = re.compile(
+    r"^(?P<a>.+?)\s+vs\.?\s+(?P<b>[^|:]+?)\s*\|\s*(?P<headline>[^|]+?)\s*\|\s*(?P<league>(?:UCL|UEL|UECL)\b[^|]*?)\s*$",
+    re.I)
+NOT_A_MATCH = re.compile(r"preview|predict|press conference|reaction|react|tactical|breakdown|analysis|analy[sz]|podcast|show", re.I)
+
 # Competition names, with the short names YouTube titles tend to use.
 ALIASES = {
     "laliga": "La Liga", "la liga": "La Liga",
@@ -83,9 +90,14 @@ def parse_nbc(entry, title, desc):
 def parse_golazo(entry, title, desc):
     """Golazo titles look like 'Team vs. Team: Extended Highlights | Serie A | CBS Sports Golazo'."""
     m = GOLAZO.match(title)
-    if not m:
-        return None
-    return {"league": canon(m.group("league")), "match": nice_match(m.group("a"), m.group("b")), "mw": None}
+    if m:
+        return {"league": canon(m.group("league")), "match": nice_match(m.group("a"), m.group("b")), "mw": None}
+    m = GOLAZO_HEADLINE.match(title)
+    if m and not NOT_A_MATCH.search(m.group("headline")):
+        lg = m.group("league").strip()
+        return {"league": canon(lg), "match": nice_match(m.group("a"), m.group("b")), "mw": None,
+                "neutral_title": "%s vs. %s: Extended Highlights | %s | CBS Sports Golazo" % (m.group("a").strip(), m.group("b").strip(), lg)}
+    return None
 
 
 def parse_espn(entry, title, desc):
@@ -143,7 +155,7 @@ def parse(text, channel):
             continue
         info.update({
             "id": e.findtext("yt:videoId", "", NS),
-            "title": title,
+            "title": info.pop("neutral_title", title),
             "published": e.findtext("a:published", "", NS),
             "channel": channel["name"],
         })
