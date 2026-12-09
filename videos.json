@@ -33,7 +33,25 @@
     "id": "-mdsK8LD_Bw",
     "title": "Birmingham City vs. Watford: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-08T23:49:29+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 13,
+        "p": 9,
+        "form": "WLWLL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 22,
+        "pts": 5,
+        "p": 8,
+        "form": "DLLDL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -42,7 +60,25 @@
     "id": "Ib6Krhpcu0E",
     "title": "Aston Villa vs. PSG: Extended Highlights | UCL League Phase | CBS Sports Golazo",
     "published": "2026-12-08T23:30:22+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 9,
+        "p": 5,
+        "form": "WWWLL",
+        "zone": "Play-off places",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 2,
+        "pts": 13,
+        "p": 5,
+        "form": "WWWWD",
+        "zone": "Top 8",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -51,7 +87,25 @@
     "id": "2k7QJIQJCNQ",
     "title": "Bayern vs. Slavia Praha: Extended Highlights | UCL League Phase | CBS Sports Golazo",
     "published": "2026-12-08T23:15:20+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 8,
+        "p": 5,
+        "form": "WDDWL",
+        "zone": "Play-off places",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 35,
+        "pts": 1,
+        "p": 5,
+        "form": "LLDLL",
+        "zone": "Out of the places",
+        "zc": "rel"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -60,7 +114,25 @@
     "id": "sKeyWj489Gw",
     "title": "Barcelona vs. Manchester City: Extended Highlights | UCL League Phase | CBS Sports Golazo",
     "published": "2026-12-08T23:00:37+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 12,
+        "p": 5,
+        "form": "WWLWW",
+        "zone": "Top 8",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 8,
+        "pts": 10,
+        "p": 5,
+        "form": "WLWWD",
+        "zone": "Top 8",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -78,7 +150,25 @@
     "id": "9gBI12pIp_c",
     "title": "West Ham United vs. Middlesbrough: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-08T22:27:25+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 21,
+        "pts": 6,
+        "p": 8,
+        "form": "LDLWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 9,
+        "pts": 14,
+        "p": 8,
+        "form": "DWWLD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -87,7 +177,25 @@
     "id": "kIk78r_iuHU",
     "title": "Queens Park Rangers vs. Wolves: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-08T22:26:09+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 12,
+        "p": 8,
+        "form": "WWDDL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 1,
+        "pts": 22,
+        "p": 10,
+        "form": "DWWDW",
+        "zone": "Promotion",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -96,7 +204,25 @@
     "id": "7l6g9Vg9NIE",
     "title": "Napoli vs. Club Brugge: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:24:05+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 28,
+        "pts": 4,
+        "p": 5,
+        "form": "LLWLD",
+        "zone": "Out of the places",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 13,
+        "pts": 9,
+        "p": 5,
+        "form": "LWWWL",
+        "zone": "Play-off places",
+        "zc": "po"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -105,7 +231,25 @@
     "id": "FOugTL_XctY",
     "title": "Aston Villa vs. PSG: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:19:50+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 9,
+        "p": 5,
+        "form": "WWWLL",
+        "zone": "Play-off places",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 2,
+        "pts": 13,
+        "p": 5,
+        "form": "WWWWD",
+        "zone": "Top 8",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -114,7 +258,25 @@
     "id": "MiWivjBePyE",
     "title": "Bayern vs. Slavia Praha: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:18:55+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 8,
+        "p": 5,
+        "form": "WDDWL",
+        "zone": "Play-off places",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 35,
+        "pts": 1,
+        "p": 5,
+        "form": "LLDLL",
+        "zone": "Out of the places",
+        "zc": "rel"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -123,7 +285,25 @@
     "id": "SIdUKmZEk6M",
     "title": "Roma vs. Sporting CP: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:18:15+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 26,
+        "pts": 5,
+        "p": 5,
+        "form": "DLWLD",
+        "zone": "Out of the places",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 9,
+        "pts": 10,
+        "p": 5,
+        "form": "WWLWD",
+        "zone": "Play-off places",
+        "zc": "po"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -132,7 +312,25 @@
     "id": "7eaxg-D-YV4",
     "title": "Manchester United vs. RB Leipzig: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:17:45+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 20,
+        "pts": 7,
+        "p": 5,
+        "form": "WLLWD",
+        "zone": "Play-off places",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 25,
+        "pts": 6,
+        "p": 5,
+        "form": "LWLLW",
+        "zone": "Out of the places",
+        "zc": "rel"
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -141,7 +339,25 @@
     "id": "twWZ1ed44TM",
     "title": "Barcelona vs. Manchester City: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:05:44+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 12,
+        "p": 5,
+        "form": "WWLWW",
+        "zone": "Top 8",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 8,
+        "pts": 10,
+        "p": 5,
+        "form": "WLWWD",
+        "zone": "Top 8",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -150,7 +366,25 @@
     "id": "lBw0-46jBoU",
     "title": "Wrexham vs. Charlton Athletic: Extended Highlights | EFL Championship | CBS Sports Golazo",
     "published": "2026-12-08T22:00:41+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 12,
+        "p": 8,
+        "form": "DWDWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 14,
+        "pts": 12,
+        "p": 9,
+        "form": "WLWLW",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
