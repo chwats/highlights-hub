@@ -94,6 +94,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 - 2026-12-07: The page now refreshes its own list while it is open (every 30 minutes, and when you return to the tab), so a manual
 - 2026-12-07: Added a Watched checkbox on every match; ticks are saved in the browser and watched matches are faded.
 - 2026-12-07: Club shields now line up with the club name (they scale with the text and sit level with it, not centred on the name plus table line).
+- 2026-12-09: Champions League videos from CBS Sports Golazo with the newer title style (`Team vs. Team | <headline> | UCL League Phase`) are now picked up. The headline can reveal the result, so the card shows a neutral title instead. Tactical breakdowns, previews, reactions and shows are still skipped.
   reload is no longer needed to see new matches.
 - 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
   about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
