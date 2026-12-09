@@ -304,6 +304,18 @@ def add_context(videos, key):
         print("%s: table context added to %d of %d video(s)" % (code, done, len(vids)))
 
 
+def dedupe(videos):
+    """One card per match: if a channel posts two videos of the same match within 48 hours, keep the latest."""
+    kept, out = {}, {}
+    for v in sorted(videos.values(), key=lambda v: v["published"], reverse=True):
+        k = (v.get("league"), v.get("match"))
+        if any(abs(when(v["published"]) - when(o["published"])) < timedelta(hours=48) for o in kept.get(k, [])):
+            continue
+        kept.setdefault(k, []).append(v)
+        out[v["id"]] = v
+    return out
+
+
 def load():
     if DATA.exists():
         videos = {}
@@ -357,6 +369,7 @@ def main():
         add_context(videos, key)
     else:
         print("FOOTBALL_DATA_KEY is not set, so table positions are skipped.")
+    videos = dedupe(videos)
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT.write_text(render(ordered), encoding="utf-8")
