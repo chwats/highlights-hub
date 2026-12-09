@@ -226,60 +226,6 @@
   },
   {
     "league": "UEFA Champions League",
-    "match": "Aston Villa v PSG",
-    "mw": null,
-    "id": "FOugTL_XctY",
-    "title": "Aston Villa vs. PSG: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
-    "published": "2026-12-08T22:19:50+00:00",
-    "channel": "CBS Sports Golazo",
-    "ctx": {
-      "a": {
-        "pos": 11,
-        "pts": 9,
-        "p": 5,
-        "form": "WWWLL",
-        "zone": "Play-off places",
-        "zc": "po"
-      },
-      "b": {
-        "pos": 2,
-        "pts": 13,
-        "p": 5,
-        "form": "WWWWD",
-        "zone": "Top 8",
-        "zc": "cl"
-      }
-    }
-  },
-  {
-    "league": "UEFA Champions League",
-    "match": "Bayern v Slavia Praha",
-    "mw": null,
-    "id": "MiWivjBePyE",
-    "title": "Bayern vs. Slavia Praha: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
-    "published": "2026-12-08T22:18:55+00:00",
-    "channel": "CBS Sports Golazo",
-    "ctx": {
-      "a": {
-        "pos": 16,
-        "pts": 8,
-        "p": 5,
-        "form": "WDDWL",
-        "zone": "Play-off places",
-        "zc": "po"
-      },
-      "b": {
-        "pos": 35,
-        "pts": 1,
-        "p": 5,
-        "form": "LLDLL",
-        "zone": "Out of the places",
-        "zc": "rel"
-      }
-    }
-  },
-  {
-    "league": "UEFA Champions League",
     "match": "Roma v Sporting CP",
     "mw": null,
     "id": "SIdUKmZEk6M",
@@ -329,33 +275,6 @@
         "form": "LWLLW",
         "zone": "Out of the places",
         "zc": "rel"
-      }
-    }
-  },
-  {
-    "league": "UEFA Champions League",
-    "match": "Barcelona v Manchester City",
-    "mw": null,
-    "id": "twWZ1ed44TM",
-    "title": "Barcelona vs. Manchester City: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
-    "published": "2026-12-08T22:05:44+00:00",
-    "channel": "CBS Sports Golazo",
-    "ctx": {
-      "a": {
-        "pos": 4,
-        "pts": 12,
-        "p": 5,
-        "form": "WWLWW",
-        "zone": "Top 8",
-        "zc": "cl"
-      },
-      "b": {
-        "pos": 8,
-        "pts": 10,
-        "p": 5,
-        "form": "WLWWD",
-        "zone": "Top 8",
-        "zc": "cl"
       }
     }
   },
