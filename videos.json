@@ -1,5 +1,383 @@
 [
   {
+    "league": "La Liga",
+    "match": "Real Betis v Racing Santander",
+    "mw": null,
+    "id": "Ec8hLDgLHU0",
+    "title": "Real Betis vs. Racing Santander | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-12T22:08:29+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 30,
+        "p": 15,
+        "form": "WWDLW",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 10,
+        "pts": 20,
+        "p": 15,
+        "form": "LWWWL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "Serie A",
+    "match": "Como v Bologna",
+    "mw": null,
+    "id": "TfmUmzYmkPE",
+    "title": "Como vs. Bologna: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-12T22:05:25+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 5,
+        "pts": 29,
+        "p": 14,
+        "form": "WLWWL",
+        "zone": "Europe",
+        "zc": "eu"
+      },
+      "b": {
+        "pos": 8,
+        "pts": 22,
+        "p": 14,
+        "form": "WWDDW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "Premier League",
+    "match": "Manchester City v Chelsea",
+    "mw": 15,
+    "id": "XD68umVcSxU",
+    "title": "Manchester City v. Chelsea | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
+    "published": "2026-12-12T20:20:06+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 2,
+        "pts": 27,
+        "p": 14,
+        "form": "LDDWD",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 7,
+        "pts": 22,
+        "p": 14,
+        "form": "LLLWW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Malaga v Barcelona",
+    "mw": null,
+    "id": "TReyy9KoewM",
+    "title": "TOP RANK VS. BOTTOM RANK 😮 Malaga vs. Barcelona | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-12T19:39:43+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 20,
+        "pts": 5,
+        "p": 15,
+        "form": "LLLLL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 1,
+        "pts": 45,
+        "p": 16,
+        "form": "WWWWW",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
+  },
+  {
+    "league": "Serie A",
+    "match": "Lecce v Sassuolo",
+    "mw": null,
+    "id": "7z2Ah275D-M",
+    "title": "Lecce vs. Sassuolo: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-12T19:12:48+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 15,
+        "pts": 13,
+        "p": 14,
+        "form": "LDLLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 18,
+        "pts": 9,
+        "p": 14,
+        "form": "LLLDL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Sheffield United v Burnley",
+    "mw": null,
+    "id": "KAZbcbD4PPE",
+    "title": "Sheffield United vs. Burnley: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T17:42:11+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 13,
+        "pts": 14,
+        "p": 9,
+        "form": "WDDDD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 19,
+        "pts": 9,
+        "p": 10,
+        "form": "DLWDD",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Cardiff City v Southampton",
+    "mw": null,
+    "id": "A6kvE9M2Nsk",
+    "title": "Cardiff City vs. Southampton: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T17:37:54+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 11,
+        "p": 9,
+        "form": "LLLWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 6,
+        "pts": 16,
+        "p": 10,
+        "form": "WDWLD",
+        "zone": "Play-offs",
+        "zc": "po"
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "West Ham United v Bristol City",
+    "mw": null,
+    "id": "xSyTOIe999k",
+    "title": "West Ham United vs. Bristol City: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T17:31:52+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 22,
+        "pts": 6,
+        "p": 9,
+        "form": "DLWDL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 24,
+        "pts": 5,
+        "p": 9,
+        "form": "LDLLL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Villarreal v Rayo Vallecano",
+    "mw": null,
+    "id": "DB0vM6RXTjo",
+    "title": "Villarreal vs. Rayo Vallecano | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-12T17:27:31+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 8,
+        "pts": 21,
+        "p": 15,
+        "form": "LWLWW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 13,
+        "pts": 18,
+        "p": 15,
+        "form": "LLWWL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Wolves v Millwall",
+    "mw": null,
+    "id": "FrujiDa6yf4",
+    "title": "Wolves vs. Millwall: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T17:25:17+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 1,
+        "pts": 25,
+        "p": 11,
+        "form": "WWDWW",
+        "zone": "Promotion",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 21,
+        "pts": 7,
+        "p": 10,
+        "form": "LLLWD",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Preston North End v Middlesbrough",
+    "mw": null,
+    "id": "-rpEdLjdmmg",
+    "title": "Preston North End vs. Middlesbrough: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T16:28:30+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 10,
+        "p": 9,
+        "form": "DWDDL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 5,
+        "pts": 17,
+        "p": 9,
+        "form": "WWLDW",
+        "zone": "Play-offs",
+        "zc": "po"
+      }
+    }
+  },
+  {
+    "league": "Serie A",
+    "match": "Cagliari v Venezia",
+    "mw": null,
+    "id": "6Ia1Q7FUkwE",
+    "title": "Cagliari vs. Venezia: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-12T16:22:39+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 16,
+        "p": 14,
+        "form": "LWLLL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 17,
+        "pts": 10,
+        "p": 14,
+        "form": "LWLDW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Levante v Alaves",
+    "mw": null,
+    "id": "OGXCi32ke1I",
+    "title": "Levante vs. Alaves | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-12T15:36:01+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 18,
+        "pts": 12,
+        "p": 15,
+        "form": "LDDLL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 9,
+        "pts": 20,
+        "p": 15,
+        "form": "LDWWD",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Stoke City v West Bromwich Albion",
+    "mw": null,
+    "id": "qZn0AvFXCR4",
+    "title": "Stoke City vs. West Bromwich Albion: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-12T15:08:03+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 19,
+        "p": 9,
+        "form": "WWLWL",
+        "zone": "Play-offs",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 2,
+        "pts": 22,
+        "p": 10,
+        "form": "DWWWD",
+        "zone": "Promotion",
+        "zc": "cl"
+      }
+    }
+  },
+  {
     "league": "EFL Championship",
     "match": "Bolton Wanderers v Wrexham",
     "mw": null,
