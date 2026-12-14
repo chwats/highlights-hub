@@ -400,7 +400,8 @@ def add_context(videos, key):
 def dedupe(videos):
     """One card per match: if a channel posts two videos of the same match within 48 hours, keep the latest."""
     kept, out = {}, {}
-    for v in sorted(videos.values(), key=lambda v: v["published"], reverse=True):
+    newest_first = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
+    for v in sorted(newest_first, key=lambda v: bool(v.get("approx"))):  # exact times win over approximate ones
         k = (v.get("league"), v.get("match"))
         if any(abs(when(v["published"]) - when(o["published"])) < timedelta(hours=48) for o in kept.get(k, [])):
             continue
