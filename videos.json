@@ -81,6 +81,42 @@
     }
   },
   {
+    "league": "Premier League",
+    "match": "Coventry City v Aston Villa",
+    "mw": 15,
+    "id": "jmelJRRdlII",
+    "title": "Coventry City v. Aston Villa | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
+    "published": "2026-12-13T19:10:06+00:00",
+    "channel": "NBC Sports"
+  },
+  {
+    "league": "Premier League",
+    "match": "Sunderland v Nottingham Forest",
+    "mw": 15,
+    "id": "crL0JJkumKQ",
+    "title": "Sunderland v. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
+    "published": "2026-12-13T18:02:32+00:00",
+    "channel": "NBC Sports"
+  },
+  {
+    "league": "Premier League",
+    "match": "Brighton v Everton",
+    "mw": 15,
+    "id": "yYFR86uUlUg",
+    "title": "Brighton v. Everton | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
+    "published": "2026-12-13T16:38:24+00:00",
+    "channel": "NBC Sports"
+  },
+  {
+    "league": "Premier League",
+    "match": "Arsenal v Bournemouth",
+    "mw": 15,
+    "id": "vO_fIG1B838",
+    "title": "Arsenal v. Bournemouth | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
+    "published": "2026-12-13T16:34:19+00:00",
+    "channel": "NBC Sports"
+  },
+  {
     "league": "Serie A",
     "match": "Inter v Torino",
     "mw": null,
@@ -270,6 +306,15 @@
     }
   },
   {
+    "league": "Premier League",
+    "match": "Ipswich Town v Newcastle United",
+    "mw": 15,
+    "id": "qdI2DvIPwns",
+    "title": "Ipswich Town v. Newcastle United | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
+    "published": "2026-12-12T18:26:38+00:00",
+    "channel": "NBC Sports"
+  },
+  {
     "league": "EFL Championship",
     "match": "Sheffield United v Burnley",
     "mw": null,
@@ -297,6 +342,15 @@
     }
   },
   {
+    "league": "Premier League",
+    "match": "Liverpool v Leeds United",
+    "mw": 15,
+    "id": "AkmqbRpRQJc",
+    "title": "Liverpool v. Leeds United | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
+    "published": "2026-12-12T17:39:17+00:00",
+    "channel": "NBC Sports"
+  },
+  {
     "league": "EFL Championship",
     "match": "Cardiff City v Southampton",
     "mw": null,
@@ -322,6 +376,15 @@
         "zc": "po"
       }
     }
+  },
+  {
+    "league": "Premier League",
+    "match": "Fulham v Brentford",
+    "mw": 15,
+    "id": "j2BlDL2yRSg",
+    "title": "Fulham v. Brentford | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
+    "published": "2026-12-12T17:34:04+00:00",
+    "channel": "NBC Sports"
   },
   {
     "league": "EFL Championship",
@@ -1161,6 +1224,15 @@
     }
   },
   {
+    "league": "Premier League",
+    "match": "Tottenham Hotspur v Arsenal",
+    "mw": 14,
+    "id": "PTyeUoG4fNA",
+    "title": "Tottenham Hotspur v. Arsenal | PREMIER LEAGUE HIGHLIGHTS | 12/6/2026",
+    "published": "2026-12-06T19:00:24+00:00",
+    "channel": "NBC Sports"
+  },
+  {
     "league": "Serie A",
     "match": "Lazio v Atalanta",
     "mw": null,
@@ -1717,6 +1789,15 @@
         "zc": "eu"
       }
     }
+  },
+  {
+    "league": "Premier League",
+    "match": "Chelsea v Liverpool",
+    "mw": 14,
+    "id": "uaApj-2ubIs",
+    "title": "Chelsea v. Liverpool | PREMIER LEAGUE HIGHLIGHTS | 12/5/2026",
+    "published": "2026-12-05T15:40:41+00:00",
+    "channel": "NBC Sports"
   },
   {
     "league": "La Liga",
