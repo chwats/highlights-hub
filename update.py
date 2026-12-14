@@ -197,7 +197,7 @@ def search_extra(channel, known):
                     found[vid] = title.strip()
         except Exception as ex:  # the feed still works if the search page does not
             print("  search '%s' failed: %s" % (q, type(ex).__name__ + " " + str(ex)[:80]), file=sys.stderr)
-    out, looked = [], 0
+    out, looked, errs = [], 0, []
     now = datetime.now(timezone.utc)
     for vid, title in found.items():
         if channel["parser"](None, title, "") is None or SCORE.search(title):
@@ -207,16 +207,21 @@ def search_extra(channel, known):
             break
         try:
             pub, desc = watch_info(vid)
-        except Exception:
+        except Exception as ex:
+            errs.append(type(ex).__name__)
             continue
-        if not pub or now - when(pub) > timedelta(days=10):
+        if not pub:
+            errs.append("no date")
+            continue
+        if now - when(pub) > timedelta(days=10):
             continue
         info = channel["parser"](None, title, desc)
         if info is None:
             continue
         info.update({"id": vid, "title": info.pop("neutral_title", title), "published": pub, "channel": channel["name"]})
         out.append(info)
-    print("  search page: %d candidate(s), %d recent full-match video(s) the feed did not have" % (len(found), len(out)))
+    print("  search page: %d candidate(s), %d matched the title rules, %d recent full-match video(s) the feed did not have%s"
+          % (len(found), looked, len(out), (" (watch page problems: %s)" % ", ".join(sorted(set(errs)))) if errs else ""))
     return out
 
 
