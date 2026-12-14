@@ -16,9 +16,10 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -138,6 +139,83 @@ def fetch(channel_id):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (highlights-hub)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8")
+
+
+# YouTube feeds only list the latest 15 uploads, and GitHub can leave long gaps between scheduled runs.
+# So each run also reads the channel's own search page, which reaches much further back.
+SEARCHES = {"NBC Sports": ["PREMIER LEAGUE HIGHLIGHTS"],
+            "CBS Sports Golazo": ["Extended Highlights", "UCL League Phase"],
+            "ESPN FC": ["LALIGA Highlights", "FA Cup Highlights"]}
+BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+           "Accept-Language": "en-US,en;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
+
+
+def http_text(url):
+    req = urllib.request.Request(url, headers=BROWSER)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def walk_videos(o):
+    if isinstance(o, dict):
+        t = o.get("title")
+        if "videoId" in o and isinstance(t, dict) and "runs" in t:
+            yield o["videoId"], "".join(r.get("text", "") for r in t["runs"])
+        for x in o.values():
+            yield from walk_videos(x)
+    elif isinstance(o, list):
+        for x in o:
+            yield from walk_videos(x)
+
+
+def search_page(channel_id, query):
+    html = http_text("https://www.youtube.com/channel/%s/search?query=%s" % (channel_id, urllib.parse.quote_plus(query)))
+    i = html.find("ytInitialData = ")
+    if i < 0:
+        raise ValueError("no page data (blocked or changed layout)")
+    data, _ = json.JSONDecoder().raw_decode(html, i + len("ytInitialData = "))
+    return list(walk_videos(data))
+
+
+def watch_info(vid):
+    html = http_text("https://www.youtube.com/watch?v=" + vid)
+    p = re.search(r'"publishDate":"(.*?)"', html) or re.search(r'itemprop="datePublished" content="(.*?)"', html)
+    d = re.search(r'"shortDescription":"(.*?)"', html)
+    pub = when(p.group(1)).astimezone(timezone.utc).isoformat() if p else None
+    return pub, (d.group(1) if d else "")
+
+
+def search_extra(channel, known):
+    """Videos the feed no longer shows: found through the channel search page, same title rules as the feed."""
+    found = {}
+    for q in SEARCHES.get(channel["name"], []):
+        try:
+            for vid, title in search_page(channel["id"], q):
+                if vid not in known and vid not in found:
+                    found[vid] = title.strip()
+        except Exception as ex:  # the feed still works if the search page does not
+            print("  search '%s' failed: %s" % (q, type(ex).__name__ + " " + str(ex)[:80]), file=sys.stderr)
+    out, looked = [], 0
+    now = datetime.now(timezone.utc)
+    for vid, title in found.items():
+        if channel["parser"](None, title, "") is None or SCORE.search(title):
+            continue
+        looked += 1
+        if looked > 40:
+            break
+        try:
+            pub, desc = watch_info(vid)
+        except Exception:
+            continue
+        if not pub or now - when(pub) > timedelta(days=10):
+            continue
+        info = channel["parser"](None, title, desc)
+        if info is None:
+            continue
+        info.update({"id": vid, "title": info.pop("neutral_title", title), "published": pub, "channel": channel["name"]})
+        out.append(info)
+    print("  search page: %d candidate(s), %d recent full-match video(s) the feed did not have" % (len(found), len(out)))
+    return out
 
 
 def parse(text, channel):
@@ -354,6 +432,8 @@ def main():
         except Exception as ex:  # keep the page as it was if a fetch fails
             print("Could not read %s: %s" % (ch["name"], ex), file=sys.stderr)
             continue
+        if "--from-file" not in args:
+            kept = kept + search_extra(ch, set(videos) | {v["id"] for v in kept})
         added = 0
         for v in kept:
             if v["id"] and v["id"] not in videos:
