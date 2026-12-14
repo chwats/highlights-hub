@@ -179,9 +179,17 @@ def search_page(channel_id, query):
     raise ValueError("no page data (blocked or changed layout)")
 
 
+WATCH_DIAG = []
+
+
 def watch_info(vid):
     html = http_text("https://www.youtube.com/watch?v=" + vid)
-    p = re.search(r'"publishDate":"(.*?)"', html) or re.search(r'itemprop="datePublished" content="(.*?)"', html)
+    p = (re.search(r'"publishDate":"(.*?)"', html) or re.search(r'itemprop="datePublished" content="(.*?)"', html)
+         or re.search(r'"uploadDate":"(.*?)"', html) or re.search(r'itemprop="uploadDate" content="(.*?)"', html))
+    if not p and not WATCH_DIAG:
+        WATCH_DIAG.append(1)
+        print("  watch page without a date: %d bytes, consent=%s, player=%s, desc=%s" % (
+            len(html), "consent" in html.lower(), "ytInitialPlayerResponse" in html, "shortDescription" in html))
     d = re.search(r'"shortDescription":"(.*?)"', html)
     pub = when(p.group(1)).astimezone(timezone.utc).isoformat() if p else None
     return pub, (d.group(1) if d else "")
