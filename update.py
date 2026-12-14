@@ -169,12 +169,14 @@ def walk_videos(o):
 
 
 def search_page(channel_id, query):
-    html = http_text("https://www.youtube.com/channel/%s/search?query=%s" % (channel_id, urllib.parse.quote_plus(query)))
-    i = html.find("ytInitialData = ")
-    if i < 0:
-        raise ValueError("no page data (blocked or changed layout)")
-    data, _ = json.JSONDecoder().raw_decode(html, i + len("ytInitialData = "))
-    return list(walk_videos(data))
+    url = "https://www.youtube.com/channel/%s/search?query=%s" % (channel_id, urllib.parse.quote_plus(query))
+    for attempt in range(2):  # the page is sometimes served without its data, so try twice
+        html = http_text(url)
+        m = re.search(r'ytInitialData"?\]?\s*=\s*', html)
+        if m:
+            data, _ = json.JSONDecoder().raw_decode(html, m.end())
+            return list(walk_videos(data))
+    raise ValueError("no page data (blocked or changed layout)")
 
 
 def watch_info(vid):
