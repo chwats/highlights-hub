@@ -96,6 +96,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 - 2026-12-07: Club shields now line up with the club name (they scale with the text and sit level with it, not centred on the name plus table line).
 - 2026-12-09: Champions League videos from CBS Sports Golazo with the newer title style (`Team vs. Team | <headline> | UCL League Phase`) are now picked up. The headline can reveal the result, so the card shows a neutral title instead. Tactical breakdowns, previews, reactions and shows are still skipped.
 - 2026-12-09: No more duplicate cards. If a channel posts two videos of the same match within 48 hours (for example a short and a long version), only the latest is kept (`dedupe()` in `update.py`).
+- 2026-12-14: Added back nine Premier League videos (Matchweek 14 and 15) that had dropped out of NBC's 15-item YouTube feed before the page saw them. The feed only lists the latest 15 uploads, so a long gap between runs can lose videos; if that happens, add them to `videos.json` by hand or ask for a backfill.
   reload is no longer needed to see new matches.
 - 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
   about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
