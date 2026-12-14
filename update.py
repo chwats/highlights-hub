@@ -157,10 +157,14 @@ def http_text(url):
 
 
 def walk_videos(o):
+    """Yield the video entries of a YouTube search page: id, title, description snippet, 'x ago' text."""
     if isinstance(o, dict):
         t = o.get("title")
         if "videoId" in o and isinstance(t, dict) and "runs" in t:
-            yield o["videoId"], "".join(r.get("text", "") for r in t["runs"])
+            snippet = o.get("descriptionSnippet") or {}
+            yield {"id": o["videoId"], "title": "".join(r.get("text", "") for r in t["runs"]),
+                   "desc": "".join(r.get("text", "") for r in snippet.get("runs", [])),
+                   "ago": (o.get("publishedTimeText") or {}).get("simpleText", "")}
         for x in o.values():
             yield from walk_videos(x)
     elif isinstance(o, list):
@@ -179,57 +183,53 @@ def search_page(channel_id, query):
     raise ValueError("no page data (blocked or changed layout)")
 
 
-WATCH_DIAG = []
+AGO = re.compile(r"(\d+)\s*(minute|min|month|mo|hour|hr|h|day|d|week|w|year|y|m)\w*\s+ago", re.I)
 
 
-def watch_info(vid):
-    html = http_text("https://www.youtube.com/watch?v=" + vid)
-    p = (re.search(r'"publishDate":"(.*?)"', html) or re.search(r'itemprop="datePublished" content="(.*?)"', html)
-         or re.search(r'"uploadDate":"(.*?)"', html) or re.search(r'itemprop="uploadDate" content="(.*?)"', html))
-    if not p and not WATCH_DIAG:
-        WATCH_DIAG.append(1)
-        print("  watch page without a date: %d bytes, consent=%s, player=%s, desc=%s" % (
-            len(html), "consent" in html.lower(), "ytInitialPlayerResponse" in html, "shortDescription" in html))
-    d = re.search(r'"shortDescription":"(.*?)"', html)
-    pub = when(p.group(1)).astimezone(timezone.utc).isoformat() if p else None
-    return pub, (d.group(1) if d else "")
+def approx_time(ago, now):
+    """'17h ago' -> a time about 17 hours back. Returns None for anything older than about ten days."""
+    m = AGO.search(ago or "")
+    if not m:
+        return None
+    n, unit = int(m.group(1)), m.group(2).lower()
+    if unit in ("minute", "min", "m"):
+        d = timedelta(minutes=n)
+    elif unit in ("hour", "hr", "h"):
+        d = timedelta(hours=n)
+    elif unit in ("day", "d") and n <= 10:
+        d = timedelta(days=n)
+    else:
+        return None
+    return (now - d).replace(microsecond=0).isoformat()
 
 
 def search_extra(channel, known):
-    """Videos the feed no longer shows: found through the channel search page, same title rules as the feed."""
+    """Videos the feed no longer shows, found through the channel search page. Same title rules as the feed.
+    The search page only says '17h ago', so these times are approximate until the feed shows the video."""
     found = {}
     for q in SEARCHES.get(channel["name"], []):
         try:
-            for vid, title in search_page(channel["id"], q):
-                if vid not in known and vid not in found:
-                    found[vid] = title.strip()
+            for item in search_page(channel["id"], q):
+                if item["id"] not in known and item["id"] not in found:
+                    found[item["id"]] = item
         except Exception as ex:  # the feed still works if the search page does not
             print("  search '%s' failed: %s" % (q, type(ex).__name__ + " " + str(ex)[:80]), file=sys.stderr)
-    out, looked, errs = [], 0, []
+    out, matched = [], 0
     now = datetime.now(timezone.utc)
-    for vid, title in found.items():
-        if channel["parser"](None, title, "") is None or SCORE.search(title):
+    for vid, item in found.items():
+        title = item["title"].strip()
+        info = channel["parser"](None, title, item["desc"])
+        if info is None or SCORE.search(title):
             continue
-        looked += 1
-        if looked > 40:
-            break
-        try:
-            pub, desc = watch_info(vid)
-        except Exception as ex:
-            errs.append(type(ex).__name__)
-            continue
+        matched += 1
+        pub = approx_time(item["ago"], now)
         if not pub:
-            errs.append("no date")
             continue
-        if now - when(pub) > timedelta(days=10):
-            continue
-        info = channel["parser"](None, title, desc)
-        if info is None:
-            continue
-        info.update({"id": vid, "title": info.pop("neutral_title", title), "published": pub, "channel": channel["name"]})
+        info.update({"id": vid, "title": info.pop("neutral_title", title), "published": pub,
+                     "channel": channel["name"], "approx": True})
         out.append(info)
-    print("  search page: %d candidate(s), %d matched the title rules, %d recent full-match video(s) the feed did not have%s"
-          % (len(found), looked, len(out), (" (watch page problems: %s)" % ", ".join(sorted(set(errs)))) if errs else ""))
+    print("  search page: %d candidate(s), %d matched the title rules, %d recent full-match video(s) the feed did not have"
+          % (len(found), matched, len(out)))
     return out
 
 
@@ -454,6 +454,8 @@ def main():
             if v["id"] and v["id"] not in videos:
                 videos[v["id"]] = v
                 added += 1
+            elif v["id"] and videos[v["id"]].get("approx") and not v.get("approx"):
+                videos[v["id"]] = v  # the feed now shows the exact time
         new += added
         print("%s: %d kept (%d new), %d skipped" % (ch["name"], len(kept), added, len(skipped)))
         # Show skipped titles that mention highlights, with digits masked so no score reaches the log.
