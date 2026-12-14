@@ -1,5 +1,32 @@
 [
   {
+    "league": "La Liga",
+    "match": "Real Madrid v Osasuna",
+    "mw": null,
+    "id": "vkVEGFQZEmc",
+    "title": "DOMINATION AT THE BERNABEU 🔥 Real Madrid vs. Osasuna | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-13T22:05:00+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 2,
+        "pts": 37,
+        "p": 16,
+        "form": "WWLWD",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 12,
+        "pts": 19,
+        "p": 15,
+        "form": "LDWDW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
     "league": "Serie A",
     "match": "Napoli v Milan",
     "mw": null,
@@ -54,6 +81,33 @@
     }
   },
   {
+    "league": "La Liga",
+    "match": "Real Sociedad v Getafe",
+    "mw": null,
+    "id": "ZXSRobnR9Dc",
+    "title": "Real Sociedad vs. Getafe | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-13T19:41:53+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 8,
+        "pts": 22,
+        "p": 16,
+        "form": "WLLLL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 18,
+        "pts": 13,
+        "p": 15,
+        "form": "WLLDL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
+  },
+  {
     "league": "Serie A",
     "match": "Parma v Fiorentina",
     "mw": null,
@@ -87,7 +141,25 @@
     "id": "jmelJRRdlII",
     "title": "Coventry City v. Aston Villa | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
     "published": "2026-12-13T19:10:06+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 15,
+        "pts": 15,
+        "p": 14,
+        "form": "LWLWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 12,
+        "pts": 19,
+        "p": 14,
+        "form": "DDDWD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "Premier League",
@@ -96,7 +168,52 @@
     "id": "crL0JJkumKQ",
     "title": "Sunderland v. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
     "published": "2026-12-13T18:02:32+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 12,
+        "p": 14,
+        "form": "WDLLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 15,
+        "pts": 14,
+        "p": 14,
+        "form": "WLWDD",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Deportivo v Athletic Club",
+    "mw": null,
+    "id": "WucKr6Sfna8",
+    "title": "Deportivo vs. Athletic Club | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-13T17:32:49+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 18,
+        "p": 15,
+        "form": "WDLLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 7,
+        "pts": 23,
+        "p": 15,
+        "form": "DLWDW",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "Premier League",
@@ -105,7 +222,25 @@
     "id": "yYFR86uUlUg",
     "title": "Brighton v. Everton | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
     "published": "2026-12-13T16:38:24+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 5,
+        "pts": 24,
+        "p": 14,
+        "form": "WLLDD",
+        "zone": "Europe",
+        "zc": "eu"
+      },
+      "b": {
+        "pos": 13,
+        "pts": 18,
+        "p": 14,
+        "form": "WLDLD",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "Premier League",
@@ -114,7 +249,25 @@
     "id": "vO_fIG1B838",
     "title": "Arsenal v. Bournemouth | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026",
     "published": "2026-12-13T16:34:19+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 1,
+        "pts": 31,
+        "p": 14,
+        "form": "WDDDD",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 8,
+        "pts": 22,
+        "p": 14,
+        "form": "WWWDL",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "Serie A",
@@ -167,6 +320,33 @@
         "form": "WWWWL",
         "zone": "Top 4",
         "zc": "cl"
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Atletico Madrid v Valencia",
+    "mw": null,
+    "id": "ULbO-9uLTy0",
+    "title": "Atletico Madrid vs. Valencia | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-13T15:27:56+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 3,
+        "pts": 34,
+        "p": 16,
+        "form": "LWWLL",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 15,
+        "pts": 16,
+        "p": 15,
+        "form": "WLWDW",
+        "zone": "",
+        "zc": ""
       }
     }
   },
@@ -312,7 +492,25 @@
     "id": "qdI2DvIPwns",
     "title": "Ipswich Town v. Newcastle United | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
     "published": "2026-12-12T18:26:38+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 12,
+        "p": 14,
+        "form": "LLDLL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 12,
+        "pts": 19,
+        "p": 14,
+        "form": "DDWWL",
+        "zone": "",
+        "zc": ""
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -348,7 +546,25 @@
     "id": "AkmqbRpRQJc",
     "title": "Liverpool v. Leeds United | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
     "published": "2026-12-12T17:39:17+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 3,
+        "pts": 25,
+        "p": 14,
+        "form": "WWDWL",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 5,
+        "pts": 23,
+        "p": 14,
+        "form": "WWWLW",
+        "zone": "Europe",
+        "zc": "eu"
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -384,7 +600,25 @@
     "id": "j2BlDL2yRSg",
     "title": "Fulham v. Brentford | PREMIER LEAGUE HIGHLIGHTS | 12/12/2026",
     "published": "2026-12-12T17:34:04+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 13,
+        "p": 14,
+        "form": "DDLDD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 6,
+        "pts": 22,
+        "p": 14,
+        "form": "LWWDD",
+        "zone": "Europe",
+        "zc": "eu"
+      }
+    }
   },
   {
     "league": "EFL Championship",
@@ -1230,7 +1464,25 @@
     "id": "PTyeUoG4fNA",
     "title": "Tottenham Hotspur v. Arsenal | PREMIER LEAGUE HIGHLIGHTS | 12/6/2026",
     "published": "2026-12-06T19:00:24+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 10,
+        "pts": 19,
+        "p": 13,
+        "form": "WLWWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 1,
+        "pts": 30,
+        "p": 13,
+        "form": "WWDDD",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "Serie A",
@@ -1797,7 +2049,25 @@
     "id": "uaApj-2ubIs",
     "title": "Chelsea v. Liverpool | PREMIER LEAGUE HIGHLIGHTS | 12/5/2026",
     "published": "2026-12-05T15:40:41+00:00",
-    "channel": "NBC Sports"
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 9,
+        "pts": 19,
+        "p": 13,
+        "form": "WLLLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 3,
+        "pts": 25,
+        "p": 13,
+        "form": "LWWDW",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
   },
   {
     "league": "La Liga",
