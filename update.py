@@ -422,7 +422,7 @@ def load():
 
 def render(videos):
     data = json.dumps(videos, ensure_ascii=True, separators=(",", ":")).replace("</", "<\\/")
-    return TEMPLATE.replace("{{DATA}}", data).replace("{{ORDER}}", json.dumps(LEAGUE_ORDER))
+    return TEMPLATE.replace("{{DATA}}", data).replace("{{ORDER}}", json.dumps(LEAGUE_ORDER)).replace("{{TILE_L}}", tile("#1f5c37", ".08")).replace("{{TILE_D}}", tile("#ffffff", ".05"))
 
 
 def main():
@@ -474,6 +474,15 @@ def main():
     print("%d new video(s), %d total." % (new, len(ordered)))
 
 
+# Football tile for the page background (colour and opacity filled in per theme)
+TILE = """<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><defs><g id='k'><clipPath id='a'><circle r='22'/></clipPath><circle r='22' fill='none'/><g clip-path='url(#a)'><path d='M7.93 -10.92 L5.21 -19.31 L12.34 -24.49 L19.47 -19.31 L16.75 -10.92 Z' fill='currentColor' fill-opacity='.85'/><path d='M12.84 4.17 L19.97 -1.01 L27.10 4.17 L24.38 12.56 L15.56 12.56 Z' fill='currentColor' fill-opacity='.85'/><path d='M-0.00 13.50 L7.13 18.68 L4.41 27.07 L-4.41 27.07 L-7.13 18.68 Z' fill='currentColor' fill-opacity='.85'/><path d='M-12.84 4.17 L-15.56 12.56 L-24.38 12.56 L-27.10 4.17 L-19.97 -1.01 Z' fill='currentColor' fill-opacity='.85'/><path d='M-7.93 -10.92 L-16.75 -10.92 L-19.47 -19.31 L-12.34 -24.49 L-5.21 -19.31 Z' fill='currentColor' fill-opacity='.85'/></g><circle r='22' fill='none'/><path d='M0.00 -8.00 L7.61 -2.47 L4.70 6.47 L-4.70 6.47 L-7.61 -2.47 Z' fill='currentColor' fill-opacity='.85'/><path d='M0.00 -8.00 L0.00 -13.50 M0.00 -13.50 L-10.29 -14.16 M0.00 -13.50 L10.29 -14.16 M7.61 -2.47 L12.84 -4.17 M12.84 -4.17 L10.29 -14.16 M12.84 -4.17 L16.64 5.41 M4.70 6.47 L7.94 10.92 M7.94 10.92 L16.64 5.41 M7.94 10.92 L0.00 17.50 M-4.70 6.47 L-7.94 10.92 M-7.94 10.92 L0.00 17.50 M-7.94 10.92 L-16.64 5.41 M-7.61 -2.47 L-12.84 -4.17 M-12.84 -4.17 L-16.64 5.41 M-12.84 -4.17 L-10.29 -14.16 ' fill='none'/></g></defs><g color='COLOR' opacity='OP' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><use href='#k' transform='translate(38 38) rotate(-12)'/><use href='#k' transform='translate(113 113) rotate(24)'/></g></svg>"""
+
+
+def tile(color, opacity):
+    svg = TILE.replace("COLOR", color).replace("OP", opacity)
+    return 'url("data:image/svg+xml,' + urllib.parse.quote(svg, safe="'/") + '")'
+
+
 TEMPLATE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -481,11 +490,11 @@ TEMPLATE = """<!doctype html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c37'/%3E%3Cpath d='M16 5 L25 8 V16 C25 21.5 21 25 16 27 C11 25 7 21.5 7 16 V8 Z' fill='%23f3f5ee'/%3E%3Cpath d='M13.5 11.5 L21 16 L13.5 20.5 Z' fill='%231f5c37'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f3f5ee;--surface:#fff;--surface-2:#e6ebdd;--fg:#15251a;--muted:#55665a;--line:#c9d2bf;--turf:#1f5c37;--turf-ink:#fff;--flag:#e0a800;
+:root{--bg:#f3f5ee;--surface:#fff;--surface-2:#e6ebdd;--fg:#15251a;--muted:#55665a;--line:#c9d2bf;--turf:#1f5c37;--turf-ink:#fff;--flag:#e0a800;--tile:{{TILE_L}};
 --font-display:"Barlow Condensed","Arial Narrow",sans-serif;--font-body:"Barlow",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1a13;--surface:#16251b;--surface-2:#1d3024;--fg:#eef3e8;--muted:#9fb2a3;--line:#2d4535;--turf:#3f9a63;--turf-ink:#07140b;--flag:#f0bd2b;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a13;--surface:#16251b;--surface-2:#1d3024;--fg:#eef3e8;--muted:#9fb2a3;--line:#2d4535;--turf:#3f9a63;--turf-ink:#07140b;--flag:#f0bd2b;--tile:{{TILE_D}};color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
+body{margin:0;background:var(--bg);background-image:var(--tile);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
 padding:24px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
 h1,h2,h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:0}
@@ -493,7 +502,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .lede{color:var(--muted);max-width:60ch;margin:12px 0 0}
 .kicker{font-family:var(--font-display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--turf);margin-bottom:6px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.tabs button{font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tabs button span{opacity:.65;font-variant-numeric:tabular-nums;margin-left:4px}
 .tabs button:focus-visible,.watch:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
@@ -529,7 +538,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .match.seen:hover,.match.seen:focus-within{opacity:1}
 .sync{margin-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .sync:empty{display:none}
-.sync button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.sync button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .sync button:hover{border-color:var(--fg)}
 .sync button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .later,.foot{color:var(--muted);font-size:.85rem}
