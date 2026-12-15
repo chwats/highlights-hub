@@ -534,8 +534,8 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .seen-box{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);cursor:pointer;white-space:nowrap}
 .seen-box input{width:20px;height:20px;margin:0;accent-color:var(--turf);cursor:pointer}
 .seen-box input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
-.match.seen{opacity:.55}
-.match.seen:hover,.match.seen:focus-within{opacity:1}
+.match.seen>*{opacity:.55}
+.match.seen:hover>*,.match.seen:focus-within>*{opacity:1}
 .sync{margin-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .sync:empty{display:none}
 .sync button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
