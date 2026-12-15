@@ -63,6 +63,26 @@ It can only show what is already in `videos.json`, so the 30-minute check on Git
 
 Each match has a **Watched** checkbox beside the Watch button. Ticking it fades the card and remembers the choice in your browser (local storage, key `hh-watched`), so it is still there when you come back or when the page refreshes itself. Ticks are per browser and per device, and clearing site data removes them. Entries for videos that have left the feed are dropped automatically.
 
+## Syncing watched games across devices
+
+The page has a **Sign in with Google** button under the title. Signing in keeps your Watched ticks in your own record in Firebase (project `game-highlights-hub`, Firestore collection `users`, one document per Google account). Without signing in, ticks stay in this browser, as before.
+
+- Each tick or untick is saved with the time it was made, and the newest choice wins, so two devices never undo each other. Open pages update live when another device changes something.
+- Signing in on a device merges the ticks already in that browser into your account.
+- The Firebase web config in `update.py` (`FB_CONFIG`) is not a secret. What protects the data is the Firestore rule below, which lets each person read and write only their own document.
+- Needed in the Firebase console: Authentication > Sign-in method > Google enabled; Authentication > Settings > Authorized domains includes `chwats.github.io`; Firestore database created, with these rules:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
 ## Everyday use
 
 Nothing to do. To update right away, open the Actions tab, choose **Update highlights**, then **Run workflow**.
@@ -98,6 +118,7 @@ Then open `index.html`. To rebuild from a saved copy of a feed, use
 - 2026-12-09: No more duplicate cards. If a channel posts two videos of the same match within 48 hours (for example a short and a long version), only the latest is kept (`dedupe()` in `update.py`).
 - 2026-12-14: Added back nine Premier League videos (Matchweek 14 and 15) that had dropped out of NBC's 15-item YouTube feed before the page saw them. The feed only lists the latest 15 uploads, so a long gap between runs can lose videos; if that happens, add them to `videos.json` by hand or ask for a backfill.
 - 2026-12-14: Videos can no longer be lost when GitHub skips runs. Every run now also reads each channel's YouTube search page, which reaches back much further than the 15-video feed, and adds any full-match highlight from the last ten days that the feed no longer shows (`search_extra()` in `update.py`, search terms in `SEARCHES`). Times for these videos are approximate (the search page only says '17h ago') until the feed shows them, and exact times win when the same match appears twice. If the search page ever stops working, the run log says `search ... failed` and the feed keeps working as before.
+- 2026-12-15: Added optional Google sign-in (Firebase) so Watched ticks sync between your devices. Ticks now store the time they were made; ticks saved earlier in a browser are kept.
   reload is no longer needed to see new matches.
 - 2026-12-05: GitHub's schedule was not firing (no automatic run for almost four hours), so the page fell behind. The check now runs
   about every 30 minutes instead of every 2 hours, to give GitHub more chances to run it. GitHub can still delay or skip scheduled
