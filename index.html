@@ -51,12 +51,18 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .seen-box input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .match.seen{opacity:.55}
 .match.seen:hover,.match.seen:focus-within{opacity:1}
+.sync{margin-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.sync:empty{display:none}
+.sync button{font:inherit;font-size:.88rem;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.sync button:hover{border-color:var(--fg)}
+.sync button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .later,.foot{color:var(--muted);font-size:.85rem}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
 @media (max-width:520px){.row{grid-template-columns:1fr}.act{justify-content:space-between}.watch{text-align:center}}
 </style></head><body><div class="wrap">
 <header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
-<p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p></header>
+<p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
+<div class="sync" id="sync"></div></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result.</p>
@@ -226,18 +232,31 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     return h;
   }
 
-  var seenMem = {};
-  function seenLoad(){
-    try { var o = JSON.parse(localStorage.getItem("hh-watched") || "{}"); if (o && typeof o === "object") seenMem = o; } catch (e) {}
+  var seenMem = {}, seenGone = {};  // id -> time it was ticked / unticked, so devices can agree on the latest choice
+  function lsGet(k){
+    try { var o = JSON.parse(localStorage.getItem(k) || "{}"); if (o && typeof o === "object") return o; } catch (e) {}
+    return {};
   }
-  function seenSave(){ try { localStorage.setItem("hh-watched", JSON.stringify(seenMem)); } catch (e) {} }
+  function seenLoad(){ seenMem = lsGet("hh-watched"); seenGone = lsGet("hh-unwatched"); }
+  function seenSave(){
+    try { localStorage.setItem("hh-watched", JSON.stringify(seenMem)); localStorage.setItem("hh-unwatched", JSON.stringify(seenGone)); } catch (e) {}
+  }
   function seenPrune(){
     var live = {}; VIDEOS.forEach(function(v){ live[v.id] = 1; });
     var changed = false;
-    Object.keys(seenMem).forEach(function(k){ if (!live[k]) { delete seenMem[k]; changed = true; } });
+    [seenMem, seenGone].forEach(function(m){
+      Object.keys(m).forEach(function(k){ if (!live[k]) { delete m[k]; changed = true; } });
+    });
     if (changed) seenSave();
   }
   seenLoad(); seenPrune();
+  var pushSeen = function(){};  // replaced by the sync code at the bottom once someone signs in
+  function setSeen(id, on){
+    var t = Date.now();
+    if (on) { seenMem[id] = t; delete seenGone[id]; } else { delete seenMem[id]; seenGone[id] = t; }
+    seenSave();
+    pushSeen(id, on, t);
+  }
 
   function card(v){
     var c = el("article", "match");
@@ -256,8 +275,8 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     lab.appendChild(cb); lab.appendChild(document.createTextNode("Watched"));
     if (cb.checked) c.classList.add("seen");
     cb.addEventListener("change", function(){
-      if (cb.checked) { seenMem[v.id] = 1; c.classList.add("seen"); } else { delete seenMem[v.id]; c.classList.remove("seen"); }
-      seenSave();
+      if (cb.checked) c.classList.add("seen"); else c.classList.remove("seen");
+      setSeen(v.id, cb.checked);
     });
     act.appendChild(lab); act.appendChild(a); row.appendChild(act); c.appendChild(row); return c;
   }
@@ -322,6 +341,98 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   setInterval(refresh, 30 * 60 * 1000);
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden && Date.now() - lastCheck > 10 * 60 * 1000) refresh();
+  });
+
+  // Optional sync across devices. Sign in with Google and your ticks are kept in your own Firestore record.
+  // The page works the same without it: ticks stay in this browser.
+  var FB_CONFIG = {apiKey: "AIzaSyBwDF0YNCCS1phum9uLziNdPFvxIBy2N-c", authDomain: "game-highlights-hub.firebaseapp.com",
+                   projectId: "game-highlights-hub", appId: "1:532162449701:web:cc0ab6a4e1c6f8652bcacc"};
+  var FB_BASE = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var fbAuth = null, fbDb = null, fbDoc = null, fbUnsub = null, syncUser = null, syncNote = "";
+
+  function loadScript(src, ok){
+    var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function(){};
+    document.head.appendChild(s);
+  }
+  function rerender(){ var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function noteError(e, what){
+    var code = (e && e.code) || "error";
+    syncNote = code === "auth/unauthorized-domain" ? "Sign-in is not switched on for this web address yet."
+      : code === "permission-denied" || code === "firestore/permission-denied" ? "Sync is not allowed yet (database rules)."
+      : what + " (" + code + ")";
+    syncUI();
+  }
+  function syncUI(){
+    var box = $("sync"); box.innerHTML = "";
+    if (!fbAuth) return;
+    if (syncUser) {
+      box.appendChild(el("span", "", "Synced as " + (syncUser.displayName || syncUser.email || "your account")));
+      var o = el("button", "", "Sign out"); o.type = "button";
+      o.addEventListener("click", function(){ fbAuth.signOut(); });
+      box.appendChild(o);
+    } else {
+      var b = el("button", "", "Sign in with Google to sync watched games"); b.type = "button";
+      b.addEventListener("click", signIn);
+      box.appendChild(b);
+    }
+    if (syncNote) box.appendChild(el("span", "", syncNote));
+  }
+  function signIn(){
+    syncNote = "";
+    var p = new firebase.auth.GoogleAuthProvider();
+    fbAuth.signInWithPopup(p).catch(function(e){
+      var c = e && e.code;
+      if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") fbAuth.signInWithRedirect(p);
+      else if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") noteError(e, "Sign-in failed");
+    });
+  }
+  // The newest choice for each game wins, whichever device made it.
+  function mergeRemote(w, u){
+    var ids = {}, changed = false;
+    [seenMem, seenGone, w, u].forEach(function(m){ Object.keys(m).forEach(function(k){ ids[k] = 1; }); });
+    Object.keys(ids).forEach(function(id){
+      var tw = Math.max(seenMem[id] || 0, w[id] || 0), tu = Math.max(seenGone[id] || 0, u[id] || 0);
+      if (tw > tu) {
+        if (seenMem[id] !== tw) { seenMem[id] = tw; changed = true; }
+        delete seenGone[id];
+      } else if (tu > 0) {
+        if (seenMem[id]) { delete seenMem[id]; changed = true; }
+        seenGone[id] = tu;
+      }
+    });
+    seenPrune();
+    return changed;
+  }
+  function initSync(){
+    try { firebase.initializeApp(FB_CONFIG); fbAuth = firebase.auth(); fbDb = firebase.firestore(); } catch (e) { return; }
+    fbAuth.getRedirectResult().catch(function(e){ noteError(e, "Sign-in failed"); });
+    fbAuth.onAuthStateChanged(function(user){
+      syncUser = user; syncNote = "";
+      if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+      fbDoc = null; pushSeen = function(){};
+      if (user) {
+        fbDoc = fbDb.collection("users").doc(user.uid);
+        pushSeen = function(id, on, t){
+          var d = {}; d[on ? "w" : "u"] = {}; d[on ? "w" : "u"][id] = t;
+          fbDoc.set(d, { merge: true }).catch(function(e){ noteError(e, "Could not save"); });
+        };
+        var first = true;
+        fbUnsub = fbDoc.onSnapshot(function(snap){
+          var d = snap.exists ? snap.data() : {};
+          if (mergeRemote(d.w || {}, d.u || {})) { seenSave(); rerender(); }
+          if (first) {
+            first = false;
+            fbDoc.set({ w: seenMem, u: seenGone }, { merge: true }).catch(function(e){ noteError(e, "Could not save"); });
+          }
+        }, function(e){ noteError(e, "Sync problem"); });
+      }
+      syncUI();
+    });
+  }
+  loadScript(FB_BASE + "firebase-app-compat.js", function(){
+    loadScript(FB_BASE + "firebase-auth-compat.js", function(){
+      loadScript(FB_BASE + "firebase-firestore-compat.js", initSync);
+    });
   });
 })();
 </script></body></html>
