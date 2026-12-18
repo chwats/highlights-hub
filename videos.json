@@ -1,5 +1,32 @@
 [
   {
+    "league": "Serie A",
+    "match": "Frosinone v Lazio",
+    "mw": null,
+    "id": "RyH0hdqB7s8",
+    "title": "Frosinone vs. Lazio: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-18T19:47:33+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 6,
+        "pts": 27,
+        "p": 15,
+        "form": "LLWDW",
+        "zone": "Europe",
+        "zc": "eu"
+      },
+      "b": {
+        "pos": 1,
+        "pts": 39,
+        "p": 15,
+        "form": "DWWDW",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
+  },
+  {
     "league": "Carabao Cup",
     "match": "Fleetwood Town v Everton",
     "mw": null,
