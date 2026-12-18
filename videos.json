@@ -1,5 +1,59 @@
 [
   {
+    "league": "EFL Championship",
+    "match": "West Bromwich Albion v Sheffield United",
+    "mw": null,
+    "id": "ojOHU0iRYng",
+    "title": "West Bromwich Albion vs Sheffield United: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-18T22:28:51+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 2,
+        "pts": 22,
+        "p": 11,
+        "form": "WWWDL",
+        "zone": "Promotion",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 6,
+        "pts": 17,
+        "p": 10,
+        "form": "DDDDW",
+        "zone": "Play-offs",
+        "zc": "po"
+      }
+    }
+  },
+  {
+    "league": "Serie A",
+    "match": "Lecce v Inter",
+    "mw": null,
+    "id": "F_nR1QL0D_0",
+    "title": "Lecce vs. Inter: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-18T22:14:18+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 15,
+        "pts": 13,
+        "p": 15,
+        "form": "DLLWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 2,
+        "pts": 34,
+        "p": 15,
+        "form": "WDWDD",
+        "zone": "Top 4",
+        "zc": "cl"
+      }
+    }
+  },
+  {
     "league": "Serie A",
     "match": "Frosinone v Lazio",
     "mw": null,
