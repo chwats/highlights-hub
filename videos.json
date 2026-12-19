@@ -1,5 +1,32 @@
 [
   {
+    "league": "Serie A",
+    "match": "Sassuolo v Parma",
+    "mw": null,
+    "id": "Fbc0YnAH5ag",
+    "title": "Sassuolo vs. Parma: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-19T16:15:36+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 12,
+        "p": 15,
+        "form": "LLDLW",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 18,
+        "pts": 11,
+        "p": 15,
+        "form": "LLLLW",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      }
+    }
+  },
+  {
     "league": "La Liga",
     "match": "Sevilla v Racing Santander",
     "mw": null,
@@ -168,7 +195,18 @@
     "id": "zvQj90SqrIY",
     "title": "Fleetwood Town vs. Everton: Extended Highlights | Carabao Cup | CBS Sports Golazo",
     "published": "2026-12-17T22:03:30+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "EFL League Two",
+        "pos": 10
+      },
+      "b": {
+        "lg": "Premier League",
+        "pos": 13
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Coppa Italia",
@@ -177,7 +215,18 @@
     "id": "c8fyV0t35UQ",
     "title": "Napoli vs. Fiorentina: Extended Highlights | Coppa Italia | CBS Sports Golazo",
     "published": "2026-12-16T22:41:25+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Serie A",
+        "pos": 10
+      },
+      "b": {
+        "lg": "Serie A",
+        "pos": 17
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Carabao Cup",
@@ -186,7 +235,18 @@
     "id": "wjKiQ9LgVIM",
     "title": "Liverpool vs. AFC Bournemouth: Extended Highlights | Carabao Cup | CBS Sports Golazo",
     "published": "2026-12-16T22:29:52+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Premier League",
+        "pos": 4
+      },
+      "b": {
+        "lg": "Premier League",
+        "pos": 8
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Carabao Cup",
@@ -195,7 +255,18 @@
     "id": "46NdENS8BRE",
     "title": "Crystal Palace vs. Sunderland: Extended Highlights | Carabao Cup | CBS Sports Golazo",
     "published": "2026-12-16T21:45:37+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Premier League",
+        "pos": 20
+      },
+      "b": {
+        "lg": "Premier League",
+        "pos": 17
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Carabao Cup",
@@ -204,7 +275,18 @@
     "id": "MdibV7KowEs",
     "title": "Manchester City vs. Bradford City: Extended Highlights | Carabao Cup | CBS Sports Golazo",
     "published": "2026-12-15T22:36:40+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Premier League",
+        "pos": 2
+      },
+      "b": {
+        "lg": "EFL League One",
+        "pos": 5
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Coppa Italia",
@@ -213,7 +295,18 @@
     "id": "MlgcnqOKRWM",
     "title": "Bologna vs. Palermo: Extended Highlights | Coppa Italia | CBS Sports Golazo",
     "published": "2026-12-15T22:23:01+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Serie A",
+        "pos": 8
+      },
+      "b": {
+        "lg": "Serie B",
+        "pos": 1
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Premier League",
@@ -1625,7 +1718,18 @@
     "id": "IC7fAuwn9tc",
     "title": "2nd Round: Guiseley vs. Notts County | FA Cup Highlights | ESPN FC",
     "published": "2026-12-07T21:38:53+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "tl": {
+      "a": {
+        "lg": "Northern Premier League Premier Division",
+        "pos": 6
+      },
+      "b": {
+        "lg": "EFL League One",
+        "pos": 15
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Serie A",
@@ -1914,7 +2018,18 @@
     "id": "W1X3Dwkr8h0",
     "title": "2nd Round: Salisbury FC vs. Blackpool | FA Cup Highlights | ESPN FC",
     "published": "2026-12-06T14:33:00+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "tl": {
+      "a": {
+        "lg": "National League South",
+        "pos": 9
+      },
+      "b": {
+        "lg": "EFL League One",
+        "pos": 23
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Serie A",
@@ -2112,7 +2227,18 @@
     "id": "uinYVMaeQ40",
     "title": "2nd Round: Dover Athletic vs. Leicester City | FA Cup Highlights | ESPN FC",
     "published": "2026-12-05T19:31:08+00:00",
-    "channel": "ESPN FC"
+    "channel": "ESPN FC",
+    "tl": {
+      "a": {
+        "lg": "National League South",
+        "pos": 11
+      },
+      "b": {
+        "lg": "EFL League One",
+        "pos": 7
+      }
+    },
+    "tl_at": "2026-12-19T16:37:13+00:00"
   },
   {
     "league": "Serie A",
