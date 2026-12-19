@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -397,6 +398,161 @@ def add_context(videos, key):
         print("%s: table context added to %d of %d video(s)" % (code, done, len(vids)))
 
 
+# Cup cards: which league each club plays in, and where it stands in it.
+# Top leagues come from football-data.org. Lower leagues are read from Wikipedia's season pages, because
+# the free football-data.org plan does not cover them. Labels are in page order, and a page is skipped
+# if it does not have as many league tables as labels.
+CUP_COMPETITIONS = {"FA Cup", "Carabao Cup", "Coppa Italia", "Copa del Rey"}
+WIKI_LEAGUES = [
+    ("EFL League One", ["EFL League One"]),
+    ("EFL League Two", ["EFL League Two"]),
+    ("National League", ["National League", "National League North", "National League South"]),
+    ("Southern Football League", ["Southern League Premier Central", "Southern League Premier South",
+                                  "Southern League Division One Central", "Southern League Division One South"]),
+    ("Isthmian League", ["Isthmian League Premier Division", "Isthmian League North Division",
+                         "Isthmian League South Central Division", "Isthmian League South East Division"]),
+    ("Northern Premier League", ["Northern Premier League Premier Division", "Northern Premier League Division One East",
+                                 "Northern Premier League Division One Midlands", "Northern Premier League Division One West"]),
+    ("Serie B", ["Serie B"]),
+    ("Segunda Divisi\u00f3n", ["Segunda Divisi\u00f3n"]),
+]
+
+
+class TableParser(HTMLParser):
+    """Collects every HTML table as a list of rows of cell text. Footnote markers and styles are ignored."""
+
+    def __init__(self):
+        super().__init__()
+        self.tables, self.stack, self.row, self.cell, self.skip = [], [], None, None, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("style", "script", "sup"):
+            self.skip += 1
+        elif tag == "table":
+            self.stack.append([])
+        elif tag == "tr" and self.stack:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("style", "script", "sup"):
+            self.skip = max(0, self.skip - 1)
+        elif tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.stack:
+            self.stack[-1].append(self.row)
+            self.row = None
+        elif tag == "table" and self.stack:
+            self.tables.append(self.stack.pop())
+
+    def handle_data(self, data):
+        if self.cell is not None and not self.skip:
+            self.cell.append(data)
+
+
+def wiki_tables(title):
+    """The league tables (Pos ... Pts) on a Wikipedia page, each as a list of (position, club name)."""
+    url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+        {"action": "parse", "format": "json", "prop": "text", "redirects": 1, "page": title})
+    req = urllib.request.Request(url, headers={"User-Agent": "highlights-hub/1.0 (https://github.com/chwats/highlights-hub)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    if "error" in data:
+        return []
+    parser = TableParser()
+    parser.feed(data["parse"]["text"]["*"])
+    out = []
+    for t in parser.tables:
+        if not t or not t[0] or not t[0][0].startswith("Pos") or not any(c.startswith("Pts") for c in t[0]):
+            continue
+        rows = []
+        for r in t[1:]:
+            if len(r) > 1 and r[0].isdigit():
+                name = re.sub(r"\[[^\]]*\]", "", r[1])
+                name = re.sub(r"\s*\([A-Z](?:,\s*[A-Z])*\)\s*$", "", name).strip()  # '(C)', '(P)', '(R)' markers
+                rows.append((int(r[0]), name))
+        out.append(rows)
+    return out
+
+
+def cup_pool(key):
+    """Every club we can place in a league: id -> name keys, and id -> (league, position now)."""
+    teams, info = {}, {}
+    n = 0
+    if key:
+        for lg, code in FD_CODES.items():
+            if code == "CL":
+                continue
+            try:
+                req = urllib.request.Request("https://api.football-data.org/v4/competitions/%s/standings" % code,
+                                             headers={"X-Auth-Token": key})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+                table = next((s["table"] for s in data["standings"] if s.get("type") == "TOTAL"), [])
+            except Exception as ex:
+                print("Could not read the %s table for cup labels: %s" % (lg, type(ex).__name__), file=sys.stderr)
+                continue
+            for row in table:
+                n += 1
+                teams[n] = team_keys(row["team"])
+                info[n] = (lg, row["position"])
+    now = datetime.now(timezone.utc)
+    y = now.year if now.month >= 7 else now.year - 1
+    season = "%d\u2013%02d" % (y, (y + 1) % 100)
+    for page, labels in WIKI_LEAGUES:
+        try:
+            tables = wiki_tables("%s %s" % (season, page))
+        except Exception as ex:
+            print("Could not read %s %s: %s" % (season, page, type(ex).__name__), file=sys.stderr)
+            continue
+        if len(tables) != len(labels):
+            if tables:
+                print("Skipped %s: found %d table(s), expected %d" % (page, len(tables), len(labels)), file=sys.stderr)
+            continue
+        for label, rows in zip(labels, tables):
+            for pos, name in rows:
+                n += 1
+                teams[n] = {norm(name)} - {""}
+                info[n] = (label, pos)
+    print("Cup labels: %d clubs known across the leagues" % len(teams))
+    return teams, info
+
+
+def add_cup_leagues(videos, key):
+    """Give cup videos the league and current table position of each club (stored as 'tl')."""
+    now = datetime.now(timezone.utc)
+    todo = []
+    for v in videos.values():
+        if v.get("league") not in CUP_COMPETITIONS or v.get("match", "").count(" v ") != 1:
+            continue
+        tl = v.get("tl") or {}
+        if "a" in tl and "b" in tl:
+            continue
+        if now - when(v["published"]) > timedelta(days=14):
+            continue
+        if v.get("tl_at") and now - when(v["tl_at"]) < timedelta(hours=6):
+            continue  # an incomplete lookup is retried every six hours, not every run
+        todo.append(v)
+    if not todo:
+        return
+    teams, info = cup_pool(key)
+    full = 0
+    for v in todo:
+        tl = v.get("tl") or {}
+        for tag, name in zip(("a", "b"), v["match"].split(" v ")):
+            if tag not in tl:
+                i = find_team(name, teams)
+                if i is not None:
+                    tl[tag] = {"lg": info[i][0], "pos": info[i][1]}
+        if tl:
+            v["tl"] = tl
+        v["tl_at"] = now.replace(microsecond=0).isoformat()
+        full += "a" in tl and "b" in tl
+    print("Cup labels: %d video(s) checked, %d now have both clubs" % (len(todo), full))
+
+
 def dedupe(videos):
     """One card per match: if a channel posts two videos of the same match within 48 hours, keep the latest."""
     kept, out = {}, {}
@@ -467,6 +623,10 @@ def main():
         add_context(videos, key)
     else:
         print("FOOTBALL_DATA_KEY is not set, so table positions are skipped.")
+    try:
+        add_cup_leagues(videos, key)
+    except Exception as ex:  # cup labels are optional, so never stop the update for them
+        print("Cup labels skipped: %s" % type(ex).__name__, file=sys.stderr)
     videos = dedupe(videos)
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -550,7 +710,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <div class="sync" id="sync"></div></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
-<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result.</p>
+<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added.</p>
 <p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -704,16 +864,21 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     if (c.zone) d.appendChild(el("span", "zone z-" + c.zc, c.zone));
     return d;
   }
-  function teamEl(name, c){
+  function tlEl(t){
+    var d = el("div", "ctx");
+    d.appendChild(el("span", "", t.lg + (t.pos ? " · " + ord(t.pos) : "")));
+    return d;
+  }
+  function teamEl(name, c, t){
     var s = el("span", "team"); s.appendChild(badge(name));
     var tx = el("span", "tx"); tx.appendChild(el("span", "", name));
-    if (c) tx.appendChild(ctxEl(c));
+    if (c) tx.appendChild(ctxEl(c)); else if (t) tx.appendChild(tlEl(t));
     s.appendChild(tx); return s;
   }
-  function matchTitle(m, ctx){
+  function matchTitle(m, ctx, tl){
     var h = el("h3", ""), parts = m.split(" v ");
     if (parts.length !== 2) { h.textContent = m; return h; }
-    h.appendChild(teamEl(parts[0], ctx && ctx.a)); h.appendChild(el("span", "vs", "v")); h.appendChild(teamEl(parts[1], ctx && ctx.b));
+    h.appendChild(teamEl(parts[0], ctx && ctx.a, tl && tl.a)); h.appendChild(el("span", "vs", "v")); h.appendChild(teamEl(parts[1], ctx && ctx.b, tl && tl.b));
     return h;
   }
 
@@ -745,7 +910,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 
   function card(v){
     var c = el("article", "match");
-    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx)); c.appendChild(head);
+    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx, v.tl)); c.appendChild(head);
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
