@@ -1,6 +1,276 @@
 [
   {
     "league": "Serie A",
+    "match": "Milan v Como",
+    "mw": null,
+    "id": "OfxGQEaQDvc",
+    "title": "Milan vs. Como: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-19T19:16:21+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 3,
+        "pts": 34,
+        "p": 15,
+        "form": "WWWWD",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 5,
+        "pts": 32,
+        "p": 15,
+        "form": "LWWLW",
+        "zone": "Europe",
+        "zc": "eu"
+      }
+    }
+  },
+  {
+    "league": "Premier League",
+    "match": "Manchester City v Hull City",
+    "mw": 16,
+    "id": "snD7BXMRfrc",
+    "title": "Manchester City v. Hull City | PREMIER LEAGUE HIGHLIGHTS | 12/19/2026",
+    "published": "2026-12-19T18:52:16+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 2,
+        "pts": 28,
+        "p": 15,
+        "form": "DDWDD",
+        "zone": "Top 4",
+        "zc": "cl"
+      },
+      "b": {
+        "pos": 7,
+        "pts": 24,
+        "p": 15,
+        "form": "WWDWW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "Premier League",
+    "match": "Bournemouth v Coventry City",
+    "mw": 16,
+    "id": "ubp8tj_h2hM",
+    "title": "Bournemouth v. Coventry City | PREMIER LEAGUE HIGHLIGHTS | 12/19/2026",
+    "published": "2026-12-19T18:42:41+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 22,
+        "p": 15,
+        "form": "WWDLL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 15,
+        "pts": 15,
+        "p": 15,
+        "form": "WLWLL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "Premier League",
+    "match": "Leeds United v Fulham",
+    "mw": 16,
+    "id": "7HMnRcndZrs",
+    "title": "Leeds United v. Fulham | PREMIER LEAGUE HIGHLIGHTS | 12/19/2026",
+    "published": "2026-12-19T17:51:34+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 8,
+        "pts": 24,
+        "p": 15,
+        "form": "WWLWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 16,
+        "pts": 13,
+        "p": 15,
+        "form": "DLDDL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Middlesbrough v Portsmouth",
+    "mw": null,
+    "id": "BZIomQKSJNw",
+    "title": "Middlesbrough vs. Portsmouth: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-19T17:46:56+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 5,
+        "pts": 20,
+        "p": 10,
+        "form": "WLDWW",
+        "zone": "Play-offs",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 14,
+        "pts": 15,
+        "p": 11,
+        "form": "WLLWL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Valencia v Espanyol",
+    "mw": null,
+    "id": "rYph70pg6T8",
+    "title": "Valencia vs. Espanyol | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-19T17:33:59+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 15,
+        "pts": 17,
+        "p": 16,
+        "form": "LWDWD",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 13,
+        "pts": 18,
+        "p": 16,
+        "form": "DWDDD",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Burnley v Stoke City",
+    "mw": null,
+    "id": "TEJBQp30Baw",
+    "title": "Burnley vs. Stoke City: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-19T17:33:09+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 22,
+        "pts": 9,
+        "p": 11,
+        "form": "LWDDL",
+        "zone": "Relegation zone",
+        "zc": "rel"
+      },
+      "b": {
+        "pos": 3,
+        "pts": 22,
+        "p": 10,
+        "form": "WLWLW",
+        "zone": "Play-offs",
+        "zc": "po"
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Southampton v Blackburn Rovers",
+    "mw": null,
+    "id": "-4ac9p5WWRQ",
+    "title": "Southampton vs. Blackburn Rovers: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-19T17:22:49+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 10,
+        "pts": 16,
+        "p": 11,
+        "form": "DWLDL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 15,
+        "pts": 15,
+        "p": 11,
+        "form": "WWLDL",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Norwich City v Wolves",
+    "mw": null,
+    "id": "r7WI2w6EErw",
+    "title": "Norwich City vs. Wolves: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-19T17:20:58+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 20,
+        "p": 12,
+        "form": "DDDDD",
+        "zone": "Play-offs",
+        "zc": "po"
+      },
+      "b": {
+        "pos": 1,
+        "pts": 26,
+        "p": 12,
+        "form": "WDWWD",
+        "zone": "Promotion",
+        "zc": "cl"
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Wrexham v Queens Park Rangers",
+    "mw": null,
+    "id": "93KpgwOphLU",
+    "title": "Wrexham vs. Queens Park Rangers: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-19T17:14:00+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 13,
+        "pts": 15,
+        "p": 10,
+        "form": "DWDWL",
+        "zone": "",
+        "zc": ""
+      },
+      "b": {
+        "pos": 12,
+        "pts": 15,
+        "p": 10,
+        "form": "DDLLW",
+        "zone": "",
+        "zc": ""
+      }
+    }
+  },
+  {
+    "league": "Serie A",
     "match": "Sassuolo v Parma",
     "mw": null,
     "id": "Fbc0YnAH5ag",
