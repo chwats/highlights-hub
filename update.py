@@ -306,6 +306,11 @@ def find_team(name, teams):
     return best[1] if best else None
 
 
+def club_name(t):
+    n = re.sub(r"\s+FC$", "", t.get("name") or t.get("shortName") or "")
+    return re.sub(r"^FC\s+", "", n)
+
+
 def standings(matches, before, league_stage_only):
     rows = {}
     for m in sorted(matches, key=lambda m: m["utcDate"]):
@@ -316,9 +321,10 @@ def standings(matches, before, league_stage_only):
         ft = (m.get("score") or {}).get("fullTime") or {}
         if ft.get("home") is None or ft.get("away") is None:
             continue
-        for tid, gf, ga in ((m["homeTeam"]["id"], ft["home"], ft["away"]),
-                            (m["awayTeam"]["id"], ft["away"], ft["home"])):
-            r = rows.setdefault(tid, {"p": 0, "pts": 0, "gf": 0, "ga": 0, "form": ""})
+        for tid, gf, ga, opp, ha in ((m["homeTeam"]["id"], ft["home"], ft["away"], m["awayTeam"], "H"),
+                                     (m["awayTeam"]["id"], ft["away"], ft["home"], m["homeTeam"], "A")):
+            r = rows.setdefault(tid, {"p": 0, "pts": 0, "gf": 0, "ga": 0, "form": "", "prev": []})
+            r["prev"] = (r["prev"] + [{"g": [gf, ga], "o": club_name(opp), "h": ha, "d": m["utcDate"][:10]}])[-5:]
             res = "W" if gf > ga else "D" if gf == ga else "L"
             r["p"] += 1
             r["gf"] += gf
@@ -348,7 +354,8 @@ def add_context(videos, key):
     todo = {}
     for v in videos.values():
         code = FD_CODES.get(v.get("league"))
-        if code and "ctx" not in v and v.get("match", "").count(" v ") == 1:
+        if code and ("ctx" not in v or ("prev" not in v["ctx"].get("a", {}) and not v.get("prev_tried"))) \
+                and v.get("match", "").count(" v ") == 1:
             todo.setdefault(code, []).append(v)
     for code, vids in todo.items():
         try:
@@ -367,6 +374,8 @@ def add_context(videos, key):
                     teams[m[side]["id"]] = team_keys(m[side])
         done = 0
         for v in vids:
+            if "ctx" in v:
+                v["prev_tried"] = True  # older cards get their previous matches once; the old table line stays if this fails
             a, b = v["match"].split(" v ")
             ia, ib = find_team(a, teams), find_team(b, teams)
             if ia is None or ib is None or ia == ib:
@@ -391,7 +400,7 @@ def add_context(videos, key):
                     break
                 z = zone(code, r["pos"])
                 ctx[tag] = {"pos": r["pos"], "pts": r["pts"], "p": r["p"], "form": r["form"],
-                            "zone": z[0] if z else "", "zc": z[1] if z else ""}
+                            "zone": z[0] if z else "", "zc": z[1] if z else "", "prev": r["prev"][::-1]}
             else:
                 v["ctx"] = ctx
                 done += 1
@@ -704,13 +713,28 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .later,.foot{color:var(--muted);font-size:.85rem}
 .foot{border-top:1px solid var(--line);padding-top:16px;max-width:70ch}.foot p{margin:0 0 8px}
 @media (max-width:520px){.row{grid-template-columns:1fr}.act{justify-content:space-between}.watch{text-align:center}}
+.prev{border-top:1px solid var(--line)}
+.prev summary{cursor:pointer;padding:10px 16px;font-size:.88rem;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px}
+.prev summary::-webkit-details-marker{display:none}
+.prev summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.prev[open] summary::before{transform:rotate(225deg) translate(-2px,-2px)}
+.prev summary:hover{color:var(--fg)}
+.prev summary:focus-visible{outline:3px solid var(--flag);outline-offset:-3px}
+.prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;padding:2px 16px 14px}
+.pt h4{font-size:1.05rem;line-height:1.1;margin:0 0 6px}
+.pm{display:flex;align-items:center;gap:9px;font-size:.88rem;padding:3px 0}
+.res{flex:none;min-width:44px;height:22px;padding:0 8px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;background:#8a968c;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.res.W{background:#2e8f5a}.res.L{background:#c9473f}
+.pm .o{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm .w{color:var(--muted);font-size:.78rem;white-space:nowrap}
+@media (max-width:520px){.prev-grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
 <div class="sync" id="sync"></div></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
-<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added.</p>
+<div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added. The Previous five matches boxes do show scores from each club's earlier games, which can give away the result of another match listed here.</p>
 <p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -908,6 +932,32 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     pushSeen(id, on, t);
   }
 
+  function prevEl(v){
+    if (!v.ctx) return null;
+    var names = v.match.split(" v "); if (names.length !== 2) return null;
+    var cols = [];
+    ["a", "b"].forEach(function(k, i){
+      var c = v.ctx[k]; if (c && c.prev && c.prev.length) cols.push([names[i], c.prev]);
+    });
+    if (!cols.length) return null;
+    var d = el("details", "prev"); d.appendChild(el("summary", "", "Previous five matches"));
+    var g = el("div", "prev-grid");
+    cols.forEach(function(col){
+      var t = el("div", "pt"); t.appendChild(el("h4", "", col[0]));
+      col[1].forEach(function(p){
+        var r = p.g[0] > p.g[1] ? "W" : p.g[0] === p.g[1] ? "D" : "L";
+        var m = el("div", "pm");
+        var s = el("span", "res " + r, p.g[0] + "–" + p.g[1]);
+        s.setAttribute("aria-label", ({W: "Won", D: "Drew", L: "Lost"})[r] + " " + p.g[0] + " to " + p.g[1]);
+        m.appendChild(s);
+        m.appendChild(el("span", "o", (p.h === "A" ? "at " : "v ") + p.o));
+        m.appendChild(el("span", "w", p.h + " · " + fmt(p.d + "T12:00:00Z", {month: "short", day: "numeric", timeZone: "UTC"})));
+        t.appendChild(m);
+      });
+      g.appendChild(t);
+    });
+    d.appendChild(g); return d;
+  }
   function card(v){
     var c = el("article", "match");
     var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx, v.tl)); c.appendChild(head);
@@ -928,7 +978,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
       if (cb.checked) c.classList.add("seen"); else c.classList.remove("seen");
       setSeen(v.id, cb.checked);
     });
-    act.appendChild(lab); act.appendChild(a); row.appendChild(act); c.appendChild(row); return c;
+    act.appendChild(lab); act.appendChild(a); row.appendChild(act); c.appendChild(row); var pv = prevEl(v); if (pv) c.appendChild(pv); return c;
   }
 
   function group(title, sub, vids){
