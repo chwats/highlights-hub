@@ -1,5 +1,490 @@
 [
   {
+    "league": "Serie A",
+    "match": "Atalanta v Napoli",
+    "mw": null,
+    "id": "ZVlD-hMUD9Y",
+    "title": "Atalanta vs. Napoli: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-20T21:57:29+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 9,
+        "pts": 22,
+        "p": 15,
+        "form": "WDWDW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Genoa CFC",
+            "h": "H",
+            "d": "2026-12-14"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "SS Lazio",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "US Lecce",
+            "h": "A",
+            "d": "2026-11-30"
+          },
+          {
+            "g": [
+              4,
+              4
+            ],
+            "o": "Internazionale Milano",
+            "h": "H",
+            "d": "2026-11-22"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "AC Monza",
+            "h": "A",
+            "d": "2026-11-08"
+          }
+        ]
+      },
+      "b": {
+        "pos": 10,
+        "pts": 20,
+        "p": 15,
+        "form": "DWDLD",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "AC Milan",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "US Lecce",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "US Sassuolo Calcio",
+            "h": "A",
+            "d": "2026-11-29"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Torino",
+            "h": "H",
+            "d": "2026-11-21"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "SS Lazio",
+            "h": "H",
+            "d": "2026-11-08"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "league": "La Liga",
+    "match": "Alaves v Elche",
+    "mw": null,
+    "id": "KDijseOI3j8",
+    "title": "Alaves vs. Elche | LALIGA Highlights | ESPN FC",
+    "published": "2026-12-20T19:42:40+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 10,
+        "pts": 21,
+        "p": 16,
+        "form": "DWWDD",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Levante UD",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "RCD Espanyol de Barcelona",
+            "h": "H",
+            "d": "2026-12-04"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Real Madrid CF",
+            "h": "A",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "RC Deportivo La Coruña",
+            "h": "H",
+            "d": "2026-11-21"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Sevilla",
+            "h": "A",
+            "d": "2026-11-06"
+          }
+        ]
+      },
+      "b": {
+        "pos": 19,
+        "pts": 12,
+        "p": 16,
+        "form": "LDLLD",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Sevilla",
+            "h": "H",
+            "d": "2026-12-11"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "CA Osasuna",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Club Atlético de Madrid",
+            "h": "H",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Levante UD",
+            "h": "A",
+            "d": "2026-11-23"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Real Betis Balompié",
+            "h": "H",
+            "d": "2026-11-08"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "league": "Serie A",
+    "match": "Genoa v Udinese",
+    "mw": null,
+    "id": "CA3SQ765hJs",
+    "title": "Genoa vs. Udinese: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2026-12-20T19:22:32+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 13,
+        "pts": 17,
+        "p": 15,
+        "form": "LWLDL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "Atalanta BC",
+            "h": "A",
+            "d": "2026-12-14"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Torino",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Internazionale Milano",
+            "h": "A",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "US Sassuolo Calcio",
+            "h": "A",
+            "d": "2026-11-22"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "AC Milan",
+            "h": "H",
+            "d": "2026-11-08"
+          }
+        ]
+      },
+      "b": {
+        "pos": 20,
+        "pts": 9,
+        "p": 15,
+        "form": "LDWLL",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Frosinone Calcio",
+            "h": "H",
+            "d": "2026-12-11"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Juventus",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "ACF Fiorentina",
+            "h": "H",
+            "d": "2026-11-29"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Bologna FC 1909",
+            "h": "A",
+            "d": "2026-11-22"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Venezia",
+            "h": "A",
+            "d": "2026-11-06"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "league": "Premier League",
+    "match": "Arsenal v Manchester United",
+    "mw": 16,
+    "id": "PJHaO9_7s6s",
+    "title": "Arsenal v. Manchester United | PREMIER LEAGUE HIGHLIGHTS | 12/20/2026",
+    "published": "2026-12-20T19:17:19+00:00",
+    "channel": "NBC Sports",
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 1,
+        "pts": 34,
+        "p": 15,
+        "form": "DDDDW",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "AFC Bournemouth",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Brentford",
+            "h": "A",
+            "d": "2026-12-02"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Manchester City",
+            "h": "H",
+            "d": "2026-11-29"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Newcastle United",
+            "h": "A",
+            "d": "2026-11-21"
+          }
+        ]
+      },
+      "b": {
+        "pos": 20,
+        "pts": 11,
+        "p": 15,
+        "form": "LLLWL",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Crystal Palace",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Coventry City",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Newcastle United",
+            "h": "A",
+            "d": "2026-12-02"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Brentford",
+            "h": "H",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Liverpool",
+            "h": "A",
+            "d": "2026-11-22"
+          }
+        ]
+      }
+    }
+  },
+  {
     "league": "La Liga",
     "match": "Celta Vigo v Atletico Madrid",
     "mw": null,
