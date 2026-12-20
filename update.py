@@ -307,7 +307,7 @@ def find_team(name, teams):
 
 
 def club_name(t):
-    n = re.sub(r"\s+FC$", "", t.get("name") or t.get("shortName") or "")
+    n = re.sub(r"\s+A?FC$", "", t.get("name") or t.get("shortName") or "")
     return re.sub(r"^FC\s+", "", n)
 
 
@@ -950,7 +950,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
         var s = el("span", "res " + r, p.g[0] + "–" + p.g[1]);
         s.setAttribute("aria-label", ({W: "Won", D: "Drew", L: "Lost"})[r] + " " + p.g[0] + " to " + p.g[1]);
         m.appendChild(s);
-        m.appendChild(el("span", "o", (p.h === "A" ? "at " : "v ") + p.o));
+        m.appendChild(el("span", "o", (p.h === "A" ? "at " : "v ") + p.o.replace(/ A?FC$/, "")));
         m.appendChild(el("span", "w", p.h + " · " + fmt(p.d + "T12:00:00Z", {month: "short", day: "numeric", timeZone: "UTC"})));
         t.appendChild(m);
       });
