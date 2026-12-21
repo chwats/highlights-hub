@@ -116,18 +116,51 @@ def parse_espn(entry, title, desc):
     if league == "FA Cup" and "fa cup" not in (parts[0] + " " + parts[1]).lower():
         return None
     head = re.split(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+\s*", parts[0])[-1].strip()
+    rd = None
     if league == "FA Cup" and ":" in head:
-        head = head.split(":", 1)[1].strip()  # drop 'FA Cup 2nd Round:' style lead-ins
+        lead, head = (x.strip() for x in head.split(":", 1))  # 'FA Cup 2nd Round:' style lead-ins
+        m_rd = ROUND_RE.search(lead)
+        rd = nice_round(m_rd.group(0)) if m_rd else None
     t = re.match(r"^(.+?)\s+vs\.?\s+(.+)$", head)
     if not t or len(t.group(1).split()) > 4 or len(t.group(2).split()) > 4:
         return None
-    return {"league": league, "match": nice_match(t.group(1), t.group(2)), "mw": None}
+    out = {"league": league, "match": nice_match(t.group(1), t.group(2)), "mw": None}
+    if rd:
+        out["round"] = rd
+    return out
+
+
+# Knockout rounds. FA Cup titles carry the round ('2nd Round: ...'); Champions League titles may carry the
+# stage ('UCL Round of 16'). Other cups get it from Wikipedia, see add_rounds().
+ROUND_RE = re.compile(r"\b(?:(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|preliminary|qualifying)\s+round"
+                      r"|round of \d+|quarter-?finals?|semi-?finals?|final|play-?offs?)\b", re.I)
+ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third", "4th": "fourth", "5th": "fifth", "6th": "sixth"}
+
+
+def nice_round(s):
+    s = re.sub(r"\s+", " ", s.strip()).lower()
+    for k, v in ORDINALS.items():
+        s = s.replace(k, v)
+    s = s.replace("quarterfinal", "quarter-final").replace("semifinal", "semi-final").replace("playoff", "play-off")
+    return s[:1].upper() + s[1:]
+
+
+def parse_golazo_r(entry, title, desc):
+    """parse_golazo, plus the knockout stage when a European competition title names one."""
+    info = parse_golazo(entry, title, desc)
+    if info:
+        for seg in title.split("|")[1:]:
+            if re.match(r"\s*(UCL|UEL|UECL|UEFA|Champions League|Europa League|Conference League)\b", seg, re.I):
+                m = ROUND_RE.search(seg)
+                if m:
+                    info["round"] = nice_round(m.group(0))
+    return info
 
 
 # Add more channels here. The id is the channel ID that starts with UC.
 CHANNELS = [
     {"name": "NBC Sports", "id": "UCqZQlzSHbVJrwrn5XvzrzcA", "parser": parse_nbc},
-    {"name": "CBS Sports Golazo", "id": "UCET00YnetHT7tOpu12v8jxg", "parser": parse_golazo},
+    {"name": "CBS Sports Golazo", "id": "UCET00YnetHT7tOpu12v8jxg", "parser": parse_golazo_r},
     {"name": "ESPN FC", "id": "UC6c1z7bA__85CIWZ_jpCK-Q", "parser": parse_espn},
 ]
 
@@ -562,6 +595,78 @@ def add_cup_leagues(videos, key):
     print("Cup labels: %d video(s) checked, %d now have both clubs" % (len(todo), full))
 
 
+def season_label():
+    now = datetime.now(timezone.utc)
+    y = now.year if now.month >= 7 else now.year - 1
+    return "%d\u2013%02d" % (y, (y + 1) % 100)
+
+
+ROUND_PAGES = {"Carabao Cup": "EFL Cup", "Coppa Italia": "Coppa Italia", "Copa del Rey": "Copa del Rey"}
+ROUND_HEADING = re.compile(r"^(?:(?:preliminary|first|second|third|fourth|fifth|sixth|qualifying)\s+round"
+                           r"|round of \d+|quarter-?finals?|semi-?finals?|final|play-?offs?)$", re.I)
+
+
+def wiki_rounds(title):
+    """[(round name, normalised text of that section)] from a cup's Wikipedia page."""
+    import html as htmllib
+    url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+        {"action": "parse", "format": "json", "prop": "text", "redirects": 1, "page": title})
+    req = urllib.request.Request(url, headers={"User-Agent": "highlights-hub/1.0 (https://github.com/chwats/highlights-hub)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    if "error" in data:
+        return []
+    parts = re.split(r"<h[2-4][^>]*>(.*?)</h[2-4]>", data["parse"]["text"]["*"], flags=re.S)
+    out = []
+    for i in range(1, len(parts) - 1, 2):
+        name = htmllib.unescape(re.sub(r"<[^>]+>", "", parts[i])).replace("[edit]", "").strip()
+        if ROUND_HEADING.match(name):
+            text = norm(htmllib.unescape(re.sub(r"<[^>]+>", " ", parts[i + 1])))
+            out.append((name, " %s " % text))
+    return out
+
+
+def add_rounds(videos):
+    """Give knockout-cup videos the round being played (stored as 'round')."""
+    now = datetime.now(timezone.utc)
+    todo = []
+    for v in videos.values():
+        if "round" in v or v.get("match", "").count(" v ") != 1:
+            continue
+        lg = v.get("league")
+        if lg == "FA Cup":
+            first = (v.get("title") or "").split("|")[0]
+            if ":" in first:
+                m = ROUND_RE.search(first.split(":", 1)[0])
+                if m:
+                    v["round"] = nice_round(m.group(0))
+            continue
+        if lg not in ROUND_PAGES or now - when(v["published"]) > timedelta(days=21):
+            continue
+        if v.get("rd_at") and now - when(v["rd_at"]) < timedelta(hours=6):
+            continue  # a failed lookup is retried every six hours, not every run
+        todo.append(v)
+    if not todo:
+        return
+    cache, found = {}, 0
+    for v in todo:
+        page = ROUND_PAGES[v["league"]]
+        if page not in cache:
+            try:
+                cache[page] = wiki_rounds("%s %s" % (season_label(), page))
+            except Exception as ex:
+                print("Could not read the %s page for rounds: %s" % (page, type(ex).__name__), file=sys.stderr)
+                cache[page] = []
+        a, b = v["match"].split(" v ")
+        na, nb = " %s " % norm(a), " %s " % norm(b)
+        hits = [name for name, text in cache[page] if na in text and nb in text]
+        if hits:
+            v["round"] = nice_round(hits[-1])
+            found += 1
+        v["rd_at"] = now.replace(microsecond=0).isoformat()
+    print("Rounds: %d video(s) checked, %d found" % (len(todo), found))
+
+
 def dedupe(videos):
     """One card per match: if a channel posts two videos of the same match within 48 hours, keep the latest."""
     kept, out = {}, {}
@@ -636,6 +741,10 @@ def main():
         add_cup_leagues(videos, key)
     except Exception as ex:  # cup labels are optional, so never stop the update for them
         print("Cup labels skipped: %s" % type(ex).__name__, file=sys.stderr)
+    try:
+        add_rounds(videos)
+    except Exception as ex:  # rounds are optional, so never stop the update for them
+        print("Rounds skipped: %s" % type(ex).__name__, file=sys.stderr)
     videos = dedupe(videos)
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -728,6 +837,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .pm .o{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm .w{color:var(--muted);font-size:.78rem;white-space:nowrap}
 @media (max-width:520px){.prev-grid{grid-template-columns:1fr}}
+.rnd{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
 </style></head><body><div class="wrap">
 <header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
@@ -960,7 +1070,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   }
   function card(v){
     var c = el("article", "match");
-    var head = el("div", "match-head"); head.appendChild(matchTitle(v.match, v.ctx, v.tl)); c.appendChild(head);
+    var head = el("div", "match-head"); if (v.round) head.appendChild(el("div", "rnd", v.round)); head.appendChild(matchTitle(v.match, v.ctx, v.tl)); c.appendChild(head);
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
