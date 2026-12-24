@@ -365,7 +365,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     var all = newest(byLeague[active] || []);
     var vids = hideSeen ? all.filter(unseen) : all;
     $("latest").textContent = all.length ? "Latest " + active + " video posted " + fmt(all[0].published, FULL) + "." : "";
-    if (!vids.length) { list.appendChild(el("p", "later", all.length ? "Nothing unwatched here. Untick "Hide watched matches" above to see everything." : "No highlights yet.")); return; }
+    if (!vids.length) { list.appendChild(el("p", "later", all.length ? "Nothing unwatched here. Untick the Hide watched matches box above to see everything." : "No highlights yet.")); return; }
     if (active === "Premier League") {
       var weeks = {};
       vids.forEach(function(v){ var k = v.mw == null ? "x" : v.mw; (weeks[k] = weeks[k] || []).push(v); });
