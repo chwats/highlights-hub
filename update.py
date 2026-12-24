@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -416,7 +417,7 @@ def add_context(videos, key):
             pub = when(v["published"])
             found = [m for m in matches
                      if {m["homeTeam"]["id"], m["awayTeam"]["id"]} == {ia, ib}
-                     and pub - timedelta(hours=6) <= when(m["utcDate"]) <= pub]
+                     and pub - timedelta(hours=(48 if code == "CL" else 6)) <= when(m["utcDate"]) <= pub]
             if found:
                 if code == "CL" and found[0].get("stage") != "LEAGUE_STAGE":
                     continue  # knockout rounds have no table
@@ -519,14 +520,22 @@ def wiki_tables(title):
     return out
 
 
+# Extra national leagues on the free football-data.org plan, used only for the club labels on cards.
+EXTRA_FD = {"Bundesliga": "BL1", "Ligue 1": "FL1", "Eredivisie": "DED", "Primeira Liga": "PPL"}
+# European cards that have no competition table position fall back to the club's national league.
+UEFA_FALLBACK = {"UEFA Champions League", "UEFA Europa League"}
+
+
 def cup_pool(key):
     """Every club we can place in a league: id -> name keys, and id -> (league, position now)."""
     teams, info = {}, {}
     n = 0
     if key:
-        for lg, code in FD_CODES.items():
+        for lg, code in list(FD_CODES.items()) + list(EXTRA_FD.items()):
             if code == "CL":
                 continue
+            if n:
+                time.sleep(7)  # the free plan allows 10 requests a minute
             try:
                 req = urllib.request.Request("https://api.football-data.org/v4/competitions/%s/standings" % code,
                                              headers={"X-Auth-Token": key})
@@ -567,7 +576,9 @@ def add_cup_leagues(videos, key):
     now = datetime.now(timezone.utc)
     todo = []
     for v in videos.values():
-        if v.get("league") not in CUP_COMPETITIONS or v.get("match", "").count(" v ") != 1:
+        if v.get("match", "").count(" v ") != 1:
+            continue
+        if v.get("league") not in CUP_COMPETITIONS and not (v.get("league") in UEFA_FALLBACK and "ctx" not in v):
             continue
         tl = v.get("tl") or {}
         if "a" in tl and "b" in tl:
