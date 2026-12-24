@@ -9438,7 +9438,18 @@
     "id": "lIoSrwbDuJ8",
     "title": "ARSENAL vs. REAL MADRID: Extended Highlights | UCL Match Preview | CBS Sports Golazo",
     "published": "2026-12-09T17:19:22+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Premier League",
+        "pos": 1
+      },
+      "b": {
+        "lg": "La Liga",
+        "pos": 2
+      }
+    },
+    "tl_at": "2026-12-24T22:27:36+00:00"
   },
   {
     "league": "UEFA Champions League",
@@ -9935,7 +9946,8 @@
     "id": "HYQg7CiZQMs",
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl_at": "2026-12-24T22:27:36+00:00"
   },
   {
     "league": "EFL Championship",
