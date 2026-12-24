@@ -583,7 +583,7 @@ def add_cup_leagues(videos, key):
         tl = v.get("tl") or {}
         if "a" in tl and "b" in tl:
             continue
-        if now - when(v["published"]) > timedelta(days=14):
+        if now - when(v["published"]) > timedelta(days=60 if v.get("league") in UEFA_FALLBACK else 14):
             continue
         if v.get("tl_at") and now - when(v["tl_at"]) < timedelta(hours=6):
             continue  # an incomplete lookup is retried every six hours, not every run
