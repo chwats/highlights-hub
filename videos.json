@@ -8799,7 +8799,18 @@
     "id": "Mhm8iVyV9aw",
     "title": "AC Milan vs. Sunderland: Extended Highlights | UEL League Phase | CBS Sports Golazo",
     "published": "2026-12-10T23:05:15+00:00",
-    "channel": "CBS Sports Golazo"
+    "channel": "CBS Sports Golazo",
+    "tl": {
+      "a": {
+        "lg": "Serie A",
+        "pos": 3
+      },
+      "b": {
+        "lg": "Premier League",
+        "pos": 16
+      }
+    },
+    "tl_at": "2026-12-24T22:24:03+00:00"
   },
   {
     "league": "EFL League One",
@@ -8818,7 +8829,119 @@
     "title": "Liverpool vs. Porto: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-10T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 6,
+        "pts": 12,
+        "p": 5,
+        "form": "WWWLW",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Club Brugge KV",
+            "h": "A",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Fenerbahçe SK",
+            "h": "A",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              4,
+              3
+            ],
+            "o": "Villarreal CF",
+            "h": "H",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              6,
+              3
+            ],
+            "o": "LASK Linz",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Club Atlético de Madrid",
+            "h": "H",
+            "d": "2026-09-09"
+          }
+        ]
+      },
+      "b": {
+        "pos": 28,
+        "pts": 6,
+        "p": 5,
+        "form": "LLLWW",
+        "zone": "Out of the places",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Feyenoord Rotterdam",
+            "h": "A",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "SSC Napoli",
+            "h": "H",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "PSV",
+            "h": "H",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Real Betis Balompié",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Manchester City",
+            "h": "H",
+            "d": "2026-09-08"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8828,7 +8951,119 @@
     "title": "Arsenal vs. Real Madrid: Extended Highlights | UCL League Phase | CBS Sports Golazo",
     "published": "2026-12-10T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 7,
+        "pts": 11,
+        "p": 5,
+        "form": "WWDWD",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Borussia Dortmund",
+            "h": "H",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "SK Slavia Praha",
+            "h": "A",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Bayern München",
+            "h": "A",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Lille OSC",
+            "h": "H",
+            "d": "2026-10-13"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "SSC Napoli",
+            "h": "A",
+            "d": "2026-09-09"
+          }
+        ]
+      },
+      "b": {
+        "pos": 2,
+        "pts": 15,
+        "p": 5,
+        "form": "WWWWW",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              5,
+              1
+            ],
+            "o": "PSV",
+            "h": "H",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "PAE AEK",
+            "h": "A",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "RB Leipzig",
+            "h": "H",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              4,
+              3
+            ],
+            "o": "AS Roma",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Internazionale Milano",
+            "h": "H",
+            "d": "2026-09-08"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8838,7 +9073,119 @@
     "title": "LASK vs. Fenerbahçe: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-10T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 27,
+        "pts": 6,
+        "p": 5,
+        "form": "LLWWL",
+        "zone": "Out of the places",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "FK Bodø/Glimt",
+            "h": "A",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              4,
+              0
+            ],
+            "o": "ŠK Slovan Bratislava",
+            "h": "H",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Sporting Clube de Portugal",
+            "h": "A",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              3,
+              6
+            ],
+            "o": "Liverpool",
+            "h": "H",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "PAE AEK",
+            "h": "A",
+            "d": "2026-09-08"
+          }
+        ]
+      },
+      "b": {
+        "pos": 18,
+        "pts": 8,
+        "p": 5,
+        "form": "DLDWW",
+        "zone": "Play-off places",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "FK Shakhtar Donetsk",
+            "h": "A",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Liverpool",
+            "h": "H",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "SK Slavia Praha",
+            "h": "H",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              0,
+              6
+            ],
+            "o": "Aston Villa",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "AS Roma",
+            "h": "H",
+            "d": "2026-09-10"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8848,7 +9195,119 @@
     "title": "Dortmund vs. Inter: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-10T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 10,
+        "p": 5,
+        "form": "WLWWD",
+        "zone": "Play-off places",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Arsenal",
+            "h": "A",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Real Betis Balompié",
+            "h": "H",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Sabah FK",
+            "h": "A",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "FK Bodø/Glimt",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Villarreal CF",
+            "h": "H",
+            "d": "2026-09-08"
+          }
+        ]
+      },
+      "b": {
+        "pos": 13,
+        "pts": 9,
+        "p": 5,
+        "form": "LLWWW",
+        "zone": "Play-off places",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "VfB Stuttgart",
+            "h": "H",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Feyenoord Rotterdam",
+            "h": "A",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "FK Shakhtar Donetsk",
+            "h": "H",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              3,
+              4
+            ],
+            "o": "Club Brugge KV",
+            "h": "H",
+            "d": "2026-10-13"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Real Madrid CF",
+            "h": "A",
+            "d": "2026-09-08"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8858,7 +9317,119 @@
     "title": "Barcelona vs. Manchester City: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-09T20:51:55+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 12,
+        "p": 5,
+        "form": "WWLWW",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "Sabah FK",
+            "h": "A",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Aston Villa",
+            "h": "H",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              2,
+              4
+            ],
+            "o": "Paris Saint-Germain",
+            "h": "A",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "Galatasaray SK",
+            "h": "A",
+            "d": "2026-10-13"
+          },
+          {
+            "g": [
+              5,
+              1
+            ],
+            "o": "Feyenoord Rotterdam",
+            "h": "H",
+            "d": "2026-09-09"
+          }
+        ]
+      },
+      "b": {
+        "pos": 8,
+        "pts": 10,
+        "p": 5,
+        "form": "WLWWD",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "SSC Napoli",
+            "h": "H",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "RB Leipzig",
+            "h": "A",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              5,
+              1
+            ],
+            "o": "PAE AEK",
+            "h": "H",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              2,
+              4
+            ],
+            "o": "Paris Saint-Germain",
+            "h": "H",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Porto",
+            "h": "A",
+            "d": "2026-09-08"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8877,7 +9448,119 @@
     "title": "Bayern vs. Slavia Praha: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-09T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 16,
+        "pts": 8,
+        "p": 5,
+        "form": "WDDWL",
+        "zone": "Play-off places",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Lille OSC",
+            "h": "A",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Club Atlético de Madrid",
+            "h": "A",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Arsenal",
+            "h": "H",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Viking FK",
+            "h": "A",
+            "d": "2026-10-13"
+          },
+          {
+            "g": [
+              5,
+              0
+            ],
+            "o": "FK Bodø/Glimt",
+            "h": "H",
+            "d": "2026-09-10"
+          }
+        ]
+      },
+      "b": {
+        "pos": 35,
+        "pts": 1,
+        "p": 5,
+        "form": "LLDLL",
+        "zone": "Out of the places",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Villarreal CF",
+            "h": "H",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Arsenal",
+            "h": "H",
+            "d": "2026-11-04"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Fenerbahçe SK",
+            "h": "A",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Sabah FK",
+            "h": "A",
+            "d": "2026-10-13"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Racing Club de Lens",
+            "h": "H",
+            "d": "2026-09-10"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "UEFA Champions League",
@@ -8887,7 +9570,119 @@
     "title": "Aston Villa vs. PSG: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-09T15:02:08+00:00",
     "channel": "CBS Sports Golazo",
-    "approx": true
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 9,
+        "p": 5,
+        "form": "WWWLL",
+        "zone": "Play-off places",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Galatasaray SK",
+            "h": "A",
+            "d": "2026-11-24"
+          },
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "Barcelona",
+            "h": "A",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Viking FK",
+            "h": "H",
+            "d": "2026-10-21"
+          },
+          {
+            "g": [
+              6,
+              0
+            ],
+            "o": "Fenerbahçe SK",
+            "h": "H",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Club Brugge KV",
+            "h": "A",
+            "d": "2026-09-08"
+          }
+        ]
+      },
+      "b": {
+        "pos": 2,
+        "pts": 13,
+        "p": 5,
+        "form": "WWWWD",
+        "zone": "Top 8",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "AS Roma",
+            "h": "H",
+            "d": "2026-11-25"
+          },
+          {
+            "g": [
+              6,
+              0
+            ],
+            "o": "Villarreal CF",
+            "h": "A",
+            "d": "2026-11-03"
+          },
+          {
+            "g": [
+              4,
+              2
+            ],
+            "o": "Barcelona",
+            "h": "H",
+            "d": "2026-10-20"
+          },
+          {
+            "g": [
+              4,
+              2
+            ],
+            "o": "Manchester City",
+            "h": "A",
+            "d": "2026-10-14"
+          },
+          {
+            "g": [
+              6,
+              1
+            ],
+            "o": "ŠK Slovan Bratislava",
+            "h": "H",
+            "d": "2026-09-09"
+          }
+        ]
+      }
+    }
   },
   {
     "league": "EFL Championship",
