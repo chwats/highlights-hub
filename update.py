@@ -847,7 +847,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
 <div class="sync" id="sync"></div></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
-<div class="filt"><label><input type="checkbox" id="onlynew"> Only show unwatched matches</label></div>
+<div class="filt"><label><input type="checkbox" id="onlynew"> Hide watched matches</label></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added. The Previous five matches boxes do show scores from each club's earlier games, which can give away the result of another match listed here.</p>
 <p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
@@ -1128,7 +1128,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     var all = newest(byLeague[active] || []);
     var vids = hideSeen ? all.filter(unseen) : all;
     $("latest").textContent = all.length ? "Latest " + active + " video posted " + fmt(all[0].published, FULL) + "." : "";
-    if (!vids.length) { list.appendChild(el("p", "later", all.length ? "Nothing unwatched here. Untick the box above to see everything." : "No highlights yet.")); return; }
+    if (!vids.length) { list.appendChild(el("p", "later", all.length ? "Nothing unwatched here. Untick "Hide watched matches" above to see everything." : "No highlights yet.")); return; }
     if (active === "Premier League") {
       var weeks = {};
       vids.forEach(function(v){ var k = v.mw == null ? "x" : v.mw; (weeks[k] = weeks[k] || []).push(v); });
