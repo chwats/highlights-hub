@@ -1,5 +1,248 @@
 [
   {
+    "league": "EFL Championship",
+    "match": "Sheffield United v Middlesbrough",
+    "mw": null,
+    "id": "ksXCK8c--A0",
+    "title": "Sheffield United vs. Middlesbrough: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-26T15:02:04+00:00",
+    "channel": "CBS Sports Golazo",
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 9,
+        "pts": 17,
+        "p": 11,
+        "form": "DDDWL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "West Bromwich Albion",
+            "h": "A",
+            "d": "2026-12-18"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Burnley",
+            "h": "H",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Millwall",
+            "h": "A",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "West Ham United",
+            "h": "H",
+            "d": "2026-12-04"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Queens Park Rangers",
+            "h": "A",
+            "d": "2026-11-28"
+          }
+        ]
+      },
+      "b": {
+        "pos": 4,
+        "pts": 23,
+        "p": 11,
+        "form": "LDWWW",
+        "zone": "Play-offs",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Portsmouth",
+            "h": "H",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Preston North End",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "West Ham United",
+            "h": "A",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Derby County",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Southampton",
+            "h": "A",
+            "d": "2026-11-27"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Bolton Wanderers v Burnley",
+    "mw": null,
+    "id": "Lrl0vxUhgs0",
+    "title": "Bolton Wanderers vs. Burnley: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-26T14:43:39+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 16,
+        "p": 11,
+        "form": "WWWWL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Watford",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Wrexham",
+            "h": "H",
+            "d": "2026-12-11"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Swansea City",
+            "h": "A",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Blackburn Rovers",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              4,
+              2
+            ],
+            "o": "Birmingham City",
+            "h": "A",
+            "d": "2026-11-28"
+          }
+        ]
+      },
+      "b": {
+        "pos": 20,
+        "pts": 10,
+        "p": 12,
+        "form": "WDDLD",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Stoke City",
+            "h": "H",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "Sheffield United",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Southampton",
+            "h": "A",
+            "d": "2026-12-09"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Preston North End",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Millwall",
+            "h": "A",
+            "d": "2026-11-28"
+          }
+        ]
+      }
+    }
+  },
+  {
     "league": "Supercoppa Italiana",
     "match": "Inter v Lazio",
     "mw": null,
@@ -9947,7 +10190,7 @@
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
     "channel": "CBS Sports Golazo",
-    "tl_at": "2026-12-26T08:32:00+00:00"
+    "tl_at": "2026-12-26T15:14:09+00:00"
   },
   {
     "league": "EFL Championship",
