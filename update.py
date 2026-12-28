@@ -398,6 +398,7 @@ def add_context(videos, key):
                 headers={"X-Auth-Token": key})
             with urllib.request.urlopen(req, timeout=30) as r:
                 matches = json.loads(r.read().decode("utf-8"))["matches"]
+                FD_MATCHES[code] = matches
         except Exception as ex:  # no table line this run, try again next run
             print("Could not read table data for %s: %s" % (code, type(ex).__name__), file=sys.stderr)
             continue
@@ -439,6 +440,70 @@ def add_context(videos, key):
                 v["ctx"] = ctx
                 done += 1
         print("%s: table context added to %d of %d video(s)" % (code, done, len(vids)))
+
+
+# Flag high-scoring matches. Only a yes/no ('hs') is stored, never the score itself.
+GOAL_LIMIT = 4
+FD_MATCHES = {}  # finished matches per competition, shared with add_context so each is fetched once per run
+
+
+def add_goals(videos, key):
+    """Set v['hs'] to True when the match had GOAL_LIMIT or more goals (extra time counts, shootout kicks do not)."""
+    now = datetime.now(timezone.utc)
+    todo = {}
+    for v in videos.values():
+        code = FD_CODES.get(v.get("league"))
+        if not code or "hs" in v or v.get("match", "").count(" v ") != 1:
+            continue
+        if now - when(v["published"]) > timedelta(days=30):
+            continue
+        if v.get("hs_at") and now - when(v["hs_at"]) < timedelta(hours=6):
+            continue  # a match not found yet is retried every six hours, not every run
+        todo.setdefault(code, []).append(v)
+    for code, vids in todo.items():
+        matches = FD_MATCHES.get(code)
+        if matches is None:
+            time.sleep(7)  # the free plan allows 10 requests a minute
+            try:
+                req = urllib.request.Request(
+                    "https://api.football-data.org/v4/competitions/%s/matches?status=FINISHED" % code,
+                    headers={"X-Auth-Token": key})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    matches = json.loads(r.read().decode("utf-8"))["matches"]
+                FD_MATCHES[code] = matches
+            except Exception as ex:
+                print("Could not read results for %s: %s" % (code, type(ex).__name__), file=sys.stderr)
+                continue
+        teams = {}
+        for m in matches:
+            for side in ("homeTeam", "awayTeam"):
+                if m[side].get("id") is not None:
+                    teams[m[side]["id"]] = team_keys(m[side])
+        flagged = checked = 0
+        for v in vids:
+            v["hs_at"] = now.replace(microsecond=0).isoformat()
+            a, b = v["match"].split(" v ")
+            ia, ib = find_team(a, teams), find_team(b, teams)
+            if ia is None or ib is None or ia == ib:
+                continue
+            pub = when(v["published"])
+            found = [m for m in matches
+                     if {m["homeTeam"]["id"], m["awayTeam"]["id"]} == {ia, ib}
+                     and pub - timedelta(hours=48) <= when(m["utcDate"]) <= pub]
+            if not found:
+                continue
+            s = found[-1].get("score") or {}
+            ft = s.get("fullTime") or {}
+            if ft.get("home") is None or ft.get("away") is None:
+                continue
+            total = ft["home"] + ft["away"]
+            if s.get("duration") == "PENALTY_SHOOTOUT":
+                p = s.get("penalties") or {}
+                total -= (p.get("home") or 0) + (p.get("away") or 0)
+            v["hs"] = total >= GOAL_LIMIT
+            checked += 1
+            flagged += v["hs"]
+        print("%s: goals checked for %d of %d video(s), %d flagged" % (code, checked, len(vids), flagged))
 
 
 # Cup cards: which league each club plays in, and where it stands in it.
@@ -748,6 +813,11 @@ def main():
         add_context(videos, key)
     else:
         print("FOOTBALL_DATA_KEY is not set, so table positions are skipped.")
+    if key:
+        try:
+            add_goals(videos, key)
+        except Exception as ex:  # the high-scoring flag is optional, so never stop the update for it
+            print("Goal flags skipped: %s" % type(ex).__name__, file=sys.stderr)
     try:
         add_cup_leagues(videos, key)
     except Exception as ex:  # cup labels are optional, so never stop the update for them
@@ -849,7 +919,8 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .pm .w{color:var(--muted);font-size:.78rem;white-space:nowrap}
 @media (max-width:520px){.prev-grid{grid-template-columns:1fr}}
 .rnd{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
-.filt{margin-top:-12px;display:flex}
+.filt{margin-top:-12px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.hot{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--flag)}
 .filt label{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);cursor:pointer}
 .filt input{width:18px;height:18px;margin:0;accent-color:var(--turf);cursor:pointer}
 .filt input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
@@ -858,7 +929,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
 <div class="sync" id="sync"></div></header>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
-<div class="filt"><label><input type="checkbox" id="onlynew"> Hide watched matches</label></div>
+<div class="filt"><label><input type="checkbox" id="onlynew"> Hide watched matches</label><label><input type="checkbox" id="hotflag"> Flag high-scoring games</label></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added. The Previous five matches boxes do show scores from each club's earlier games, which can give away the result of another match listed here.</p>
 <p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
@@ -1090,6 +1161,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
+    if (hotOn && v.hs) t.appendChild(el("div", "hot", "🔥 High-scoring game"));
     row.appendChild(t);
     var a = el("a", "watch", "Watch");
     a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
@@ -1122,6 +1194,14 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   onlyNew.addEventListener("change", function(){
     hideSeen = onlyNew.checked;
     try { localStorage.setItem("hh-hideseen", hideSeen ? "1" : "0"); } catch (e) {}
+    rerender();
+  });
+  var hotOn = false;
+  try { hotOn = localStorage.getItem("hh-hot") === "1"; } catch (e) {}
+  var hotBox = $("hotflag"); hotBox.checked = hotOn;
+  hotBox.addEventListener("change", function(){
+    hotOn = hotBox.checked;
+    try { localStorage.setItem("hh-hot", hotOn ? "1" : "0"); } catch (e) {}
     rerender();
   });
   function unseen(v){ return !seenMem[v.id]; }
