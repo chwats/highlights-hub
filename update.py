@@ -920,7 +920,9 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 @media (max-width:520px){.prev-grid{grid-template-columns:1fr}}
 .rnd{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
 .filt{margin-top:-12px;display:flex;flex-wrap:wrap;gap:8px 24px}
-.hot{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--flag)}
+.match-head{position:relative}
+.hot{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.65);color:#12301d;border:1px solid rgba(18,48,29,.3)}
+@media (max-width:520px){.hot{position:static;transform:none;display:inline-block;margin-top:8px}}
 .filt label{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);cursor:pointer}
 .filt input{width:18px;height:18px;margin:0;accent-color:var(--turf);cursor:pointer}
 .filt input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
@@ -1161,7 +1163,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
     var row = el("div", "row"); var t = el("div", "t");
     t.appendChild(el("div", "title", v.title));
     t.appendChild(el("div", "meta", v.channel + " \\u00b7 " + fmt(v.published, FULL)));
-    if (hotOn && v.hs) t.appendChild(el("div", "hot", "🔥 High-scoring game"));
+    if (hotOn && v.hs) head.appendChild(el("div", "hot", "🔥 High-scoring game"));
     row.appendChild(t);
     var a = el("a", "watch", "Watch");
     a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
