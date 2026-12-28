@@ -1,6 +1,127 @@
 [
   {
     "league": "Premier League",
+    "match": "Crystal Palace v Arsenal",
+    "mw": 17,
+    "id": "gyW141g9MkI",
+    "title": "Crystal Palace v. Arsenal | PREMIER LEAGUE HIGHLIGHTS | 12/27/2026",
+    "published": "2026-12-27T22:31:56+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 19,
+        "pts": 12,
+        "p": 16,
+        "form": "LLDWD",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Sunderland",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Manchester United",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Aston Villa",
+            "h": "A",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Chelsea",
+            "h": "A",
+            "d": "2026-12-02"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Hull City",
+            "h": "H",
+            "d": "2026-11-29"
+          }
+        ]
+      },
+      "b": {
+        "pos": 1,
+        "pts": 37,
+        "p": 16,
+        "form": "DDDWW",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Manchester United",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "AFC Bournemouth",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Brentford",
+            "h": "A",
+            "d": "2026-12-02"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Manchester City",
+            "h": "H",
+            "d": "2026-11-29"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "league": "Premier League",
     "match": "Manchester United v Nottingham Forest",
     "mw": 17,
     "id": "ZDBKut-3tDk",
@@ -11883,7 +12004,7 @@
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
     "channel": "CBS Sports Golazo",
-    "tl_at": "2026-12-27T16:55:54+00:00"
+    "tl_at": "2026-12-28T01:38:21+00:00"
   },
   {
     "league": "EFL Championship",
