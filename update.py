@@ -46,6 +46,33 @@ GOLAZO_HEADLINE = re.compile(
     re.I)
 NOT_A_MATCH = re.compile(r"preview|predict|press conference|reaction|react|tactical|breakdown|analysis|analy[sz]|podcast|show", re.I)
 
+# Words in a video title that hint at how a match went. A title that has one is replaced by a plain one.
+HINT_WORDS = re.compile(r"\b(hat-?trick|winner|winning|comeback|stunning|stunner|shock|shocks|thrash(?:es|ed)?|demolish\w*|"
+                        r"hammer\w*|rout|late|last-?gasp|dramatic|drama|thriller|brace|nightmare|rescue\w*|clinch\w*|sinks?|"
+                        r"stuns?|beats?|defeat\w*|edge[sd]?|cruise[sd]?|dominat\w*|draws?|held|upset|collapse\w*|crush\w*|"
+                        r"rampant|howler|red card|sent off|penalty|own goal|goalfest|goal fest|goals galore|"
+                        r"(?:four|five|six|seven)-goal)\b", re.I)
+
+
+def plain_title(match, channel):
+    return "%s: Highlights | %s" % (match.replace(" v ", " vs. "), channel)
+
+
+def neutral_if_hinted(title, info, channel_name):
+    if "neutral_title" not in info and HINT_WORDS.search(title):
+        info["neutral_title"] = plain_title(info["match"], channel_name)
+
+
+def clean_titles(videos):
+    # Also covers videos saved before this check existed.
+    n = 0
+    for v in videos.values():
+        if v.get("match") and HINT_WORDS.search(v.get("title", "")):
+            v["title"] = plain_title(v["match"], v.get("channel", ""))
+            n += 1
+    print("Title check: %d title(s) replaced by a plain one" % n)
+
+
 # Competition names, with the short names YouTube titles tend to use.
 ALIASES = {
     "laliga": "La Liga", "la liga": "La Liga",
@@ -259,6 +286,7 @@ def search_extra(channel, known, queries=None):
         if info is None or SCORE.search(title):
             continue
         matched += 1
+        neutral_if_hinted(title, info, channel["name"])
         pub = approx_time(item["ago"], now)
         if not pub:
             continue
@@ -283,6 +311,7 @@ def parse(text, channel):
         if info is None or SCORE.search(title):
             skipped.append(title)  # not a full-match highlight, or the title shows a score
             continue
+        neutral_if_hinted(title, info, channel["name"])
         info.update({
             "id": e.findtext("yt:videoId", "", NS),
             "title": info.pop("neutral_title", title),
@@ -907,6 +936,7 @@ def main():
         add_rounds(videos)
     except Exception as ex:  # rounds are optional, so never stop the update for them
         print("Rounds skipped: %s" % type(ex).__name__, file=sys.stderr)
+    clean_titles(videos)
     videos = dedupe(videos)
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -1001,6 +1031,10 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 @media (max-width:520px){.prev-grid{grid-template-columns:1fr}}
 .rnd{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
 .filt{margin-top:-12px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.upd{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.find{margin:0 0 14px}
+.find input{width:100%;max-width:360px;box-sizing:border-box;padding:9px 14px;font:inherit;font-size:.95rem;border-radius:999px;border:1px solid rgba(128,128,128,.55);background:var(--bg);color:inherit}
+.find input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .match-head{position:relative}
 .hot{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.65);color:#12301d;border:1px solid rgba(18,48,29,.3)}
 @media (max-width:520px){.hot{position:static;transform:none;display:inline-block;margin-top:8px}}
@@ -1010,7 +1044,9 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 </style></head><body><div class="wrap">
 <header><div class="kicker">Football highlights &middot; 2026-27</div><h1>Football Highlights Hub</h1>
 <p class="lede">Full-match highlights from NBC Sports, CBS Sports Golazo and ESPN FC.</p>
+<p class="upd" id="upd"></p>
 <div class="sync" id="sync"></div></header>
+<div class="find"><input type="search" id="q" placeholder="Search clubs, for example Arsenal" aria-label="Search clubs" autocomplete="off"></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="Competitions"></div>
 <div class="filt"><label><input type="checkbox" id="onlynew"> Hide watched matches</label><label><input type="checkbox" id="hotflag"> Flag high-scoring games</label></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
@@ -1289,16 +1325,65 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   });
   function unseen(v){ return !seenMem[v.id]; }
 
+  // Club search: looks across every competition. Clearing the box or choosing a tab returns to the tabs.
+  var query = "";
+  function fold(s){
+    var d = String(s).normalize("NFD"), o = "";
+    for (var i = 0; i < d.length; i++) { var c = d.charCodeAt(i); if (c < 768 || c > 879) o += d.charAt(i); }
+    return o.toLowerCase();
+  }
+  $("q").addEventListener("input", function(){ query = fold($("q").value).trim(); render(); });
+
+  // "Updated ... ago": the time of the last successful run of the update job, read from GitHub.
+  var lastRun = 0;
+  function ago(ms){
+    var m = Math.round(ms / 60000);
+    if (m < 1) return "just now";
+    if (m < 60) return m + (m === 1 ? " minute ago" : " minutes ago");
+    var h = Math.round(m / 60);
+    if (h < 48) return h + (h === 1 ? " hour ago" : " hours ago");
+    return Math.round(h / 24) + " days ago";
+  }
+  function showUpd(){
+    var u = $("upd");
+    if (!lastRun) { u.textContent = ""; return; }
+    var age = Date.now() - lastRun;
+    u.textContent = "Updated " + ago(age) + (age > 3 * 3600 * 1000 ? ". Updates are running late, so the newest matches may be missing." : ".");
+  }
+  function loadRun(){
+    fetch("https://api.github.com/repos/chwats/highlights-hub/actions/workflows/update.yml/runs?status=success&per_page=1", { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        var r = d && d.workflow_runs && d.workflow_runs[0];
+        if (r) { lastRun = new Date(r.updated_at).getTime(); showUpd(); }
+      })
+      .catch(function(){});
+  }
+  loadRun(); setInterval(showUpd, 60000);
+
   function render(){
     var tabs = $("tabs"); tabs.innerHTML = "";
     leagues.forEach(function(l){
       var b = el("button", "", l); b.type = "button"; b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", l === active ? "true" : "false");
+      b.setAttribute("aria-selected", l === active && !query ? "true" : "false");
       b.appendChild(el("span", "", String(hideSeen ? byLeague[l].filter(unseen).length : byLeague[l].length)));
-      b.addEventListener("click", function(){ active = l; location.hash = slug(l); render(); });
+      b.addEventListener("click", function(){ active = l; query = ""; $("q").value = ""; location.hash = slug(l); render(); });
       tabs.appendChild(b);
     });
     var list = $("list"); list.innerHTML = "";
+    if (query) {
+      var words = query.split(" ").filter(Boolean), any = false;
+      $("latest").textContent = "";
+      leagues.forEach(function(l){
+        var vs = newest(byLeague[l]).filter(function(v){
+          var h = fold(v.match);
+          return words.every(function(w){ return h.indexOf(w) >= 0; }) && (!hideSeen || unseen(v));
+        });
+        if (vs.length) { any = true; list.appendChild(group(l, count(vs.length), vs)); }
+      });
+      if (!any) list.appendChild(el("p", "later", "No matches for that search."));
+      return;
+    }
     var all = newest(byLeague[active] || []);
     var vids = hideSeen ? all.filter(unseen) : all;
     $("latest").textContent = all.length ? "Latest " + active + " video posted " + fmt(all[0].published, FULL) + "." : "";
@@ -1326,7 +1411,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
   // Pick up new videos without a manual reload: re-read videos.json every 30 minutes, and when the tab is shown again.
   var lastJson = JSON.stringify(VIDEOS), lastCheck = Date.now();
   function refresh(){
-    lastCheck = Date.now();
+    lastCheck = Date.now(); loadRun();
     fetch("videos.json?t=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(list){
