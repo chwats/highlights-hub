@@ -506,8 +506,9 @@ def add_goals(videos, key):
 # Missing videos: football-data.org says which matches have finished. Any that has no video yet is searched
 # for by name on the channel that normally covers it, because the feed and the general searches can miss one
 # on a busy weekend.
+# The Championship is left out: Golazo only posts some of its matches, so a missing one is normal there.
 GAP_CHANNEL = {"Premier League": "NBC Sports", "La Liga": "ESPN FC", "Serie A": "CBS Sports Golazo",
-               "EFL Championship": "CBS Sports Golazo", "UEFA Champions League": "CBS Sports Golazo"}
+               "UEFA Champions League": "CBS Sports Golazo"}
 
 
 def fd_finished(code, key):
@@ -530,6 +531,8 @@ def find_gaps(videos, key):
     looked = added = 0
     slow_run = now.hour % 6 == 0 and now.minute < 30  # matches older than a day and a half are searched less often
     for lg, code in FD_CODES.items():
+        if lg not in GAP_CHANNEL:
+            continue
         try:
             matches = fd_finished(code, key)
         except Exception as ex:
