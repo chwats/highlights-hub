@@ -178,9 +178,11 @@ def fetch(channel_id):
 
 # YouTube feeds only list the latest 15 uploads, and GitHub can leave long gaps between scheduled runs.
 # So each run also reads the channel's own search page, which reaches much further back.
-SEARCHES = {"NBC Sports": ["PREMIER LEAGUE HIGHLIGHTS"],
-            "CBS Sports Golazo": ["Extended Highlights", "UCL League Phase"],
-            "ESPN FC": ["LALIGA Highlights", "FA Cup Highlights"]}
+SEARCHES = {"NBC Sports": ["PREMIER LEAGUE HIGHLIGHTS", "Premier League Highlights Matchweek"],
+            "CBS Sports Golazo": ["Extended Highlights", "UCL League Phase", "UEL League Phase",
+                                  "Serie A Extended Highlights", "Championship Extended Highlights",
+                                  "Carabao Cup Extended Highlights", "Coppa Italia Extended Highlights"],
+            "ESPN FC": ["LALIGA Highlights", "FA Cup Highlights", "Full Highlights"]}
 BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
            "Accept-Language": "en-US,en;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
 
@@ -238,11 +240,11 @@ def approx_time(ago, now):
     return (now - d).replace(microsecond=0).isoformat()
 
 
-def search_extra(channel, known):
+def search_extra(channel, known, queries=None):
     """Videos the feed no longer shows, found through the channel search page. Same title rules as the feed.
     The search page only says '17h ago', so these times are approximate until the feed shows the video."""
     found = {}
-    for q in SEARCHES.get(channel["name"], []):
+    for q in (queries if queries is not None else SEARCHES.get(channel["name"], [])):
         try:
             for item in search_page(channel["id"], q):
                 if item["id"] not in known and item["id"] not in found:
@@ -393,12 +395,7 @@ def add_context(videos, key):
             todo.setdefault(code, []).append(v)
     for code, vids in todo.items():
         try:
-            req = urllib.request.Request(
-                "https://api.football-data.org/v4/competitions/%s/matches?status=FINISHED" % code,
-                headers={"X-Auth-Token": key})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                matches = json.loads(r.read().decode("utf-8"))["matches"]
-                FD_MATCHES[code] = matches
+            matches = fd_finished(code, key)
         except Exception as ex:  # no table line this run, try again next run
             print("Could not read table data for %s: %s" % (code, type(ex).__name__), file=sys.stderr)
             continue
@@ -504,6 +501,83 @@ def add_goals(videos, key):
             checked += 1
             flagged += v["hs"]
         print("%s: goals checked for %d of %d video(s), %d flagged" % (code, checked, len(vids), flagged))
+
+
+# Missing videos: football-data.org says which matches have finished. Any that has no video yet is searched
+# for by name on the channel that normally covers it, because the feed and the general searches can miss one
+# on a busy weekend.
+GAP_CHANNEL = {"Premier League": "NBC Sports", "La Liga": "ESPN FC", "Serie A": "CBS Sports Golazo",
+               "EFL Championship": "CBS Sports Golazo", "UEFA Champions League": "CBS Sports Golazo"}
+
+
+def fd_finished(code, key):
+    """Finished matches of a competition, fetched once per run (the free plan allows 10 requests a minute)."""
+    if code not in FD_MATCHES:
+        if FD_MATCHES:
+            time.sleep(7)
+        req = urllib.request.Request(
+            "https://api.football-data.org/v4/competitions/%s/matches?status=FINISHED" % code,
+            headers={"X-Auth-Token": key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            FD_MATCHES[code] = json.loads(r.read().decode("utf-8"))["matches"]
+    return FD_MATCHES[code]
+
+
+def find_gaps(videos, key):
+    now = datetime.now(timezone.utc)
+    chans = {c["name"]: c for c in CHANNELS}
+    known = set(videos)
+    looked = added = 0
+    slow_run = now.hour % 6 == 0 and now.minute < 30  # matches older than a day and a half are searched less often
+    for lg, code in FD_CODES.items():
+        try:
+            matches = fd_finished(code, key)
+        except Exception as ex:
+            print("Could not check for missing %s videos: %s" % (lg, type(ex).__name__), file=sys.stderr)
+            continue
+        teams = {}
+        for m in matches:
+            for side in ("homeTeam", "awayTeam"):
+                if m[side].get("id") is not None:
+                    teams[m[side]["id"]] = team_keys(m[side])
+        have = []
+        for v in videos.values():
+            if v.get("league") == lg and v.get("match", "").count(" v ") == 1:
+                a, b = v["match"].split(" v ")
+                ia, ib = find_team(a, teams), find_team(b, teams)
+                if ia is not None and ib is not None:
+                    have.append(({ia, ib}, when(v["published"])))
+        for m in matches:
+            ko = when(m["utcDate"])
+            age = now - ko
+            if age < timedelta(hours=4) or age > timedelta(days=5):
+                continue
+            if age > timedelta(hours=36) and not slow_run:
+                continue
+            pair = {m["homeTeam"].get("id"), m["awayTeam"].get("id")}
+            if any(p == pair and ko - timedelta(hours=30) <= t <= ko + timedelta(days=6) for p, t in have):
+                continue
+            if looked >= 6:
+                break
+            looked += 1
+            h, a = (club_name(m[s].get("name") or "") for s in ("homeTeam", "awayTeam"))
+            print("  no video yet: %s v %s (%s), searching" % (h, a, lg))
+            try:
+                items = search_extra(chans[GAP_CHANNEL[lg]], known, ["%s vs %s" % (h, a)])
+            except Exception as ex:
+                print("  gap search failed: %s" % type(ex).__name__, file=sys.stderr)
+                continue
+            for item in items:
+                if item.get("match", "").count(" v ") != 1:
+                    continue
+                x, y = item["match"].split(" v ")
+                if {find_team(x, teams), find_team(y, teams)} != pair:
+                    continue
+                videos[item["id"]] = item
+                known.add(item["id"])
+                added += 1
+                have.append((pair, when(item["published"])))
+    print("Missing-video check: %d match(es) without a video searched for, %d video(s) found" % (looked, added))
 
 
 # Cup cards: which league each club plays in, and where it stands in it.
@@ -810,6 +884,10 @@ def main():
             print("  skipped: " + re.sub(r"\d", "#", t))
     key = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
     if key:
+        try:
+            find_gaps(videos, key)
+        except Exception as ex:  # the gap check is optional, so never stop the update for it
+            print("Missing-video check skipped: %s" % type(ex).__name__, file=sys.stderr)
         add_context(videos, key)
     else:
         print("FOOTBALL_DATA_KEY is not set, so table positions are skipped.")
@@ -934,7 +1012,7 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 <div class="filt"><label><input type="checkbox" id="onlynew"> Hide watched matches</label><label><input type="checkbox" id="hotflag"> Flag high-scoring games</label></div>
 <main class="list" id="list"><noscript><p class="later">This page needs JavaScript to show the video list.</p></noscript></main>
 <div class="foot"><p>Only full-match highlights whose titles show no score are listed. YouTube's own video page may still show scores in related videos or comments. Table positions and form are as they were before kickoff, so they do not give away the result. On cup cards, the league and position are as of when the video was added. The Previous five matches boxes do show scores from each club's earlier games, which can give away the result of another match listed here.</p>
-<p id="latest"></p><p>New videos are added about every half hour, and this page picks them up on its own while it is open. Times are shown in your local time zone.</p></div>
+<p id="latest"></p><p>New videos are added about every quarter of an hour. A match that is finished but has no video yet is searched for by name, and this page picks new videos up on its own while it is open. Times are shown in your local time zone.</p></div>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
