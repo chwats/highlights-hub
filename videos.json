@@ -1,6 +1,376 @@
 [
   {
     "league": "Premier League",
+    "match": "Tottenham Hotspur v Brighton",
+    "mw": 18,
+    "id": "uiva-z0L_Jo",
+    "title": "Tottenham Hotspur v. Brighton | PREMIER LEAGUE HIGHLIGHTS | 12/29/2026",
+    "published": "2026-12-29T21:56:33+00:00",
+    "channel": "NBC Sports",
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 23,
+        "p": 17,
+        "form": "DDLLW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "AFC Bournemouth",
+            "h": "H",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Liverpool",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Hull City",
+            "h": "A",
+            "d": "2026-12-14"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Arsenal",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Fulham",
+            "h": "H",
+            "d": "2026-12-03"
+          }
+        ]
+      },
+      "b": {
+        "pos": 3,
+        "pts": 33,
+        "p": 17,
+        "form": "DDWWW",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              4,
+              0
+            ],
+            "o": "Fulham",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              4,
+              0
+            ],
+            "o": "Ipswich Town",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Everton",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Nottingham Forest",
+            "h": "A",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "AFC Bournemouth",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-29T22:08:12+00:00",
+    "hs": false
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Middlesbrough v Bolton Wanderers",
+    "mw": null,
+    "id": "7GvitNJxF6Y",
+    "title": "Middlesbrough vs. Bolton Wanderers: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-29T21:54:05+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 4,
+        "pts": 23,
+        "p": 12,
+        "form": "DWWWL",
+        "zone": "Play-offs",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Sheffield United",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Portsmouth",
+            "h": "H",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Preston North End",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "West Ham United",
+            "h": "A",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Derby County",
+            "h": "H",
+            "d": "2026-12-05"
+          }
+        ]
+      },
+      "b": {
+        "pos": 11,
+        "pts": 19,
+        "p": 12,
+        "form": "WWWLW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Burnley",
+            "h": "H",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Watford",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Wrexham",
+            "h": "H",
+            "d": "2026-12-11"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Swansea City",
+            "h": "A",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Blackburn Rovers",
+            "h": "H",
+            "d": "2026-12-05"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-29T22:08:12+00:00",
+    "hs": true
+  },
+  {
+    "league": "EFL Championship",
+    "match": "Wrexham v Blackburn Rovers",
+    "mw": null,
+    "id": "BA0dj6jaQhw",
+    "title": "Wrexham vs. Blackburn Rovers: Extended Highlights | EFL Championship | CBS Sports Golazo",
+    "published": "2026-12-29T20:17:50+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 6,
+        "pts": 21,
+        "p": 12,
+        "form": "DWLWW",
+        "zone": "Play-offs",
+        "zc": "po",
+        "prev": [
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Stoke City",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Queens Park Rangers",
+            "h": "H",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Bolton Wanderers",
+            "h": "A",
+            "d": "2026-12-11"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Charlton Athletic",
+            "h": "H",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Norwich City",
+            "h": "A",
+            "d": "2026-12-05"
+          }
+        ]
+      },
+      "b": {
+        "pos": 16,
+        "pts": 15,
+        "p": 13,
+        "form": "LDLLL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Birmingham City",
+            "h": "H",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Southampton",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Derby County",
+            "h": "H",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Norwich City",
+            "h": "H",
+            "d": "2026-12-08"
+          },
+          {
+            "g": [
+              1,
+              3
+            ],
+            "o": "Bolton Wanderers",
+            "h": "A",
+            "d": "2026-12-05"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-29T22:08:12+00:00",
+    "hs": false
+  },
+  {
+    "league": "Premier League",
     "match": "Crystal Palace v Arsenal",
     "mw": 17,
     "id": "gyW141g9MkI",
@@ -11693,7 +12063,7 @@
       }
     },
     "tl_at": "2026-12-24T22:27:36+00:00",
-    "hs_at": "2026-12-29T14:51:50+00:00"
+    "hs_at": "2026-12-29T22:08:12+00:00"
   },
   {
     "league": "UEFA Champions League",
@@ -12199,8 +12569,8 @@
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
     "channel": "CBS Sports Golazo",
-    "tl_at": "2026-12-29T14:51:50+00:00",
-    "hs_at": "2026-12-29T14:51:50+00:00"
+    "tl_at": "2026-12-29T22:08:12+00:00",
+    "hs_at": "2026-12-29T22:08:12+00:00"
   },
   {
     "league": "EFL Championship",
@@ -13595,7 +13965,7 @@
     "title": "Atletico Madrid vs. Real Betis FINAL MOMENTS | LALIGA Highlights | ESPN FC",
     "published": "2026-12-07T14:00:09+00:00",
     "channel": "ESPN FC",
-    "hs_at": "2026-12-29T14:51:50+00:00"
+    "hs_at": "2026-12-29T22:08:12+00:00"
   },
   {
     "league": "La Liga",
