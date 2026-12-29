@@ -16,6 +16,8 @@ import os
 import re
 import sys
 import time
+import struct
+import zlib
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -877,6 +879,96 @@ def render(videos):
     return TEMPLATE.replace("{{DATA}}", data).replace("{{ORDER}}", json.dumps(LEAGUE_ORDER)).replace("{{TILE_L}}", tile("#1f5c37", ".08")).replace("{{TILE_D}}", tile("#ffffff", ".05"))
 
 
+# Phone install: a web app manifest and icons, so the page can be added to a phone's home screen.
+# The icons are drawn here (the same shield as the browser tab icon), so no image has to be uploaded by hand.
+ICON_BG, ICON_FG = (0x1f, 0x5c, 0x37), (0xf3, 0xf5, 0xee)
+APP_ICONS = {"icon-192.png": 192, "icon-512.png": 512, "apple-touch-icon.png": 180}
+MANIFEST = {
+    "name": "Football Highlights Hub",
+    "short_name": "Highlights",
+    "description": "Full-match football highlights, with no scores in the titles.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0f1a13",
+    "theme_color": "#1f5c37",
+    "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    ],
+}
+
+
+def bezier(p0, p1, p2, p3, n=24):
+    pts = []
+    for i in range(1, n + 1):
+        t = i / n
+        u = 1 - t
+        pts.append((u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
+                    u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1]))
+    return pts
+
+
+SHIELD = ([(16, 5), (25, 8), (25, 16)] + bezier((25, 16), (25, 21.5), (21, 25), (16, 27))
+          + bezier((16, 27), (11, 25), (7, 21.5), (7, 16)) + [(7, 8)])
+PLAY = [(13.5, 11.5), (21, 16), (13.5, 20.5)]
+
+
+def coverage(poly, size, scale):
+    """How much of each pixel a polygon covers (0 to 1). The polygon is in a 32 x 32 design space, centred on the square."""
+    ss = 4
+    off = size / 2 - 16 * scale
+    pts = [(x * scale + off, y * scale + off) for x, y in poly]
+    n = len(pts)
+    cov = [[0.0] * size for _ in range(size)]
+    ys = [p[1] for p in pts]
+    for row in range(max(0, int(min(ys))), min(size, int(max(ys)) + 1)):
+        line = cov[row]
+        for sub in range(ss):
+            y = row + (sub + 0.5) / ss
+            xs = []
+            for i in range(n):
+                (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % n]
+                if (y1 <= y < y2) or (y2 <= y < y1):
+                    xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+            xs.sort()
+            for a, b in zip(xs[0::2], xs[1::2]):
+                a, b = max(a, 0.0), min(b, float(size))
+                if b <= a:
+                    continue
+                for c in range(int(a), min(int(b), size - 1) + 1):
+                    line[c] += (min(b, c + 1) - max(a, c)) / ss
+    return cov
+
+
+def png_bytes(size):
+    scale = size * 0.62 / 22  # the shield fills about 60 percent of the icon, so a round or rounded mask never clips it
+    shield, play = coverage(SHIELD, size, scale), coverage(PLAY, size, scale)
+    raw = bytearray()
+    for y in range(size):
+        raw.append(0)
+        for x in range(size):
+            s, p = min(shield[y][x], 1.0), min(play[y][x], 1.0)
+            px = [ICON_BG[k] * (1 - s) + ICON_FG[k] * s for k in range(3)]
+            px = [px[k] * (1 - p) + ICON_BG[k] * p for k in range(3)]
+            raw.extend(int(round(v)) for v in px)
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
+
+
+def write_app_files():
+    for name, size in APP_ICONS.items():
+        path = ROOT / name
+        if not path.exists():
+            path.write_bytes(png_bytes(size))
+            print("Wrote %s" % name)
+    (ROOT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     args = sys.argv[1:]
     try:
@@ -941,6 +1033,10 @@ def main():
     ordered = sorted(videos.values(), key=lambda v: v["published"], reverse=True)
     DATA.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT.write_text(render(ordered), encoding="utf-8")
+    try:
+        write_app_files()
+    except Exception as ex:  # the phone install files are optional, so never stop the update for them
+        print("Phone install files skipped: %s" % type(ex).__name__, file=sys.stderr)
     print("%d new video(s), %d total." % (new, len(ordered)))
 
 
@@ -957,6 +1053,12 @@ TEMPLATE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Football Highlights Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f5c37">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Highlights">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c37'/%3E%3Cpath d='M16 5 L25 8 V16 C25 21.5 21 25 16 27 C11 25 7 21.5 7 16 V8 Z' fill='%23f3f5ee'/%3E%3Cpath d='M13.5 11.5 L21 16 L13.5 20.5 Z' fill='%231f5c37'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
