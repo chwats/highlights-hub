@@ -560,7 +560,7 @@ def find_gaps(videos, key):
             if looked >= 6:
                 break
             looked += 1
-            h, a = (club_name(m[s].get("name") or "") for s in ("homeTeam", "awayTeam"))
+            h, a = (club_name(m[s]) for s in ("homeTeam", "awayTeam"))
             print("  no video yet: %s v %s (%s), searching" % (h, a, lg))
             try:
                 items = search_extra(chans[GAP_CHANNEL[lg]], known, ["%s vs %s" % (h, a)])
