@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:             # never run two updates at once
+  group: update-highlights
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -25,4 +29,4 @@ jobs:
           git config user.name "highlights-bot"
           git config user.email "highlights-bot@users.noreply.github.com"
           git add videos.json index.html
-          git diff --cached --quiet || (git commit -m "Update highlights" && git push)
+          git diff --cached --quiet || (git commit -m "Update highlights" && (git push || (git pull --rebase -X theirs && git push)))
