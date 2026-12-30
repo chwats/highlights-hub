@@ -1,5 +1,498 @@
 [
   {
+    "league": "Premier League",
+    "match": "Newcastle United v Nottingham Forest",
+    "mw": 18,
+    "id": "45yLdjmMyCI",
+    "title": "Newcastle United v. Nottingham Forest | PREMIER LEAGUE HIGHLIGHTS | 12/30/2026",
+    "published": "2026-12-30T22:57:15+00:00",
+    "channel": "NBC Sports",
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 9,
+        "pts": 25,
+        "p": 17,
+        "form": "WLWWL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Manchester City",
+            "h": "H",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "Brentford",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "Ipswich Town",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Sunderland",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Manchester United",
+            "h": "H",
+            "d": "2026-12-02"
+          }
+        ]
+      },
+      "b": {
+        "pos": 14,
+        "pts": 18,
+        "p": 17,
+        "form": "DDDWL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Manchester United",
+            "h": "A",
+            "d": "2026-12-27"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Everton",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Sunderland",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Brighton & Hove Albion",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Hull City",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-30T22:59:47+00:00",
+    "hs": true
+  },
+  {
+    "league": "Premier League",
+    "match": "Crystal Palace v Bournemouth",
+    "mw": 18,
+    "id": "CQe-mOrOD_8",
+    "title": "Crystal Palace v. Bournemouth | PREMIER LEAGUE HIGHLIGHTS | 12/30/2026",
+    "published": "2026-12-30T22:25:03+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 19,
+        "pts": 13,
+        "p": 17,
+        "form": "LDWDD",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Arsenal",
+            "h": "H",
+            "d": "2026-12-27"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Sunderland",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Manchester United",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Aston Villa",
+            "h": "A",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Chelsea",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      },
+      "b": {
+        "pos": 12,
+        "pts": 23,
+        "p": 17,
+        "form": "DLLDL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Coventry City",
+            "h": "H",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              1,
+              4
+            ],
+            "o": "Arsenal",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Hull City",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Brighton & Hove Albion",
+            "h": "H",
+            "d": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-30T22:59:47+00:00",
+    "hs": false
+  },
+  {
+    "league": "Premier League",
+    "match": "Manchester United v Sunderland",
+    "mw": 18,
+    "id": "JDMA17lGSDk",
+    "title": "Manchester United v. Sunderland | PREMIER LEAGUE HIGHLIGHTS | 12/30/2026",
+    "published": "2026-12-30T22:16:09+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 14,
+        "p": 17,
+        "form": "LWLLW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Nottingham Forest",
+            "h": "H",
+            "d": "2026-12-27"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Arsenal",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Crystal Palace",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Coventry City",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Newcastle United",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      },
+      "b": {
+        "pos": 15,
+        "pts": 17,
+        "p": 17,
+        "form": "LWDDW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Everton",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Crystal Palace",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Nottingham Forest",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Newcastle United",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Liverpool",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-30T22:59:47+00:00",
+    "hs": false
+  },
+  {
+    "league": "Premier League",
+    "match": "Fulham v Arsenal",
+    "mw": 18,
+    "id": "uayIccobeSM",
+    "title": "Fulham v. Arsenal | PREMIER LEAGUE HIGHLIGHTS | 12/30/2026",
+    "published": "2026-12-30T22:04:52+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 18,
+        "pts": 13,
+        "p": 17,
+        "form": "DDLLL",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Brighton & Hove Albion",
+            "h": "H",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "Leeds United",
+            "h": "A",
+            "d": "2026-12-19"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Brentford",
+            "h": "H",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Everton",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-03"
+          }
+        ]
+      },
+      "b": {
+        "pos": 1,
+        "pts": 38,
+        "p": 17,
+        "form": "DDWWD",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Crystal Palace",
+            "h": "A",
+            "d": "2026-12-27"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Manchester United",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              4,
+              1
+            ],
+            "o": "AFC Bournemouth",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Brentford",
+            "h": "A",
+            "d": "2026-12-02"
+          }
+        ]
+      }
+    },
+    "hs_at": "2026-12-30T22:59:47+00:00",
+    "hs": false
+  },
+  {
     "league": "EFL Championship",
     "match": "West Brom v Preston North End",
     "mw": null,
