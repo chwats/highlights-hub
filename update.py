@@ -1107,8 +1107,10 @@ h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:.95}
 .seen-box input{width:20px;height:20px;margin:0;accent-color:var(--turf);cursor:pointer}
 .seen-box input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 .match.seen>*{opacity:.55}
-.match{transition:max-height .6s ease,opacity .6s ease,margin .6s ease,border-width .6s ease}
-.match.leaving{opacity:0;margin-top:-12px;border-width:0;pointer-events:none}
+.match{transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s ease,max-height .45s ease .4s,margin .45s ease .4s,border-width .45s ease .4s,box-shadow .3s ease}
+.match.fading{box-shadow:0 0 0 3px #2e9e5b,0 6px 18px rgba(46,158,91,.35)}
+.match.seen.fading>*{opacity:1}
+.match.leaving{transform:perspective(800px) rotateX(-88deg) scale(.94);transform-origin:50% 0;opacity:0;margin-top:-12px;border-width:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.match{transition:none}}
 .match.seen:hover>*,.match.seen:focus-within>*{opacity:1}
 .sync{margin-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
@@ -1401,7 +1403,7 @@ h1 a:focus-visible{outline:3px solid var(--flag);outline-offset:4px}
     cb.addEventListener("change", function(){
       if (cb.checked) c.classList.add("seen"); else c.classList.remove("seen");
       setSeen(v.id, cb.checked);
-      if (fading[v.id]) { clearTimeout(fading[v.id].t1); clearTimeout(fading[v.id].t2); delete fading[v.id]; c.classList.remove("leaving"); c.style.maxHeight = ""; }
+      if (fading[v.id]) { clearTimeout(fading[v.id].t1); clearTimeout(fading[v.id].t2); delete fading[v.id]; c.classList.remove("leaving"); c.classList.remove("fading"); c.style.maxHeight = ""; }
       if (cb.checked && hideSeen) fadeOut(v.id, c);
     });
     act.appendChild(lab); act.appendChild(a); row.appendChild(act); c.appendChild(row); var pv = prevEl(v); if (pv) c.appendChild(pv); return c;
@@ -1437,12 +1439,13 @@ h1 a:focus-visible{outline:3px solid var(--flag);outline-offset:4px}
   function fadeOut(id, c){
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var f = fading[id] = {};
+    c.classList.add("fading");
     f.t1 = setTimeout(function(){
       if (calm) { done(); return; }
       c.style.maxHeight = c.offsetHeight + "px";
       void c.offsetHeight;
       c.classList.add("leaving"); c.style.maxHeight = "0px";
-      f.t2 = setTimeout(done, 650);
+      f.t2 = setTimeout(done, 950);
     }, 900);
     function done(){ delete fading[id]; if (seenMem[id]) rerender(); }
   }
