@@ -365,7 +365,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "EFL Championship",
@@ -487,7 +488,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": true
   },
   {
     "league": "EFL Championship",
@@ -609,7 +611,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": true
   },
   {
     "league": "EFL Championship",
@@ -731,7 +734,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "EFL Championship",
@@ -853,7 +857,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "EFL Championship",
@@ -975,7 +980,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "EFL Championship",
@@ -1097,7 +1103,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "EFL Championship",
@@ -1219,7 +1226,8 @@
         ]
       }
     },
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00",
+    "hs": false
   },
   {
     "league": "Premier League",
@@ -15006,7 +15014,7 @@
       }
     },
     "tl_at": "2026-12-24T22:27:36+00:00",
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00"
   },
   {
     "league": "UEFA Champions League",
@@ -15512,8 +15520,8 @@
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
     "channel": "CBS Sports Golazo",
-    "tl_at": "2027-01-01T22:19:55+00:00",
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "tl_at": "2027-01-02T09:39:32+00:00",
+    "hs_at": "2027-01-02T09:39:24+00:00"
   },
   {
     "league": "EFL Championship",
@@ -16908,7 +16916,7 @@
     "title": "Atletico Madrid vs. Real Betis FINAL MOMENTS | LALIGA Highlights | ESPN FC",
     "published": "2026-12-07T14:00:09+00:00",
     "channel": "ESPN FC",
-    "hs_at": "2027-01-01T22:19:55+00:00"
+    "hs_at": "2027-01-02T09:39:24+00:00"
   },
   {
     "league": "La Liga",
