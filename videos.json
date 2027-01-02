@@ -1,5 +1,621 @@
 [
   {
+    "league": "Serie A",
+    "match": "Torino v Venezia",
+    "mw": null,
+    "id": "aqwlCTQpj9Q",
+    "title": "Torino vs. Venezia: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2027-01-02T16:25:59+00:00",
+    "channel": "CBS Sports Golazo",
+    "approx": true,
+    "ctx": {
+      "a": {
+        "pos": 12,
+        "pts": 19,
+        "p": 16,
+        "form": "LLDDW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Cagliari Calcio",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              3,
+              3
+            ],
+            "o": "Internazionale Milano",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Genoa CFC",
+            "h": "A",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "SS Lazio",
+            "h": "H",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "SSC Napoli",
+            "h": "A",
+            "d": "2026-11-21"
+          }
+        ]
+      },
+      "b": {
+        "pos": 19,
+        "pts": 11,
+        "p": 16,
+        "form": "LDWDL",
+        "zone": "Relegation zone",
+        "zc": "rel",
+        "prev": [
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "AC Monza",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Cagliari Calcio",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "US Sassuolo Calcio",
+            "h": "H",
+            "d": "2026-12-07"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Bologna FC 1909",
+            "h": "H",
+            "d": "2026-11-27"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Juventus",
+            "h": "A",
+            "d": "2026-11-22"
+          }
+        ]
+      }
+    },
+    "hs_at": "2027-01-02T16:39:26+00:00",
+    "hs": false
+  },
+  {
+    "league": "Serie A",
+    "match": "Fiorentina v Lazio",
+    "mw": null,
+    "id": "aFQcVZ5ENPE",
+    "title": "Fiorentina vs. Lazio: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2027-01-02T16:16:11+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 17,
+        "pts": 12,
+        "p": 16,
+        "form": "LLWLL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              1,
+              3
+            ],
+            "o": "Bologna FC 1909",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Parma Calcio 1913",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Cagliari Calcio",
+            "h": "H",
+            "d": "2026-12-07"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Udinese Calcio",
+            "h": "A",
+            "d": "2026-11-29"
+          },
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "AC Monza",
+            "h": "A",
+            "d": "2026-11-23"
+          }
+        ]
+      },
+      "b": {
+        "pos": 1,
+        "pts": 42,
+        "p": 16,
+        "form": "WWDWW",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              6,
+              2
+            ],
+            "o": "Frosinone Calcio",
+            "h": "A",
+            "d": "2026-12-18"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "AS Roma",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Atalanta BC",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Torino",
+            "h": "A",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              3,
+              0
+            ],
+            "o": "US Lecce",
+            "h": "H",
+            "d": "2026-11-21"
+          }
+        ]
+      }
+    },
+    "hs_at": "2027-01-02T16:39:26+00:00",
+    "hs": true
+  },
+  {
+    "league": "Premier League",
+    "match": "Brighton v Manchester United",
+    "mw": 19,
+    "id": "jyICI5NvROk",
+    "title": "Brighton v. Manchester United | PREMIER LEAGUE HIGHLIGHTS | 01/2/2027",
+    "published": "2027-01-02T15:20:45+00:00",
+    "channel": "NBC Sports",
+    "ctx": {
+      "a": {
+        "pos": 3,
+        "pts": 34,
+        "p": 18,
+        "form": "DWWWD",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              1,
+              1
+            ],
+            "o": "Tottenham Hotspur",
+            "h": "A",
+            "d": "2026-12-29"
+          },
+          {
+            "g": [
+              4,
+              0
+            ],
+            "o": "Fulham",
+            "h": "A",
+            "d": "2026-12-26"
+          },
+          {
+            "g": [
+              4,
+              0
+            ],
+            "o": "Ipswich Town",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Everton",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Nottingham Forest",
+            "h": "A",
+            "d": "2026-12-05"
+          }
+        ]
+      },
+      "b": {
+        "pos": 15,
+        "pts": 17,
+        "p": 18,
+        "form": "WLLWW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Sunderland",
+            "h": "H",
+            "d": "2026-12-30"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "Nottingham Forest",
+            "h": "H",
+            "d": "2026-12-27"
+          },
+          {
+            "g": [
+              2,
+              3
+            ],
+            "o": "Arsenal",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Crystal Palace",
+            "h": "A",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              3,
+              1
+            ],
+            "o": "Coventry City",
+            "h": "H",
+            "d": "2026-12-05"
+          }
+        ]
+      }
+    },
+    "hs_at": "2027-01-02T16:39:26+00:00",
+    "hs": true
+  },
+  {
+    "league": "La Liga",
+    "match": "Rayo Vallecano v Atletico Madrid",
+    "mw": null,
+    "id": "yepEgthoRTk",
+    "title": "Rayo Vallecano vs. Atletico Madrid | LALIGA Highlights | ESPN FC",
+    "published": "2027-01-02T15:17:00+00:00",
+    "channel": "ESPN FC",
+    "ctx": {
+      "a": {
+        "pos": 11,
+        "pts": 21,
+        "p": 17,
+        "form": "WWLLW",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Málaga CF",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Villarreal CF",
+            "h": "A",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              0,
+              5
+            ],
+            "o": "Athletic Club",
+            "h": "H",
+            "d": "2026-12-09"
+          },
+          {
+            "g": [
+              2,
+              1
+            ],
+            "o": "Levante UD",
+            "h": "H",
+            "d": "2026-12-05"
+          },
+          {
+            "g": [
+              1,
+              0
+            ],
+            "o": "Real Betis Balompié",
+            "h": "A",
+            "d": "2026-11-28"
+          }
+        ]
+      },
+      "b": {
+        "pos": 3,
+        "pts": 38,
+        "p": 18,
+        "form": "WLLDW",
+        "zone": "Top 4",
+        "zc": "cl",
+        "prev": [
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "RC Celta de Vigo",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Valencia CF",
+            "h": "H",
+            "d": "2026-12-13"
+          },
+          {
+            "g": [
+              5,
+              6
+            ],
+            "o": "Real Betis Balompié",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              1,
+              2
+            ],
+            "o": "Barcelona",
+            "h": "A",
+            "d": "2026-12-02"
+          },
+          {
+            "g": [
+              3,
+              2
+            ],
+            "o": "Elche CF",
+            "h": "A",
+            "d": "2026-11-28"
+          }
+        ]
+      }
+    },
+    "hs_at": "2027-01-02T16:39:26+00:00",
+    "hs": false
+  },
+  {
+    "league": "Serie A",
+    "match": "Cagliari v Genoa",
+    "mw": null,
+    "id": "q20bOhMAT9s",
+    "title": "Cagliari vs. Genoa: Extended Highlights | Serie A | CBS Sports Golazo",
+    "published": "2027-01-02T13:57:52+00:00",
+    "channel": "CBS Sports Golazo",
+    "ctx": {
+      "a": {
+        "pos": 13,
+        "pts": 17,
+        "p": 16,
+        "form": "LLLDL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "Torino",
+            "h": "A",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              0,
+              0
+            ],
+            "o": "Venezia",
+            "h": "H",
+            "d": "2026-12-12"
+          },
+          {
+            "g": [
+              1,
+              3
+            ],
+            "o": "ACF Fiorentina",
+            "h": "A",
+            "d": "2026-12-07"
+          },
+          {
+            "g": [
+              0,
+              1
+            ],
+            "o": "AC Milan",
+            "h": "H",
+            "d": "2026-11-30"
+          },
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Como 1907",
+            "h": "A",
+            "d": "2026-11-21"
+          }
+        ]
+      },
+      "b": {
+        "pos": 14,
+        "pts": 17,
+        "p": 16,
+        "form": "WLDLL",
+        "zone": "",
+        "zc": "",
+        "prev": [
+          {
+            "g": [
+              0,
+              2
+            ],
+            "o": "Udinese Calcio",
+            "h": "H",
+            "d": "2026-12-20"
+          },
+          {
+            "g": [
+              0,
+              3
+            ],
+            "o": "Atalanta BC",
+            "h": "A",
+            "d": "2026-12-14"
+          },
+          {
+            "g": [
+              2,
+              2
+            ],
+            "o": "Torino",
+            "h": "H",
+            "d": "2026-12-06"
+          },
+          {
+            "g": [
+              0,
+              4
+            ],
+            "o": "Internazionale Milano",
+            "h": "A",
+            "d": "2026-11-28"
+          },
+          {
+            "g": [
+              2,
+              0
+            ],
+            "o": "US Sassuolo Calcio",
+            "h": "A",
+            "d": "2026-11-22"
+          }
+        ]
+      }
+    },
+    "hs_at": "2027-01-02T16:39:26+00:00",
+    "hs": false
+  },
+  {
     "league": "EFL Championship",
     "match": "Watford v QPR",
     "mw": null,
@@ -15014,7 +15630,7 @@
       }
     },
     "tl_at": "2026-12-24T22:27:36+00:00",
-    "hs_at": "2027-01-02T09:39:24+00:00"
+    "hs_at": "2027-01-02T16:39:26+00:00"
   },
   {
     "league": "UEFA Champions League",
@@ -15520,8 +16136,8 @@
     "title": "AEK Athens vs. Galatasaray: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
     "published": "2026-12-08T22:37:19+00:00",
     "channel": "CBS Sports Golazo",
-    "tl_at": "2027-01-02T09:39:32+00:00",
-    "hs_at": "2027-01-02T09:39:24+00:00"
+    "tl_at": "2027-01-02T16:39:26+00:00",
+    "hs_at": "2027-01-02T16:39:26+00:00"
   },
   {
     "league": "EFL Championship",
@@ -16916,7 +17532,7 @@
     "title": "Atletico Madrid vs. Real Betis FINAL MOMENTS | LALIGA Highlights | ESPN FC",
     "published": "2026-12-07T14:00:09+00:00",
     "channel": "ESPN FC",
-    "hs_at": "2027-01-02T09:39:24+00:00"
+    "hs_at": "2027-01-02T16:39:26+00:00"
   },
   {
     "league": "La Liga",
